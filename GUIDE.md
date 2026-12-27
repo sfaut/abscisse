@@ -1,6 +1,6 @@
 # Write a chart with Abscisse
 
-A short guide for who writes charts in JSON, a person or a language model. A chart is an object of three parts: `spec`, what to draw; `data`, its figures; `options`, how to draw it, which can be left out.
+A short guide for who writes charts, a person or a language model. The charts are written here in JSON; in a page, they are JavaScript objects. A chart is an object of three parts: `spec`, what to draw; `data`, its figures; `options`, how to draw it, which can be left out.
 
 ```json
 {

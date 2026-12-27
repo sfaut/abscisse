@@ -1,5 +1,5 @@
 /**
- * Abscisse: charts drawn in SVG from plain JSON. The core, without a framework: it can be imported
+ * Abscisse: charts drawn in SVG from data and a short description. The core, without a framework: it can be imported
  * on a server, where nothing is drawn but where the figures can be computed.
  */
 

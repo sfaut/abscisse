@@ -1,7 +1,7 @@
 {
   "name": "abscisse",
   "version": "0.1.0",
-  "description": "Charts drawn in SVG from plain JSON: 11 kinds, for a plain page, Vue or an HTML element",
+  "description": "Charts drawn in SVG from your data and a short description: 11 kinds, for a plain page, Vue or an HTML element",
   "keywords": [
     "chart",
     "charts",
