@@ -63,6 +63,17 @@ describe('dataSource', () => {
     ])
   })
 
+  it('takes rows typed by an interface, which TypeScript refuses where an index is asked', async () => {
+    interface Sale {
+      month: string
+      amount: number | null
+    }
+    const typed: Sale[] = [{ month: '2026-01', amount: 7 }]
+    expect(
+      await values(typed, { groups: [{ field: 'month' }], measures: [{ field: 'amount' }] }),
+    ).toEqual([['2026-01'], [7]])
+  })
+
   it('takes values already computed as they are, in the order of the data', async () => {
     const rows = [
       { month: '2026-02', amount: 7 },

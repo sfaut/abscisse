@@ -80,9 +80,12 @@ export interface Bin {
 export type Value = number | string | null
 
 /**
- * Rows, one object each.
+ * Rows, one object each, whose properties are of the type `Value`. TypeScript is told `any`, as it
+ * refuses an `interface` where any other type of property is asked; the values are checked when
+ * they are read, and one that is not a value is told with its column and its row.
  */
-export type Rows = Record<string, Value>[]
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type Rows = Record<string, any>[]
 
 /**
  * Columns, one list of values each.

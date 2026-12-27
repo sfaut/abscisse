@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org/). Until v1.0.0, a minor version may change the API: its notes say how to follow.
 
+## Unreleased
+
+- In TypeScript, rows typed by an `interface` are accepted, as those typed by a `type` already were.
+
 ## v0.1.0 (2026-12-27)
 
 First version.
