@@ -4,7 +4,7 @@ Charts drawn in SVG from your data and a short description, without a framework:
 
 ## Install
 
-Nothing to install, from a CDN: one file, D3 included, which also defines the element `<abscisse-chart>`.
+Nothing to install, from a CDN: one file, which also defines the element `<abscisse-chart>`.
 
 ```html
 <!doctype html>
