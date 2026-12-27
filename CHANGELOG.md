@@ -2,7 +2,7 @@
 
 Versions follow [semantic versioning](https://semver.org/). Until v1.0.0, a minor version may change the API: its notes say how to follow.
 
-## v0.1.0 (not published yet)
+## v0.1.0 (2026-12-27)
 
 First version.
 
