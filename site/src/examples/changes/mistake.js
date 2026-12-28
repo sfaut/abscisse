@@ -9,6 +9,7 @@ const data = [
 const spec = {
   kind: 'bar',
   x: { field: 'shop' },
+  // The rows have no "cup": the column is "cups"
   y: [{ field: 'cup' }],
 }
 

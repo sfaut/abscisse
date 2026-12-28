@@ -1,6 +1,7 @@
 const spec = {
   kind: 'bar',
   x: { field: 'shop' },
+  // The cups of each shop, added up
   y: [{ field: 'cups', compute: 'sum' }],
 }
 

@@ -68,37 +68,35 @@ Three things make it:
 
 ## Change the kind
 
-`kind` alone turns the bars into a pie.
+`kind` names the chart. The data and the rest of the description stay the same.
 
 <Example file="changes/kind.js" mark={["kind: 'pie'"]} chart />
 
 ## Compare several series
 
-`series` names the column that tells the lines apart. The legend comes by itself.
+`series` names the column that splits the data into several series. The legend comes by itself.
 
 <Example file="changes/series.js" mark={["series: { field: 'shop' }"]} chart />
 
 ## Let Abscisse do the sums
 
-Give your rows one by one. `period` groups their dates by month, and `compute` adds up each month.
+Rows can be given one by one. `period` groups the dates, and `compute` reduces the values of each group to one figure.
 
 <Example file="changes/sums.js" mark={["period: 'month'", "compute: 'sum'"]} chart />
 
-`compute` also takes `'avg'`, `'count'`, `'min'` and `'max'`.
-
 ## Choose how it looks
 
-`spec` says what to draw, and `options` how: a title, the values above the bars, your colors.
+`spec` says what to draw, and `options` how to draw it. Every option has a default.
 
 <Example file="changes/options.js" mark={['options']} chart />
 
 ## When something is wrong
 
-A chart that cannot be drawn says why in its place. Here, the column is `cups`, and the description asks for `cup`:
+What cannot be drawn shows a message in place of the chart, which says what is wrong.
 
 <Example file="changes/mistake.js" mark={["field: 'cup'"]} chart />
 
 ## Next
 
 - [Choose a kind from your question](https://github.com/sfaut/abscisse/blob/master/GUIDE.md), in one page, which you can also give to an AI.
-- [Draw the rows of a server](https://github.com/sfaut/abscisse/blob/master/README.md#from-a-server).
+- [Give your own data](/abscisse/data/), whatever its form.

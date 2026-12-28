@@ -14,6 +14,7 @@ const spec = {
 
 const options = {
   title: { text: 'Cups sold in March' },
+  // The value of each bar, above it
   valueLabels: { show: 'all' },
   colors: ['#885eb1'],
 }
