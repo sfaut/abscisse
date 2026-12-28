@@ -1,2 +1,4 @@
 dist/
 package-lock.json
+site/dist/
+site/.astro/

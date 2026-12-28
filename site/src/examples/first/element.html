@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Cups sold</title>
+
+<abscisse-chart id="chart" style="height: 20rem"></abscisse-chart>
+
+<script type="module">
+  import 'https://unpkg.com/abscisse'
+
+  const data = [
+    { shop: 'Port', cups: 412 },
+    { shop: 'Park', cups: 366 },
+    { shop: 'Market', cups: 248 },
+  ]
+
+  const spec = {
+    kind: 'bar',
+    x: { field: 'shop' },
+    y: [{ field: 'cups' }],
+  }
+
+  Object.assign(document.getElementById('chart'), { data, spec })
+</script>
