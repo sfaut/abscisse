@@ -279,6 +279,42 @@ describe('tableFromRows', () => {
     })
   })
 
+  it.each([
+    ['month', '2026-01-01', '2026-01'],
+    ['month', '2026-01-01T00:00:00.000Z', '2026-01'],
+    ['month', '2026-01-01 00:00:00', '2026-01'],
+    ['month', '2026-01', '2026-01'],
+    ['quarter', '2026-04-01', '2026-Q2'],
+    ['quarter', '2026-Q2', '2026-Q2'],
+    ['year', '2026-01-01', '2026'],
+    ['decade', '2020-01-01', '202X'],
+    ['week', '2026-01-26', '2026-W05'],
+    ['day', '2026-01-26T00:00:00', '2026-01-26'],
+    ['hour', '2026-01-26 10:00:00', '2026-01-26T10'],
+  ] as const)('names a %s written %s', (period, written, name) => {
+    const { columns } = tableFromRows([{ at: written, amount: 1 }], {
+      groups: [{ field: 'at', period }],
+      measures: sum,
+    })
+    expect(columns[0]?.values).toEqual([name])
+  })
+
+  it('names an interval by its first instant', () => {
+    const { columns } = tableFromRows([{ at: '2026-01-26 10:20:00', amount: 1 }], {
+      groups: [{ field: 'at', period: { every: 10, unit: 'minute' } }],
+      measures: sum,
+    })
+    expect(columns[0]?.values).toEqual(['2026-01-26T10:20'])
+  })
+
+  it('keeps what is not the start of a period', () => {
+    const { columns } = tableFromRows(
+      ['2026-01-15', '2025-12-31T23:00:00.000Z', null].map((at) => ({ at, amount: 1 })),
+      { groups: [{ field: 'at', period: 'month' }], measures: sum },
+    )
+    expect(columns[0]?.values).toEqual(['2026-01-15', '2025-12-31T23:00:00.000Z', null])
+  })
+
   it('refuses two measures of one column', () => {
     const twice = { ...query, measures: [...sum, { field: 'amount', compute: 'avg' }] }
     expect(() => tableFromRows([], twice)).toThrow('two measures of "amount"')
