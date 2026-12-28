@@ -195,14 +195,19 @@ The names come from the page: the server checks each column and each computation
 
 A period is answered by its name, or by its first instant as `date_trunc` gives it (`2026-04-01` for `2026-Q2`):
 
-| Period      | Name      | Period   | Name                  |
-| ----------- | --------- | -------- | --------------------- |
-| `century`   | `20XX`    | `week`   | `2026-W05` (ISO 8601) |
-| `decade`    | `202X`    | `day`    | `2026-01-26`          |
-| `year`      | `2026`    | `hour`   | `2026-01-26T10`       |
-| `half-year` | `2026-H1` | `minute` | `2026-01-26T10:20`    |
-| `quarter`   | `2026-Q2` | `second` | `2026-01-26T10:20:05` |
-| `month`     | `2026-01` |          |                       |
+| Period      | Name                  |
+| ----------- | --------------------- |
+| `century`   | `20XX`                |
+| `decade`    | `202X`                |
+| `year`      | `2026`                |
+| `half-year` | `2026-H1`             |
+| `quarter`   | `2026-Q2`             |
+| `month`     | `2026-01`             |
+| `week`      | `2026-W05` (ISO 8601) |
+| `day`       | `2026-01-26`          |
+| `hour`      | `2026-01-26T10`       |
+| `minute`    | `2026-01-26T10:20`    |
+| `second`    | `2026-01-26T10:20:05` |
 
 `dataSource(rows)` makes a source from rows or columns, with every capability.
 
