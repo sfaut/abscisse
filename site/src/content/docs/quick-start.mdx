@@ -5,6 +5,7 @@ description: A first chart in a few lines, then four changes to make it yours.
 
 import { TabItem, Tabs } from '@astrojs/starlight/components'
 import Example from '../../components/Example.astro'
+import Terminal from '../../components/Terminal.astro'
 
 A first chart in a few lines, then four changes to make it yours.
 
@@ -12,12 +13,24 @@ A first chart in a few lines, then four changes to make it yours.
 
 <Tabs syncKey="stack">
   <TabItem label="Vue">
-    Run `npm install abscisse`. The chart follows `data` when it changes.
+    Install the package, in the folder of your application:
+
+    <Terminal command="npm install abscisse" />
+
+    Then write the component. The chart follows `data` when it changes.
+
     <Example file="first/Chart.vue" title="SalesChart.vue" />
+
   </TabItem>
   <TabItem label="ESM">
-    Run `npm install abscisse`, in an application built with Vite or another bundler.
+    Install the package, in the folder of an application built with Vite or another bundler:
+
+    <Terminal command="npm install abscisse" />
+
+    Then write the page:
+
     <Example file="first/esm.html" title="index.html" />
+
   </TabItem>
   <TabItem label="CDN">
     Nothing to install: the whole library is one file, read from a CDN. Save this page as `chart.html`, and open it in a browser.
@@ -28,9 +41,18 @@ A first chart in a few lines, then four changes to make it yours.
     <Example file="first/element.html" title="chart.html" />
   </TabItem>
   <TabItem label="TypeScript">
-    Run `npm install abscisse`: the types come with it, and your editor suggests every setting. The page holds the place of the chart, and loads the file:
+    Install the package, in the folder of your application. The types come with it:
+
+    <Terminal command="npm install abscisse" />
+
+    Then write the page, which holds the place of the chart and loads the file:
+
     <Example file="first/typescript.html" title="index.html" />
+
+    And the file, where your editor suggests every setting:
+
     <Example file="first/chart.ts" title="chart.ts" />
+
   </TabItem>
 </Tabs>
 

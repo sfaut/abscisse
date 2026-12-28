@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url'
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 
+import { code } from './src/code.ts'
+
 /**
  * Address of a source file of the library.
  *
@@ -31,8 +33,7 @@ export default defineConfig({
         SiteTitle: './src/components/SiteTitle.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
       },
-      // A line too long for the screen goes on below: no code scrolls sideways.
-      expressiveCode: { defaultProps: { wrap: true } },
+      expressiveCode: code,
       social: [{ icon: 'github', label: 'Source code', href: 'https://github.com/sfaut/abscisse' }],
       sidebar: [{ label: 'Start', items: ['quick-start'] }],
     }),
