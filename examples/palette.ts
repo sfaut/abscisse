@@ -1,6 +1,6 @@
 /**
  * Colors of the examples: those of Metabase, its eight colors, their lighter tones, then their
- * darker ones (`docs/roadmaps/ABSCISSE.md`, decision 23). They show a palette given by the page,
+ * darker ones (Prisme, `docs/roadmaps/ABSCISSE.md`, decision 23). They show a palette given by the page,
  * where the library alone draws in its own.
  */
 export const METABASE: string[] = [

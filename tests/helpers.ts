@@ -1,5 +1,5 @@
 /**
- * What several tests share: the sales of the study (`docs/ideas/CHART-LIBRARY.md`, case 3), and
+ * What several tests share: the sales of the study (Prisme, `docs/ideas/CHART-LIBRARY.md`, case 3), and
  * the wait for a chart.
  */
 

@@ -24,12 +24,11 @@
     "waffle"
   ],
   "author": "Sébastien Faut",
-  "homepage": "https://github.com/sfaut/prisme/tree/master/packages/abscisse#readme",
-  "bugs": "https://github.com/sfaut/prisme/issues",
+  "homepage": "https://github.com/sfaut/abscisse#readme",
+  "bugs": "https://github.com/sfaut/abscisse/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sfaut/prisme.git",
-    "directory": "packages/abscisse"
+    "url": "git+https://github.com/sfaut/abscisse.git"
   },
   "license": "MIT",
   "type": "module",

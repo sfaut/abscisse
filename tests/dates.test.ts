@@ -100,7 +100,7 @@ describe('periods', () => {
 })
 
 describe('intervals', () => {
-  // Measured on DuckDB 2.0.1: docs/reference/SQL-COMPARISON.md, section 3.24.
+  // Measured on DuckDB 2.0.1: Prisme, docs/reference/SQL-COMPARISON.md, section 3.24.
   it.each<[number, Period, string, string]>([
     [10, 'minute', '2026-01-04 10:27:31', '2026-01-04T10:20'],
     [7, 'minute', '2026-01-04 10:27:31', '2026-01-04T10:21'],

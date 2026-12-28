@@ -80,7 +80,7 @@ A chart is made of **what** to draw (`spec`), its figures (`data`) and, if neede
 | `unit`      | One mark per unit: waffle, assembly, pictograms       | `options.unit`      |
 | `heatmap`   | Two dimensions and a color, or days in a calendar     | `options.heatmap`   |
 
-Every setting has a default. They are described in the types, which an editor shows, and in `schema.json`. [`GUIDE.md`](https://github.com/sfaut/prisme/blob/master/packages/abscisse/GUIDE.md) helps to choose a kind and shows the frequent settings; it is written for a language model as well.
+Every setting has a default. They are described in the types, which an editor shows, and in `schema.json`. [`GUIDE.md`](https://github.com/sfaut/abscisse/blob/master/GUIDE.md) helps to choose a kind and shows the frequent settings; it is written for a language model as well.
 
 ## Data
 
@@ -274,8 +274,8 @@ npm test -- --run --update  # writes schema.json again, after a change of the se
 npm run build               # dist/: the four entries and the single file
 ```
 
-Abscisse comes from [Prisme](https://github.com/sfaut/prisme), a SQL client, and knows nothing of it. Its changes are in the [changelog](https://github.com/sfaut/prisme/blob/master/packages/abscisse/CHANGELOG.md).
+Abscisse comes from [Prisme](https://github.com/sfaut/prisme), a SQL client, and knows nothing of it. Its changes are in the [changelog](https://github.com/sfaut/abscisse/blob/master/CHANGELOG.md).
 
 ## License
 
-[MIT](https://github.com/sfaut/prisme/blob/master/packages/abscisse/LICENSE). The single file holds modules of D3, whose licenses are in `dist/abscisse.licenses.md`.
+[MIT](https://github.com/sfaut/abscisse/blob/master/LICENSE). The single file holds modules of D3, whose licenses are in `dist/abscisse.licenses.md`.

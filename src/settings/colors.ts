@@ -1,7 +1,7 @@
 /**
  * Colors of the library, for an application that gives none: eight distinct ones, their lighter
  * tones, then their darker ones, each at a distance of 17 or more (OKLab × 100) from its color
- * (`docs/roadmaps/ABSCISSE.md`, decision 17).
+ * (Prisme, `docs/roadmaps/ABSCISSE.md`, decision 17).
  */
 export const DEFAULT_COLORS: readonly string[] = [
   '#217bf4',

@@ -1,7 +1,7 @@
 /**
  * Intervals of dates: a period of the calendar (a month, an ISO week...) or a number of
  * units (10 minutes, 5 years). Both follow one rule, that of `time_bucket` in DuckDB
- * (`docs/reference/SQL-COMPARISON.md`, section 3.24): every interval lasts the same number of units,
+ * (Prisme, `docs/reference/SQL-COMPARISON.md`, section 3.24): every interval lasts the same number of units,
  * counted without a break from an origin, 2000-01-01 for months and longer units, 2000-01-03, a
  * Monday, for the others. A period is an interval of one unit.
  *

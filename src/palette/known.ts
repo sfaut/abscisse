@@ -1,6 +1,6 @@
 /**
  * Known palettes, their colors kept as they are, and those of Abscisse. The source of each one is
- * in `docs/ideas/CHART-LIBRARY.md`, section "Beside the charts".
+ * in Prisme, `docs/ideas/CHART-LIBRARY.md`, section "Beside the charts".
  */
 
 import { type Shades, shadesOf } from './palette'
