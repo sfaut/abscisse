@@ -6,6 +6,7 @@ Versions follow [semantic versioning](https://semver.org/). Until v1.0.0, a mino
 
 - In TypeScript, rows typed by an `interface` are accepted, as those typed by a `type` already were.
 - `tableFromRows` accepts a period written as its first instant, as `date_trunc` does: `2026-01-01` for the month `2026-01`. The axis then shows months, and no longer days.
+- A chart drawn before the font of the page has arrived is drawn again with it: a text of its legend could be cut.
 
 ## v0.1.0 (2026-12-27)
 

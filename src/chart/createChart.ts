@@ -313,6 +313,9 @@ export function createChart(element: HTMLElement, input: ChartInput): Chart {
   // The page follows the system by itself; the texts over the colors are chosen again.
   const scheme = element.ownerDocument.defaultView?.matchMedia?.('(prefers-color-scheme: dark)')
   scheme?.addEventListener('change', draw)
+  // A font of the page may arrive after the drawing: its texts have other widths.
+  const fonts = element.ownerDocument.fonts as FontFaceSet | undefined
+  fonts?.addEventListener('loadingdone', draw)
 
   schedule()
 
@@ -340,6 +343,7 @@ export function createChart(element: HTMLElement, input: ChartInput): Chart {
       destroyed = true
       stopReading()
       scheme?.removeEventListener('change', draw)
+      fonts?.removeEventListener('loadingdone', draw)
       reader.destroy()
       stage.remove()
       emitter.clear()
