@@ -1,0 +1,4 @@
+{
+  "groups": [{ "field": "sold_at", "period": "month" }],
+  "measures": [{ "field": "cups", "compute": "sum" }]
+}
