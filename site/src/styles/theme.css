@@ -102,3 +102,9 @@ starlight-tabs [role='tab'] {
 .expressive-code .frame .copy button:is(:hover, :focus-visible) {
   opacity: 1;
 }
+
+@media (min-width: 50rem) {
+  .sl-markdown-content td code {
+    white-space: nowrap;
+  }
+}

@@ -37,5 +37,11 @@ export default defineConfig(
       ],
     },
   },
+  {
+    name: 'abscisse/examples',
+    // Some examples of the site are a part of a script, which the next one uses.
+    files: ['site/src/examples/**'],
+    rules: { '@typescript-eslint/no-unused-vars': 'off' },
+  },
   skipFormatting,
 )

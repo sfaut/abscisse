@@ -1,0 +1,69 @@
+---
+title: Data as you already have it
+description: Rows, columns or the answer of a server, one description for all of them.
+sidebar:
+  label: Your data
+---
+
+import Example from '../../components/Example.astro'
+
+Rows, columns or the answer of a server: give it as it is.
+
+## Three ways to have it
+
+**Rows**, one object each:
+
+<Example file="data/rows.js" />
+
+**Columns**, one list of values each:
+
+<Example file="data/columns.js" />
+
+**A server**, whose answer is rows or columns:
+
+<Example file="data/server.js" />
+
+## Then, always the same
+
+One description, whatever the form of the data. `compute` says how the values of a shop become one figure.
+
+<Example file="data/same.js" with="data/rows.js" mark={["compute: 'sum'"]} chart />
+
+## Already computed
+
+When each shop already has its figure, leave `compute` out: the values are drawn as they come. This is the same chart.
+
+<Example file="data/computed.js" mark={["{ field: 'cups' }"]} />
+
+Given the first rows, with three orders of the port, this description draws nothing: the chart never picks one of them, and says what to do.
+
+```text
+3 values for "Port": say what to compute, with compute: "sum" for example
+```
+
+## What a value can be
+
+| Value   | Written                                | To know                                                                |
+| ------- | -------------------------------------- | ---------------------------------------------------------------------- |
+| Number  | `412`, `4.5` or `'412'`                | A number in a text is read too, as databases send their decimals.      |
+| Text    | `'Port'`                               |                                                                        |
+| Date    | `'2026-01-05'` or `'2026-01-05T10:27'` | The year comes first. A time is kept as written, without a conversion. |
+| Nothing | `null`, or the property left out       | Nothing is drawn there, which differs from `0`.                        |
+
+A `Date` of JavaScript becomes a text with `date.toISOString()`, in universal time.
+
+Any other value is refused, with its column and its row, counted from 0:
+
+```text
+"sold_at" holds "05/01/2026" in row 0, not a date
+```
+
+## When the data changes
+
+Give it again. In Vue, the chart follows a `ref` by itself.
+
+<Example file="data/update.js" mark={['chart.update({ data })']} />
+
+## Too much to send
+
+When there are too many rows to send, the server computes what each chart asks, and sends the figures alone. Your data is then [a source](https://github.com/sfaut/abscisse/blob/master/README.md#a-source-the-server-computes-what-the-chart-asks).
