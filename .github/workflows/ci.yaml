@@ -1,5 +1,5 @@
 # Checks of Abscisse: format, lint, types, tests, build. On each push to master, on each pull
-# request, and before a publication (publish.yaml calls this file). A change that only touches
+# request, by hand, and before a publication (publish.yaml calls this file). A change that only touches
 # the changelog or the license starts nothing; the README and the guide are read by the tests.
 
 name: CI
@@ -11,6 +11,7 @@ on:
   pull_request:
     paths-ignore: [CHANGELOG.md, LICENSE]
   workflow_call:
+  workflow_dispatch:
 
 permissions:
   contents: read
