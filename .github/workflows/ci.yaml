@@ -1,0 +1,40 @@
+# Checks of Abscisse: format, lint, types, tests, build. On each push to master, on each pull
+# request, and before a publication (publish.yaml calls this file). A change that only touches
+# the changelog or the license starts nothing; the README and the guide are read by the tests.
+
+name: CI
+
+on:
+  push:
+    branches: [master]
+    paths-ignore: [CHANGELOG.md, LICENSE]
+  pull_request:
+    paths-ignore: [CHANGELOG.md, LICENSE]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          # Nothing a publication relies on comes from a cache.
+          package-manager-cache: false
+      - run: npm ci
+      # The scripts lint and format fix the files: here, the tools only check.
+      - name: Format (Prettier)
+        run: npx prettier --check --experimental-cli .
+      - name: Lint (ESLint)
+        run: npx eslint .
+      - name: Types (tsc)
+        run: npm run type-check
+      - name: Tests (Vitest)
+        run: npx vitest --run
+      - name: Build
+        run: npm run build

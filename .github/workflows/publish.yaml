@@ -1,0 +1,47 @@
+# Hands a version over to npm, from its tag (v0.2.0): the checks, then the package, which waits on
+# npm until the maintainer approves it with their second factor. Nothing is public before.
+#
+# npm recognizes this file by its name, declared on the page of the package (trusted publisher):
+# no secret is kept here. https://docs.npmjs.com/trusted-publishers
+
+name: Publish
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yaml
+
+  publish:
+    name: Package for npm
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      # The version of npm that comes with Node may not know the packages that wait.
+      - run: npm install --global npm@12
+      - name: The version is that of the tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version=$(jq --raw-output .version package.json)
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::package.json holds $version, and the tag is $TAG."
+            exit 1
+          fi
+      - run: npm ci
+      # The script prepack builds the library.
+      - run: npm stage publish
