@@ -27,7 +27,10 @@ export default defineConfig({
         '@fontsource-variable/geist-mono/index.css',
         './src/styles/theme.css',
       ],
-      components: { SiteTitle: './src/components/SiteTitle.astro' },
+      components: {
+        SiteTitle: './src/components/SiteTitle.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+      },
       // A line too long for the screen goes on below: no code scrolls sideways.
       expressiveCode: { defaultProps: { wrap: true } },
       social: [{ icon: 'github', label: 'Source code', href: 'https://github.com/sfaut/abscisse' }],
