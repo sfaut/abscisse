@@ -101,9 +101,9 @@ describe('README, from a server', () => {
   })
 
   it('names the periods as the library does', async () => {
-    const periods = [...section.matchAll(/\| `([a-z-]+)` +\| `([\dTXHQW:-]+)`/g)]
-    expect(periods.length).toBe(11)
-    const at = '2026-01-26T10:20:05'
+    const periods = [...section.matchAll(/\| `([a-z-]+)` +\| `([\dTXHQW:.-]+)`/g)]
+    expect(periods.length).toBe(13)
+    const at = '2026-01-26T10:20:05.123456'
     for (const [, period, name] of periods) {
       const date = period === 'quarter' ? '2026-04-01' : at
       const query = {
