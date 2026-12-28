@@ -32,13 +32,11 @@ describe('guide', () => {
 })
 
 describe('package', () => {
-  it('names its own version wherever an address does', () => {
+  it('names its own version wherever an address names one', () => {
     const { version } = JSON.parse(read('package.json')) as { version: string }
-    for (const text of [guide, read('README.md')]) {
-      const named = [...text.matchAll(/abscisse@([\d.]+)/g)].map(([, one]) => one)
-      expect(named.length).toBeGreaterThan(0)
-      expect(new Set(named)).toEqual(new Set([version]))
-    }
+    const texts = [guide, read('README.md')].join('\n')
+    const named = [...texts.matchAll(/abscisse@([\d.]+)/g)].map(([, one]) => one)
+    expect(new Set(named)).toEqual(new Set([version]))
     expect(read('CHANGELOG.md')).toContain(`## v${version} `)
   })
 })

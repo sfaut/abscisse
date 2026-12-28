@@ -12,7 +12,7 @@ Nothing to install, from a CDN: one file, which also defines the element `<absci
 <div id="sales" style="height: 20rem"></div>
 
 <script type="module">
-  import { createChart } from 'https://cdn.jsdelivr.net/npm/abscisse@0.1.0'
+  import { createChart } from 'https://unpkg.com/abscisse'
 
   createChart(document.getElementById('sales'), {
     spec: { kind: 'bar', x: { field: 'country' }, y: [{ field: 'amount' }] },
@@ -24,7 +24,7 @@ Nothing to install, from a CDN: one file, which also defines the element `<absci
 </script>
 ```
 
-`https://unpkg.com/abscisse@0.1.0` gives the same file. For an application with a build:
+This address gives the latest version. Until v1.0.0, a minor version may change the API: a page that must not change names its version, `https://unpkg.com/abscisse@0.1.0`. For an application with a build:
 
 ```
 npm install abscisse

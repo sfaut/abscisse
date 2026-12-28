@@ -113,7 +113,7 @@ In a page, from a CDN, without anything to install:
 <abscisse-chart id="chart" style="height: 20rem"></abscisse-chart>
 
 <script type="module">
-  import 'https://cdn.jsdelivr.net/npm/abscisse@0.1.0'
+  import 'https://unpkg.com/abscisse'
 
   Object.assign(document.getElementById('chart'), {
     spec: { kind: 'bar', x: { field: 'country' }, y: [{ field: 'amount' }] },
