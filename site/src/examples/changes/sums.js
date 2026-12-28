@@ -11,7 +11,9 @@ const data = [
 
 const spec = {
   kind: 'bar',
+  // Also 'day', 'week', 'quarter', 'year'…
   x: { field: 'sold_at', period: 'month' },
+  // Also 'avg', 'count', 'min', 'max'
   y: [{ field: 'cups', compute: 'sum' }],
 }
 

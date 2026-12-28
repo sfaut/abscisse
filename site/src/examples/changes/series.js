@@ -13,6 +13,7 @@ const spec = {
   kind: 'line',
   x: { field: 'month' },
   y: [{ field: 'cups' }],
+  // One line per shop
   series: { field: 'shop' },
 }
 

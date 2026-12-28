@@ -25,17 +25,17 @@ Rows, columns or the answer of a server: give it as it is.
 
 ## Then, always the same
 
-One description, whatever the form of the data. `compute` says how the values of a shop become one figure.
+The description does not depend on the form of the data. `compute` says how the values of a group become one figure.
 
 <Example file="data/same.js" with="data/rows.js" mark={["compute: 'sum'"]} chart />
 
 ## Already computed
 
-When each shop already has its figure, leave `compute` out: the values are drawn as they come. This is the same chart.
+Without `compute`, the values are drawn as they come: one per group. Figures computed beforehand give the same chart as the rows they come from.
 
 <Example file="data/computed.js" mark={["{ field: 'cups' }"]} />
 
-Given the first rows, with three orders of the port, this description draws nothing: the chart never picks one of them, and says what to do.
+When a group holds several values, the chart never picks one. A message takes its place, and says what to do:
 
 ```text
 3 values for "Port": say what to compute, with compute: "sum" for example
@@ -60,10 +60,10 @@ Any other value is refused, with its column and its row, counted from 0:
 
 ## When the data changes
 
-Give it again. In Vue, the chart follows a `ref` by itself.
+The chart is drawn again when it is given its data again. In Vue, it follows a `ref` by itself.
 
 <Example file="data/update.js" mark={['chart.update({ data })']} />
 
 ## Too much to send
 
-When there are too many rows to send, the server computes what each chart asks, and sends the figures alone. Your data is then [a source](https://github.com/sfaut/abscisse/blob/master/README.md#a-source-the-server-computes-what-the-chart-asks).
+The server can compute what each chart asks, and send the figures alone. `data` is then [a source](https://github.com/sfaut/abscisse/blob/master/README.md#a-source-the-server-computes-what-the-chart-asks).

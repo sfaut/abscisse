@@ -1,3 +1,4 @@
+// One row per shop, already added up
 const data = [
   { shop: 'Port', cups: 9 },
   { shop: 'Park', cups: 5 },
