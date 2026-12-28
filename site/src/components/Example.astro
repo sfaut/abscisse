@@ -13,11 +13,13 @@ interface Props {
   mark?: string[]
   /** File that comes before this one, when it is not whole by itself. */
   with?: string
+  /** File that the server answers with, when the example asks one. */
+  answer?: string
   /** Draws the chart under the code. */
   chart?: boolean
 }
 
-const { file, title, mark = [], with: before, chart = false } = Astro.props
+const { file, title, mark = [], with: before, answer, chart = false } = Astro.props
 const files = import.meta.glob<string>('../examples/**/*', {
   query: '?raw',
   import: 'default',
@@ -28,7 +30,7 @@ if (code === undefined) throw new Error(`No example ${file}`)
 ---
 
 <Code {code} lang={file.split('.').at(-1)!} {title} {mark} />
-{chart && <div class="drawn" data-example={before ? `${before} ${file}` : file} />}
+{chart && <div class="drawn" data-example={before ? `${before} ${file}` : file} data-answer={answer && files[`../examples/${answer}`]} />}
 
 <script>
   // Each file runs as the reader would run it: it finds its place under the name it asks for.
@@ -36,7 +38,7 @@ if (code === undefined) throw new Error(`No example ${file}`)
     query: '?raw',
     import: 'default',
   })
-  import * as abscisse from 'abscisse'
+  import { createChart, tableFromRows } from 'abscisse'
 
   for (const place of document.querySelectorAll<HTMLElement>('[data-example]')) {
     const files = place.dataset.example!.split(' ')
@@ -45,7 +47,9 @@ if (code === undefined) throw new Error(`No example ${file}`)
       const script = /<script[^>]*>(.*?)<\/script>/s.exec(code)?.[1] ?? code
       const body = script.replace(/^\s*import .*$/gm, '')
       const page = { getElementById: () => place }
-      new Function('createChart', 'document', body)(abscisse.createChart, page)
+      const names = ['createChart', 'tableFromRows', 'document', 'fetch']
+      const server = () => Promise.resolve(new Response(place.dataset.answer))
+      new Function(...names, body)(createChart, tableFromRows, page, server)
     })
   }
 </script>

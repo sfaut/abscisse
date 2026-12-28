@@ -7,8 +7,8 @@ import { stripTypeScriptTypes } from 'node:module'
 
 import { describe, expect, it, vi } from 'vitest'
 
-import { checkChart, type ChartInput, dataSource } from '../src'
-import type { Rows } from '../src/contracts/data'
+import { checkChart, type ChartInput, dataSource, tableFromRows } from '../src'
+import type { DataQuery, DataSource, Rows } from '../src/contracts/data'
 
 const FOLDER = 'site/src/examples'
 
@@ -121,6 +121,87 @@ describe('Your data', () => {
     }
     const [problem] = await checkChart({ data: [{ sold_at: '05/01/2026', cups: 1 }], spec })
     expect(page).toContain(`\n${problem?.text}\n`)
+  })
+})
+
+describe('Sources', () => {
+  const page = readFileSync('site/src/content/docs/sources.mdx', 'utf8')
+  const read = (name: string) => readFileSync(`${FOLDER}/sources/${name}`, 'utf8')
+  const rows = JSON.parse(read('answer.json')) as Rows
+  const question = JSON.parse(read('question.json')) as DataQuery
+
+  /**
+   * Runs the source shown, before a server that gives its answer.
+   *
+   * @param answer Answer of the server.
+   */
+  function runSource(answer: Partial<Response>) {
+    const fetch = vi.fn<(address: string, sent: RequestInit) => Promise<unknown>>(() =>
+      Promise.resolve(answer),
+    )
+    let chart: ChartInput | undefined
+    const names = ['createChart', 'tableFromRows', 'document', 'fetch']
+    const create = (_: unknown, input: ChartInput) => (chart = input)
+    const body = read('source.js').replace(/^import .*$/gm, '')
+    new Function(...names, body)(create, tableFromRows, { getElementById: () => null }, fetch)
+    const { data, spec } = chart as unknown as ChartInput
+    return { data: data as DataSource, spec, fetch }
+  }
+
+  it('asks the question shown, and draws the answer shown', async () => {
+    const { data, spec, fetch } = runSource({ ok: true, json: () => Promise.resolve(rows) })
+    expect(await checkChart({ data, spec })).toEqual([])
+    expect(JSON.parse(fetch.mock.calls[0]?.[1].body as string)).toEqual(question)
+    const { columns } = await data.read(question, new AbortController().signal)
+    expect(columns.map(({ values }) => values)).toEqual([
+      ['2026-01', '2026-02', '2026-03'],
+      [412, 366, 508],
+    ])
+  })
+
+  it('tells the error of the server', async () => {
+    const { data, spec } = runSource({ ok: false })
+    const [problem] = await checkChart({ data, spec })
+    expect(problem?.text).toContain('The server does not answer')
+  })
+
+  it('answers with the query shown', () => {
+    const { DatabaseSync } = process.getBuiltinModule('node:sqlite')
+    const database = new DatabaseSync(':memory:')
+    database.exec('CREATE TABLE orders (sold_at TEXT, cups INTEGER)')
+    const insert = database.prepare('INSERT INTO orders VALUES (?, ?)')
+    for (const { sold_at, cups } of rows) {
+      insert.run(`${sold_at}-05`, cups - 2)
+      insert.run(`${sold_at}-20`, 2)
+    }
+    expect(
+      database
+        .prepare(read('figures.sql'))
+        .all()
+        .map((row) => ({ ...row })),
+    ).toEqual(rows)
+    database.close()
+  })
+
+  it('accepts and refuses what is shown, without a call to the server', async () => {
+    const code = read('limits.js')
+    const { capabilities, accepted, refused } = new Function(
+      `${code}; return { capabilities, accepted, refused }`,
+    )() as { capabilities: DataSource['capabilities'] } & Record<string, ChartInput['spec']>
+    const { data, fetch } = runSource({ ok: true, json: () => Promise.resolve([]) })
+    expect(data.capabilities).toEqual(capabilities)
+    expect(await checkChart({ data, spec: accepted! })).toEqual([])
+    fetch.mockClear()
+    const [problem] = await checkChart({ data, spec: refused! })
+    expect(code).toContain(`// ${problem?.text}\n`)
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('names the periods as the README, whose names are tested', () => {
+    const names = (text: string) =>
+      text.match(/^\| `(century|decade|year|half-year|quarter|month)`.*/gm)
+    expect(names(page)).toEqual(names(readFileSync('README.md', 'utf8')))
+    expect(names(page)).toHaveLength(6)
   })
 })
 

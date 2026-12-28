@@ -1,0 +1,70 @@
+---
+title: Let the server compute
+description: A source answers the questions of a chart. The server computes, and sends the figures alone.
+sidebar:
+  label: Sources
+---
+
+import Example from '../../components/Example.astro'
+
+A source answers the questions of a chart. The server computes, and sends the figures alone.
+
+[Rows](/abscisse/data/) are simpler, and enough as long as they can be sent. A source is for the data too large to leave its server.
+
+## One question, one answer
+
+The chart turns its description into a question: how to group, what to compute.
+
+<Example file="sources/question.json" title="Question" />
+
+The server answers with one row per group, under the names of the columns.
+
+<Example file="sources/answer.json" title="Answer" />
+
+## Write a source
+
+A source is an object of two properties: `capabilities`, what the server can compute, and `read`, which carries the question to the server and its answer to the chart. `tableFromRows` puts the rows of the answer in the order of the question.
+
+<Example
+  file="sources/source.js"
+  mark={['capabilities', 'read']}
+  answer="sources/answer.json"
+  chart
+/>
+
+`signal` stops a request that has become useless, when the chart asks another question or leaves the page. An error thrown by `read` is shown in place of the chart.
+
+## On the server
+
+A question becomes a grouped query, in the language of the database.
+
+<Example file="sources/figures.sql" />
+
+The names of the question come from the page. Before they enter a query, the server checks that each column and each computation is among those it allows.
+
+## What the source can do
+
+`capabilities` announces what a chart may ask. A chart that asks for more shows a message, and the server is not called.
+
+<Example file="sources/limits.js" mark={["period: 'week'"]} />
+
+| Capability  | Allows                                       | Value               |
+| ----------- | -------------------------------------------- | ------------------- |
+| `computes`  | The computations of `compute`                | List, required      |
+| `periods`   | The periods of `period`                      | List, required      |
+| `intervals` | Periods of a chosen length, as of 10 minutes | `true`, or left out |
+| `parts`     | The parts of a date, as the day of the week  | List, or left out   |
+| `bins`      | Classes of numbers, and so the histograms    | `true`, or left out |
+
+## How to write a period
+
+The answer names each period, or gives its first instant: `2026-Q2` or `2026-04-01`.
+
+| Period      | Name      | Period   | Name                  |
+| ----------- | --------- | -------- | --------------------- |
+| `century`   | `20XX`    | `week`   | `2026-W05` (ISO 8601) |
+| `decade`    | `202X`    | `day`    | `2026-01-26`          |
+| `year`      | `2026`    | `hour`   | `2026-01-26T10`       |
+| `half-year` | `2026-H1` | `minute` | `2026-01-26T10:20`    |
+| `quarter`   | `2026-Q2` | `second` | `2026-01-26T10:20:05` |
+| `month`     | `2026-01` |          |                       |
