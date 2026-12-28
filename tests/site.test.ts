@@ -198,10 +198,9 @@ describe('Sources', () => {
   })
 
   it('names the periods as the README, whose names are tested', () => {
-    const names = (text: string) =>
-      text.match(/^\| `(century|decade|year|half-year|quarter|month)`.*/gm)
+    const names = (text: string) => text.match(/^\| `[a-z-]+` +\| `[\dTXHQW:-]+`.*/gm)
     expect(names(page)).toEqual(names(readFileSync('README.md', 'utf8')))
-    expect(names(page)).toHaveLength(6)
+    expect(names(page)).toHaveLength(11)
   })
 })
 
