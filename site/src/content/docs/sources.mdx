@@ -48,28 +48,47 @@ The names of the question come from the page. Before they enter a query, the ser
 
 <Example file="sources/limits.js" mark={["period: 'week'"]} />
 
-| Capability  | Allows                                       | Value               |
-| ----------- | -------------------------------------------- | ------------------- |
-| `computes`  | The computations of `compute`                | List, required      |
-| `periods`   | The periods of `period`                      | List, required      |
-| `intervals` | Periods of a chosen length, as of 10 minutes | `true`, or left out |
-| `parts`     | The parts of a date, as the day of the week  | List, or left out   |
-| `bins`      | Classes of numbers, and so the histograms    | `true`, or left out |
+| Capability  | Values                                                                                                                                                          | Allows                                                      |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `computes`  | `'sum'`, `'avg'`, `'count'`, `'min'`, `'max'`, or any other name that the server knows                                                                          | The computations of `compute`                               |
+| `periods`   | `'century'`, `'decade'`, `'year'`, `'half-year'`, `'quarter'`, `'month'`, `'week'`, `'day'`, `'hour'`, `'minute'`, `'second'`, `'millisecond'`, `'microsecond'` | The periods of `period`                                     |
+| `intervals` | `true`, `false`                                                                                                                                                 | Periods of a chosen length: `{ every: 10, unit: 'minute' }` |
+| `parts`     | `'quarter'`, `'month'`, `'week'`, `'day-of-month'`, `'day-of-week'`, `'hour'`, `'minute'`, `'second'`                                                           | The parts of a date, all years together, of `part`          |
+| `bins`      | `true`, `false`                                                                                                                                                 | Classes of numbers, of `bins`, and so the histograms        |
+
+`computes` and `periods` are required, even empty. Left out, the others allow nothing.
 
 ## How to write a period
 
 The answer names each period, or gives its first instant: `2026-Q2` or `2026-04-01`.
 
-| Period      | Name                  |
-| ----------- | --------------------- |
-| `century`   | `20XX`                |
-| `decade`    | `202X`                |
-| `year`      | `2026`                |
-| `half-year` | `2026-H1`             |
-| `quarter`   | `2026-Q2`             |
-| `month`     | `2026-01`             |
-| `week`      | `2026-W05` (ISO 8601) |
-| `day`       | `2026-01-26`          |
-| `hour`      | `2026-01-26T10`       |
-| `minute`    | `2026-01-26T10:20`    |
-| `second`    | `2026-01-26T10:20:05` |
+| Period        | Name                         |
+| ------------- | ---------------------------- |
+| `century`     | `20XX`                       |
+| `decade`      | `202X`                       |
+| `year`        | `2026`                       |
+| `half-year`   | `2026-H1`                    |
+| `quarter`     | `2026-Q2`                    |
+| `month`       | `2026-01`                    |
+| `week`        | `2026-W05` (ISO 8601)        |
+| `day`         | `2026-01-26`                 |
+| `hour`        | `2026-01-26T10`              |
+| `minute`      | `2026-01-26T10:20`           |
+| `second`      | `2026-01-26T10:20:05`        |
+| `millisecond` | `2026-01-26T10:20:05.123`    |
+| `microsecond` | `2026-01-26T10:20:05.123456` |
+
+## How to write a part
+
+The answer gives each part of a date as a number.
+
+| Part           | Number              |
+| -------------- | ------------------- |
+| `quarter`      | 1 to 4              |
+| `month`        | 1 to 12             |
+| `week`         | 1 to 53 (ISO 8601)  |
+| `day-of-month` | 1 to 31             |
+| `day-of-week`  | 1 to 7, from Monday |
+| `hour`         | 0 to 23             |
+| `minute`       | 0 to 59             |
+| `second`       | 0 to 59             |

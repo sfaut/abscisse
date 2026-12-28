@@ -198,9 +198,32 @@ describe('Sources', () => {
   })
 
   it('names the periods as the README, whose names are tested', () => {
-    const names = (text: string) => text.match(/^\| `[a-z-]+` +\| `[\dTXHQW:-]+`.*/gm)
+    const names = (text: string) => text.match(/^\| `[a-z-]+` +\| `[\dTXHQW:.-]+`.*/gm)
     expect(names(page)).toEqual(names(readFileSync('README.md', 'utf8')))
-    expect(names(page)).toHaveLength(11)
+    expect(names(page)).toHaveLength(13)
+  })
+
+  it('lists every value of the capabilities, and the numbers of the parts', async () => {
+    const row = (name: string) => new RegExp(`^\\| \`${name}\` .*$`, 'm').exec(page)?.[0] ?? ''
+    const values = (name: string) =>
+      [...(row(name).split('|')[2] ?? '').matchAll(/`'([\w-]+)'`/g)].map(([, value]) => value)
+    const { capabilities } = dataSource([])
+    expect(values('computes')).toEqual(capabilities.computes)
+    expect(values('periods')).toEqual(capabilities.periods)
+    expect(values('parts')).toEqual(capabilities.parts)
+    const numbers = page.split('## How to write a part')[1] ?? ''
+    for (const part of capabilities.parts ?? []) {
+      const [, from, to] = new RegExp(`\\| \`${part}\` +\\| (\\d+) to (\\d+)`).exec(numbers) ?? []
+      const query = { groups: [{ field: 'at', part }], measures: [{ field: 'n', compute: 'sum' }] }
+      const { columns } = await dataSource([
+        // A Monday, a Sunday, and a day of a week 53
+        { at: '2026-01-26T00:00:00', n: 1 },
+        { at: '2026-05-31T23:59:59', n: 1 },
+        { at: '2026-12-31T12:00:00', n: 1 },
+      ]).read(query, new AbortController().signal)
+      const answered = columns[0]?.values as number[]
+      expect([part, answered[0], answered.at(-1)]).toEqual([part, Number(from), Number(to)])
+    }
   })
 })
 

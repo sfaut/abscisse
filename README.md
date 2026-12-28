@@ -191,23 +191,25 @@ The names come from the page: the server checks each column and each computation
 | `parts`     | `part: 'day-of-week'`, if listed                    | `this source cannot group by part "day-of-week"`         |
 | `bins`      | `bins: { width: 5 }`, and the histograms, if `true` | `this source cannot group by bins`                       |
 
-`computes` and `periods` are required, even empty; the others are not.
+`computes` and `periods` are required, even empty; the others are not. `computes` takes `sum`, `avg`, `count`, `min`, `max`, or any other name that the server knows; `periods`, those of the table below; `parts`, `quarter`, `month`, `week`, `day-of-month`, `day-of-week`, `hour`, `minute` and `second`, which are answered as numbers, from 1 for January and for Monday, from 0 for midnight.
 
 A period is answered by its name, or by its first instant as `date_trunc` gives it (`2026-04-01` for `2026-Q2`):
 
-| Period      | Name                  |
-| ----------- | --------------------- |
-| `century`   | `20XX`                |
-| `decade`    | `202X`                |
-| `year`      | `2026`                |
-| `half-year` | `2026-H1`             |
-| `quarter`   | `2026-Q2`             |
-| `month`     | `2026-01`             |
-| `week`      | `2026-W05` (ISO 8601) |
-| `day`       | `2026-01-26`          |
-| `hour`      | `2026-01-26T10`       |
-| `minute`    | `2026-01-26T10:20`    |
-| `second`    | `2026-01-26T10:20:05` |
+| Period        | Name                         |
+| ------------- | ---------------------------- |
+| `century`     | `20XX`                       |
+| `decade`      | `202X`                       |
+| `year`        | `2026`                       |
+| `half-year`   | `2026-H1`                    |
+| `quarter`     | `2026-Q2`                    |
+| `month`       | `2026-01`                    |
+| `week`        | `2026-W05` (ISO 8601)        |
+| `day`         | `2026-01-26`                 |
+| `hour`        | `2026-01-26T10`              |
+| `minute`      | `2026-01-26T10:20`           |
+| `second`      | `2026-01-26T10:20:05`        |
+| `millisecond` | `2026-01-26T10:20:05.123`    |
+| `microsecond` | `2026-01-26T10:20:05.123456` |
 
 `dataSource(rows)` makes a source from rows or columns, with every capability.
 
