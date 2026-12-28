@@ -32,6 +32,15 @@ npm run examples         # page of examples, served from the sources
 
 All of them pass before a commit, except the last one.
 
+In `site/`, a package of its own, never part of the one on npm:
+
+```
+npm run dev              # site on http://localhost:4321/abscisse/, drawn by the sources of the library
+npm run build            # site/dist, which GitHub Pages serves
+```
+
+An example of the site is a file of `site/src/examples/`, shown by the component `Example` and run by `tests/site.test.ts`.
+
 ## Git
 
 Exception to the general "read-only" directive: in this repository, Claude Code makes the commits, and creates, merges and deletes local branches.

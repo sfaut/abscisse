@@ -15,7 +15,7 @@ const FOREIGN = [
 ]
 
 export default defineConfig(
-  globalIgnores(['dist/**']),
+  globalIgnores(['**/dist/**', 'site/.astro/**']),
   ...tseslint.configs.recommended,
   { rules: { '@typescript-eslint/no-restricted-imports': ['error', { patterns: FOREIGN }] } },
   {

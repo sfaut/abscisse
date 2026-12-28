@@ -1,0 +1,87 @@
+/*
+ * Look of the home page, given to Starlight: indigo above, white by day and dark indigo by night,
+ * Mona Sans and Geist Mono.
+ */
+
+:root {
+  --sl-font: 'Mona Sans Variable';
+  --sl-font-mono: 'Geist Mono Variable';
+  --sl-text-h1: 2.75rem;
+  --sl-text-h2: 1.875rem;
+  --sl-text-h3: 1.375rem;
+  --sl-line-height: 1.65;
+  --sl-color-white: #f0effa;
+  --sl-color-gray-1: #e2e1f3;
+  --sl-color-gray-2: #d2d0ec;
+  --sl-color-gray-3: #b5b3d6;
+  --sl-color-gray-4: #7d7ab3;
+  --sl-color-gray-5: #413f6d;
+  --sl-color-gray-6: #26254a;
+  --sl-color-black: #17162e;
+  --sl-color-accent-low: #2d2b55;
+  --sl-color-accent: #649ee4;
+  --sl-color-accent-high: #92bced;
+  --sl-color-bg-sidebar: var(--sl-color-bg);
+  --sl-color-hairline: var(--sl-color-gray-5);
+  --sl-color-hairline-shade: var(--sl-color-gray-5);
+}
+
+:root[data-theme='light'] {
+  --sl-color-white: #232145;
+  --sl-color-gray-1: #2d2b55;
+  --sl-color-gray-2: #37355f;
+  --sl-color-gray-3: #5a5882;
+  --sl-color-gray-4: #7d7ba3;
+  --sl-color-gray-5: #c4c3da;
+  --sl-color-gray-6: #e6e8f2;
+  --sl-color-gray-7: #f0f3fa;
+  --sl-color-black: #fff;
+  --sl-color-accent-low: #dfe9f8;
+  --sl-color-accent: #2f6cc0;
+  --sl-color-accent-high: #1f4b87;
+  --sl-color-hairline: var(--sl-color-gray-6);
+  --sl-color-hairline-shade: var(--sl-color-gray-6);
+}
+
+/* The bar above keeps the colors of the night, as the opening of the home page does. */
+.page > .header {
+  color-scheme: dark;
+  background: #1a1836;
+  border-color: #1a1836;
+  color: #f0effa;
+  --sl-color-white: #f0effa;
+  --sl-color-gray-1: #e2e1f3;
+  --sl-color-gray-2: #d2d0ec;
+  --sl-color-gray-3: #b5b3d6;
+  --sl-color-gray-4: #7d7ab3;
+  --sl-color-gray-5: #625fa0;
+  --sl-color-gray-6: #3b3970;
+  --sl-color-black: #1a1836;
+  --sl-color-text-accent: #92bced;
+}
+
+h1,
+.sl-markdown-content h2 {
+  font-stretch: 110%;
+  letter-spacing: -0.03em;
+}
+
+/* The charts take the colors of the page. */
+.sl-markdown-content {
+  --abscisse-text: var(--sl-color-white);
+  --abscisse-muted: var(--sl-color-gray-3);
+  --abscisse-axis: var(--sl-color-hairline-shade);
+  --abscisse-surface: var(--sl-color-bg);
+}
+
+:root[data-theme='dark'] .sl-markdown-content {
+  --abscisse-error: #f1a5a4;
+}
+
+.drawn {
+  height: 20rem;
+}
+
+starlight-tabs [role='tab'] {
+  white-space: nowrap;
+}

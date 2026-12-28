@@ -1,0 +1,46 @@
+---
+/**
+ * An example of `src/examples`: its file as it is, then, if asked, the chart it draws.
+ */
+import { Code } from '@astrojs/starlight/components'
+
+interface Props {
+  /** File, from `src/examples`. */
+  file: string
+  /** Name shown above the code. */
+  title?: string
+  /** Texts to light in the code. */
+  mark?: string[]
+  /** Draws the chart under the code. */
+  chart?: boolean
+}
+
+const { file, title, mark = [], chart = false } = Astro.props
+const files = import.meta.glob<string>('../examples/**/*', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
+const code = files[`../examples/${file}`]
+if (code === undefined) throw new Error(`No example ${file}`)
+---
+
+<Code {code} lang={file.split('.').at(-1)!} {title} {mark} />
+{chart && <div class="drawn" data-example={file} />}
+
+<script>
+  // Each file runs as the reader would run it: it finds its place under the name it asks for.
+  const examples = import.meta.glob<string>('../examples/**/*.js', {
+    query: '?raw',
+    import: 'default',
+  })
+  import * as abscisse from 'abscisse'
+
+  for (const place of document.querySelectorAll<HTMLElement>('[data-example]')) {
+    void examples[`../examples/${place.dataset.example}`]?.().then((code) => {
+      const body = code.replace(/^import .*\n/gm, '')
+      const page = { getElementById: () => place }
+      new Function('createChart', 'document', body)(abscisse.createChart, page)
+    })
+  }
+</script>
