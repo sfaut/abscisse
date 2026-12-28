@@ -11,25 +11,25 @@ A first chart in a few lines, then four changes to make it yours.
 ## Your first chart
 
 <Tabs syncKey="stack">
-  <TabItem label="HTML">
-    Nothing to install. Save this page as `chart.html`, and open it in a browser.
+  <TabItem label="Vue">
+    Run `npm install abscisse`. The chart follows `data` when it changes.
+    <Example file="first/Chart.vue" title="SalesChart.vue" />
+  </TabItem>
+  <TabItem label="ESM">
+    Run `npm install abscisse`, in an application built with Vite or another bundler. The page holds `<div id="chart" style="height: 20rem"></div>`.
+    <Example file="first/chart.js" title="chart.js" />
+  </TabItem>
+  <TabItem label="CDN">
+    Nothing to install: the whole library is one file, read from a CDN. Save this page as `chart.html`, and open it in a browser.
     <Example file="first/page.html" title="chart.html" />
   </TabItem>
-  <TabItem label="Web component">
+  <TabItem label="Web Component">
     Nothing to install either. The same page, with the element `<abscisse-chart>`.
     <Example file="first/element.html" title="chart.html" />
   </TabItem>
-  <TabItem label="JavaScript">
-    In an application, run `npm install abscisse`. The page holds `<div id="chart" style="height: 20rem"></div>`.
-    <Example file="first/chart.js" title="chart.js" />
-  </TabItem>
   <TabItem label="TypeScript">
-    In an application, run `npm install abscisse`: the types come with it, and your editor suggests every setting. The page holds `<div id="chart" style="height: 20rem"></div>`.
+    Run `npm install abscisse`: the types come with it, and your editor suggests every setting. The page holds `<div id="chart" style="height: 20rem"></div>`.
     <Example file="first/chart.ts" title="chart.ts" />
-  </TabItem>
-  <TabItem label="Vue">
-    In an application, run `npm install abscisse`. The chart follows `data` when it changes.
-    <Example file="first/Chart.vue" title="SalesChart.vue" />
   </TabItem>
 </Tabs>
 
