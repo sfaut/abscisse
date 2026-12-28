@@ -12,7 +12,7 @@ Charts drawn in SVG from data and a short description: a library for a plain pag
 4. **Modern JavaScript only**: ES modules, ES2023.
 5. A setting is added to the types, to `schema.json` and to `checkChart` together: a test compares them.
 6. Every example shown (README, guide, site) is run by a test.
-7. A change that a user can see gets its line in `CHANGELOG.md`, under "Unreleased", in the same commit.
+7. A change that a user can see gets its line in `CHANGELOG.md`, under "Unreleased", in the same commit. The changelog and the releases have the format of those of Prisme: 🚀 Launch, a short paragraph written with the version, then, when they have something to say, ✨ New features, 💥 Breaking changes, 🗑️ Removed features, 🐞 Bug fixes, 🔒 Security, ⚙️ Internal improvements and 📝 Documentation. A line opens with its subject ("Legend: …").
 8. In v0.x, a minor version may change the API: its notes say how to follow.
 
 ## Languages

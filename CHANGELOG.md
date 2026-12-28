@@ -4,16 +4,32 @@ Versions follow [semantic versioning](https://semver.org/). Until v1.0.0, a mino
 
 ## Unreleased
 
-- In TypeScript, rows typed by an `interface` are accepted, as those typed by a `type` already were.
-- `tableFromRows` accepts a period written as its first instant, as `date_trunc` does: `2026-01-01` for the month `2026-01`. The axis then shows months, and no longer days.
-- A chart drawn before the font of the page has arrived is drawn again with it: a text of its legend could be cut.
+### 🐞 Bug fixes
+
+- Legend: a name could be cut when the font of the page arrived after the drawing. The chart is now drawn again with it.
+- Sources: `tableFromRows` accepts a period written as its first instant, as `date_trunc` does: `2026-01-01` for the month `2026-01`. The axis showed days instead of months.
+- TypeScript: rows typed by an `interface` are accepted, as those typed by a `type` already were.
+
+### 📝 Documentation
+
+- README: how to draw the rows of a server, computed or not, and how to write a source, with its `capabilities` and the names of the periods.
 
 ## v0.1.0 (2026-12-27)
 
-First version.
+### 🚀 Launch
 
-- Eleven kinds of charts, drawn in SVG from your data and a short description: line, bar, pie, histogram, ranking, Sankey, radar, funnel, gauge, unit and heatmap.
-- Data in rows, in columns, or read from a source; values drawn as they are, or computed: sum, average, count, lowest, highest, by period, by part of a date or by bin.
-- In a plain page (`createChart`), in Vue (`abscisse/vue`), as an HTML element (`abscisse/element`), or in one file from a CDN.
-- `checkChart`, every error of a chart at once, without drawing it; `schema.json`, the JSON Schema of the settings; `GUIDE.md`, to write a chart from a question.
-- Palettes, and measures of their legibility (`abscisse/palette`).
+We are proud to announce Abscisse v0.1.0, the first public version of the charting library written for [Prisme](https://github.com/sfaut/prisme). Give it your rows and a short description: it does the sums, and draws the chart in SVG.
+
+### ✨ New features
+
+- Charts: eleven kinds, line, bar, pie, histogram, ranking, Sankey, radar, funnel, gauge, unit and heatmap.
+- Data: rows, columns, or a source that reads them elsewhere, on a server for example.
+- Computations: values are drawn as they are, or computed (sum, average, count, lowest, highest), by period, by part of a date or by bin.
+- Integrations: in a plain page (`createChart`), in Vue (`abscisse/vue`), as an HTML element (`abscisse/element`), or in one file from a CDN.
+- Check: `checkChart` gives every error of a chart at once, without drawing it.
+- Palettes: ready to use, with measures of their legibility (`abscisse/palette`).
+
+### 📝 Documentation
+
+- `GUIDE.md` helps a person or a language model to go from a question to its chart.
+- `schema.json` is the JSON Schema of the settings.
