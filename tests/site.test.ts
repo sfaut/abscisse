@@ -11,6 +11,9 @@ import { checkChart, type ChartInput } from '../src'
 
 const FOLDER = 'site/src/examples'
 
+/** The first chart, one file per way to write it; the page of TypeScript only loads `chart.ts`. */
+const FIRST = readdirSync(`${FOLDER}/first`).filter((file) => file !== 'typescript.html')
+
 /**
  * Runs an example, and gives the chart it asks for.
  *
@@ -30,9 +33,9 @@ function run(file: string): ChartInput {
 }
 
 describe('Quick start', () => {
-  it.each(readdirSync(`${FOLDER}/first`))('draws the same first chart with %s', async (file) => {
+  it.each(FIRST)('draws the same first chart with %s', async (file) => {
     const chart = run(`first/${file}`)
-    expect(chart).toEqual(run('first/chart.js'))
+    expect(chart).toEqual(run('first/esm.html'))
     expect(chart.spec.kind).toBe('bar')
     expect(await checkChart(chart)).toEqual([])
   })

@@ -30,7 +30,7 @@ if (code === undefined) throw new Error(`No example ${file}`)
 
 <script>
   // Each file runs as the reader would run it: it finds its place under the name it asks for.
-  const examples = import.meta.glob<string>('../examples/**/*.js', {
+  const examples = import.meta.glob<string>(['../examples/**/*.js', '../examples/**/esm.html'], {
     query: '?raw',
     import: 'default',
   })
@@ -38,7 +38,8 @@ if (code === undefined) throw new Error(`No example ${file}`)
 
   for (const place of document.querySelectorAll<HTMLElement>('[data-example]')) {
     void examples[`../examples/${place.dataset.example}`]?.().then((code) => {
-      const body = code.replace(/^import .*\n/gm, '')
+      const script = /<script[^>]*>(.*?)<\/script>/s.exec(code)?.[1] ?? code
+      const body = script.replace(/^\s*import .*$/gm, '')
       const page = { getElementById: () => place }
       new Function('createChart', 'document', body)(abscisse.createChart, page)
     })
