@@ -94,11 +94,117 @@ const spec = {
 }
 ```
 
-It computes `sum`, `avg`, `count`, `min` and `max`. `data` can also be a source, which reads the figures elsewhere, on a server for example: an object with a `read` method, whose type is `DataSource`. `dataSource(rows)` makes one from rows or columns.
+It computes `sum`, `avg`, `count`, `min` and `max`. Values already computed need no `compute`: they are drawn as they come.
 
 Rows changed in place are drawn again when they are given again: `chart.update({ data: rows })`.
 
 What cannot be drawn shows a message in place of the chart, never a wrong chart: several values for one point without a computation, an unknown column, columns of different lengths.
+
+### From a server
+
+The rows a server answers with are given as they are. It has computed them:
+
+```js
+import { createChart } from 'abscisse'
+
+const answer = await fetch('/sales-by-shop')
+const data = await answer.json() // [{ shop: 'Port', cups: 9 }, { shop: 'Park', cups: 5 }]
+
+createChart(host, {
+  data,
+  spec: { kind: 'bar', x: { field: 'shop' }, y: [{ field: 'cups' }] },
+})
+```
+
+Or it gives them one by one, and Abscisse computes. Only `compute` changes:
+
+```js
+import { createChart } from 'abscisse'
+
+const answer = await fetch('/orders')
+const data = await answer.json() // [{ shop: 'Port', cups: 3 }, { shop: 'Park', cups: 2 }, …]
+
+createChart(host, {
+  data,
+  spec: { kind: 'bar', x: { field: 'shop' }, y: [{ field: 'cups', compute: 'sum' }] },
+})
+```
+
+### A source: the server computes what the chart asks
+
+With too many rows to send, `data` is a source (type `DataSource`): what the server can compute, and a function of yours, which Abscisse calls with its question each time it needs figures.
+
+```js
+import { createChart, tableFromRows } from 'abscisse'
+
+const orders = {
+  capabilities: {
+    computes: ['sum', 'avg', 'count'],
+    periods: ['month', 'year'],
+  },
+  async read(query, signal) {
+    const answer = await fetch('/figures', {
+      method: 'POST',
+      body: JSON.stringify(query),
+      signal,
+    })
+    if (!answer.ok) throw new Error(await answer.text())
+    return tableFromRows(await answer.json(), query)
+  },
+}
+
+createChart(host, {
+  data: orders,
+  spec: {
+    kind: 'bar',
+    x: { field: 'sold_at', period: 'month' },
+    y: [{ field: 'cups', compute: 'sum' }],
+  },
+})
+```
+
+The server receives the question, and answers with one row per group, under the names of the columns:
+
+```json
+{
+  "groups": [{ "field": "sold_at", "period": "month" }],
+  "measures": [{ "field": "cups", "compute": "sum" }]
+}
+```
+
+```json
+[
+  { "sold_at": "2026-01", "cups": 5 },
+  { "sold_at": "2026-02", "cups": 8 }
+]
+```
+
+The names come from the page: the server checks each column and each computation before it writes them into a query.
+
+`capabilities` tells what the server can do. A chart that asks for more shows a message, and the server is not called; `checkChart` gives the same one.
+
+| Capability  | What it allows                                      | Without it                                               |
+| ----------- | --------------------------------------------------- | -------------------------------------------------------- |
+| `computes`  | `compute: 'sum'`                                    | `"max" is unknown: this source computes sum, avg, count` |
+| `periods`   | `period: 'month'`                                   | `this source cannot group by period "week"`              |
+| `intervals` | `period: { every: 10, unit: 'minute' }`, if `true`  | `this source cannot group by period of 10 minute`        |
+| `parts`     | `part: 'day-of-week'`, if listed                    | `this source cannot group by part "day-of-week"`         |
+| `bins`      | `bins: { width: 5 }`, and the histograms, if `true` | `this source cannot group by bins`                       |
+
+`computes` and `periods` are required, even empty; the others are not.
+
+A period is answered by its name, or by its first instant as `date_trunc` gives it (`2026-04-01` for `2026-Q2`):
+
+| Period      | Name      | Period   | Name                  |
+| ----------- | --------- | -------- | --------------------- |
+| `century`   | `20XX`    | `week`   | `2026-W05` (ISO 8601) |
+| `decade`    | `202X`    | `day`    | `2026-01-26`          |
+| `year`      | `2026`    | `hour`   | `2026-01-26T10`       |
+| `half-year` | `2026-H1` | `minute` | `2026-01-26T10:20`    |
+| `quarter`   | `2026-Q2` | `second` | `2026-01-26T10:20:05` |
+| `month`     | `2026-01` |          |                       |
+
+`dataSource(rows)` makes a source from rows or columns, with every capability.
 
 ## Check without drawing
 
