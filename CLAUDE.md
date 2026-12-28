@@ -40,4 +40,4 @@ Exception to the general "read-only" directive: in this repository, Claude Code 
 - Each change on a local branch, with an English name, merged into `master` with `--no-ff`, then deleted. A branch that is not merged is only deleted with the agreement of the maintainer.
 - **No push, no tag and no release without the agreement of the maintainer**, given for that one. No history rewriting.
 
-A version is published from its tag `vX.Y.Z`, that of `package.json`: `.github/workflows/publish.yaml` hands the package over to npm, where it waits for the approval of the maintainer.
+A version is published from its tag `vX.Y.Z`, that of `package.json`: `.github/workflows/publish.yaml` hands the package over to npm, where it waits for the approval of the maintainer, and drafts the release on GitHub, made public after it.
