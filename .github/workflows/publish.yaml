@@ -1,5 +1,6 @@
 # Hands a version over to npm, from its tag (v0.2.0): the checks, then the package, which waits on
-# npm until the maintainer approves it with their second factor. Nothing is public before.
+# npm until the maintainer approves it with their second factor, and a draft of its release on
+# GitHub. Nothing is public before.
 #
 # npm recognizes this file by its name, declared on the page of the package (trusted publisher):
 # no secret is kept here. https://docs.npmjs.com/trusted-publishers
@@ -45,3 +46,25 @@ jobs:
       - run: npm ci
       # The script prepack builds the library.
       - run: npm stage publish
+
+  # The release of GitHub, with the notes of the changelog, stays a draft: it is made public once the
+  # package is approved on npm.
+  release:
+    name: Draft of the release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Notes of the version, then the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          awk --assign tag="$TAG" '/^## / { on = ($2 == tag) } on && !/^## /' CHANGELOG.md > notes.md
+          if ! grep --quiet '[^[:space:]]' notes.md; then
+            echo "::error::CHANGELOG.md has no notes for $TAG."
+            exit 1
+          fi
+          gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes-file notes.md
