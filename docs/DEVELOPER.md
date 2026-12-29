@@ -92,7 +92,7 @@ corners: [
 
 ### The home page
 
-`src/pages/index.astro` puts together the parts of `src/components/home/`, without Starlight. Their data and their charts are in `src/home/`: `rows.ts` (the made-up orders), `sums.ts` (what the choices of the reader give), `questions.ts`, `exchange.ts` (the exchange with an AI, whose errors are asked of the library by the build), `draw.ts` (words of the charts). The charts have the colors that the library gives by default; the one on the indigo takes their lighter tones, which are read better there.
+`src/pages/index.astro` puts together the parts of `src/components/home/`, without Starlight. Their data and their charts are in `src/home/`: `rows.ts` (the made-up orders), `sums.ts` (what the choices of the reader give), `questions.ts`, `exchange.ts` (the exchange with an AI, whose errors are asked of the library by the build), `draw.ts` (words of the charts). The charts have the colors that the library gives by default.
 
 ### The playground
 
