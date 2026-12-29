@@ -5,9 +5,10 @@
 import { describe, expect, it } from 'vitest'
 
 import { axes } from '../site/src/choices/axes'
-import { type Choice, write } from '../site/src/choices/choice'
+import { type Choice, inside, write } from '../site/src/choices/choice'
 import { settingsOf } from '../site/src/schema/settings'
 import { checkChart } from '../src'
+import type { Columns } from '../src/contracts/data'
 import type { ChartOptions } from '../src/contracts/options'
 import type { ChartSpec } from '../src/contracts/spec'
 import { draw } from './drawing'
@@ -44,6 +45,28 @@ describe.each(PAGES)('The page "%s"', (_, groups, paths) => {
       expect(await checkChart({ spec, data, options })).toEqual([])
       expect(new Function(`return ${write(options)}`)()).toEqual(options)
     }
+  })
+
+  it('shows charts that differ, at the width of the site', async () => {
+    for (const [name, group] of Object.entries(groups)) {
+      const drawn = await Promise.all(
+        group.map(async ({ spec, data, options }) => {
+          const { shapes } = await draw(spec, data as Columns, options, { width: 832, height: 256 })
+          return JSON.stringify(shapes)
+        }),
+      )
+      // Texts are cut by default: this value alone is drawn as another.
+      const same = name === 'labels' ? 1 : 0
+      expect(new Set(drawn).size, name).toBe(group.length - same)
+    }
+  })
+
+  it('writes what is under the path, and tells the default', () => {
+    const choice = { ...choices[0]!, options: { axes: { y: { min: 1, grid: true } } } }
+    expect(inside(choice, 'axes.y')).toBe('min: 1,\ngrid: true')
+    expect(inside({ ...choice, initial: true }, 'axes')).toBe(
+      '// By default\ny: { min: 1, grid: true }',
+    )
   })
 
   it.each(paths)('shows every value of %s', (path) => {

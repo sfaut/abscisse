@@ -32,7 +32,22 @@ export function write(value: unknown, room = 46, indent = ''): string {
   const line = isList ? `[${flat}]` : `{ ${flat} }`
   if (line.length + indent.length <= room) return line
   const next = `${indent}  `
-  return `${open}\n${parts(room - 8, next)
+  return `${open}\n${parts(room, next)
     .map((part) => `${next}${part},\n`)
     .join('')}${indent}${close}`
+}
+
+/**
+ * What a choice writes under a path of the options: the inside of the object that is there.
+ *
+ * @param choice Choice.
+ * @param at Path, as `axes.y`; none, the options.
+ */
+export function inside({ options, initial = false }: Choice, at?: string): string {
+  const keys = at?.split('.') ?? []
+  const found = keys.reduce<unknown>((node, key) => (node as Record<string, unknown>)[key], options)
+  const lines = Object.entries(found as object)
+    .map(([key, value]) => `${key}: ${write(value, 72)}`)
+    .join(',\n')
+  return initial ? `// By default\n${lines}` : lines
 }
