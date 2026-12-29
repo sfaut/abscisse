@@ -351,7 +351,11 @@ const nested = (path: Path, inside: Element[], ...more: Children) =>
     'fieldset',
     { 'data-path': path.join('.') },
     // The two axes are named alike in the axes and in the guides.
-    make('legend', {}, path.length === 3 ? path.slice(1).join('.') : String(path.at(-1))),
+    make(
+      'legend',
+      {},
+      path[0] === 'options' && path.length === 3 ? path.slice(1).join('.') : String(path.at(-1)),
+    ),
     ...inside,
     ...more,
   )
