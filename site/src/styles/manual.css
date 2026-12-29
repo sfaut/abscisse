@@ -245,23 +245,66 @@ site-search dialog {
   font-size: 0.875rem;
 }
 
-/* From a chart to the playground. */
+/* From a chart to the playground: the button of the commands to copy, smaller. */
 .try {
-  justify-self: end;
-  display: block;
-  width: fit-content;
-  margin-inline-start: auto;
-  color: var(--sl-color-text-accent);
-  font-size: 0.8125rem;
-}
-
-/* Beside the name of the code, at the left of the button that copies it. */
-.expressive-code .header:has(.try) {
   display: flex;
   align-items: center;
+  width: fit-content;
+  min-height: 1.75rem;
+  margin-inline-start: auto;
+  padding-inline: 0.75rem;
+  border-radius: 0.375rem;
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-white);
+  font-family: var(--sl-font);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.try:hover {
+  background: var(--sl-color-gray-5);
+}
+
+.try:focus-visible {
+  outline: 3px solid #649ee4;
+  outline-offset: 2px;
+}
+
+/* On the block of code, whose ground is the same by day and by night, beside the copy button. Its
+   room is there before it, so that nothing moves when it comes. */
+.expressive-code:has(+ :is(.drawn, .choice)) .header {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.expressive-code:has(+ :is(.drawn, .choice)) .frame {
+  --button-spacing: 0.4rem;
+}
+
+/* A block without a name has no head of its own: the ground of the code goes up to its top. */
+.expressive-code:has(+ :is(.drawn, .choice)) .frame:not(.has-title) .header {
+  border-radius: 0.625rem 0.625rem 0 0;
+  background: #0b0a18;
+}
+
+.expressive-code:has(+ :is(.drawn, .choice)) .frame:not(.has-title) pre {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.expressive-code:has(+ :is(.drawn, .choice)) .frame:not(.has-title) pre > code {
+  padding-block-start: 0;
 }
 
 .expressive-code .header .try {
-  margin-inline-end: 3.5rem;
-  color: #92bced;
+  margin-inline-end: 3.25rem;
+  background: #3b3970;
+  color: #f0effa;
+}
+
+.expressive-code .header .try:hover {
+  background: #4c4986;
 }
