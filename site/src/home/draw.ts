@@ -38,9 +38,12 @@ export function dressed(input: ChartInput): ChartInput {
   return { format, ...input, options: { colors: COLORS, ...input.options } }
 }
 
-/** The charts measure their texts: they wait for the font of the page, one second at most. */
+/**
+ * The charts measure their texts: they wait for the font of the page, one second at most, and do
+ * without it when it cannot be loaded.
+ */
 export const fontReady = () =>
   Promise.race([
-    document.fonts.load('12px "Mona Sans Variable"'),
+    document.fonts.load('12px "Mona Sans Variable"').catch(() => []),
     new Promise((done) => setTimeout(done, 1000)),
   ])
