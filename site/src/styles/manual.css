@@ -212,3 +212,35 @@ site-search dialog {
   z-index: 2;
   width: 1rem;
 }
+
+/* What the code of an example adds under its chart. */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block-start: 0.75rem;
+}
+
+.controls button {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: 0.375rem;
+  background: none;
+  color: var(--sl-color-white);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  border-color: var(--sl-color-text-accent);
+  color: var(--sl-color-text-accent);
+}
+
+.controls output {
+  padding-inline: 0.25rem;
+  color: var(--sl-color-text-accent);
+  font-family: var(--sl-font-mono);
+  font-size: 0.875rem;
+}

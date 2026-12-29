@@ -1,0 +1,26 @@
+<abscisse-chart id="chart" style="height: 20rem"></abscisse-chart>
+<button id="add">One more row</button>
+
+<script type="module">
+  import 'abscisse/element'
+
+  const chart = document.getElementById('chart')
+
+  chart.addEventListener('abscisse-pick', ({ detail }) => console.log(detail.x))
+  chart.addEventListener('abscisse-state', ({ detail }) => console.log(detail.state))
+
+  chart.data = [
+    { shop: 'Port', cups: 366 },
+    { shop: 'Park', cups: 412 },
+    { shop: 'Market', cups: 248 },
+  ]
+  chart.spec = {
+    kind: 'bar',
+    x: { field: 'shop' },
+    y: [{ field: 'cups' }],
+  }
+
+  document.getElementById('add').onclick = () => {
+    chart.data = [...chart.data, { shop: 'Station', cups: 180 }]
+  }
+</script>

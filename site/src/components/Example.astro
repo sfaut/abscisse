@@ -29,6 +29,8 @@ const files = import.meta.glob<string>('../examples/**/*', {
 })
 const code = files[`../examples/${file}`]
 if (code === undefined) throw new Error(`No example ${file}`)
+// The buttons and the outputs that the code speaks of, told in comments, stand under the chart.
+const controls = [...code.matchAll(/^\/\/ (<.*>)$/gm)].map(([, tag]) => tag).join('')
 ---
 
 <Code {code} lang={file.split('.').at(-1)!} {title} {mark} />
@@ -40,6 +42,7 @@ if (code === undefined) throw new Error(`No example ${file}`)
     data-answer={answer && files[`../examples/${answer}`]}
   />
 )}
+{chart && controls && <div class="controls not-content" set:html={controls} />}
 
 <script>
   // Each file runs as the reader would run it: it finds its place under the name it asks for.
@@ -57,7 +60,11 @@ if (code === undefined) throw new Error(`No example ${file}`)
       const code = texts.join('\n')
       const script = /<script[^>]*>(.*?)<\/script>/s.exec(code)?.[1] ?? code
       const body = script.replace(/^\s*import .*$/gm, '')
-      const page = { getElementById: () => place }
+      const page = {
+        getElementById: (id: string) => (id === 'chart' && place) || document.getElementById(id),
+        body: document.body,
+        createElement: (tag: string) => document.createElement(tag),
+      }
       const names = ['createChart', 'tableFromRows', 'document', 'fetch']
       const server = () => Promise.resolve(new Response(place.dataset.answer))
       const { point } = place.dataset

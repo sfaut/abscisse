@@ -1,0 +1,113 @@
+---
+title: Methods and events
+description: Change a chart, know what is clicked, follow its state, save it as an image, take it away.
+---
+
+import Example from '../../components/Example.astro'
+
+`createChart` returns the chart, which stays at hand. Its methods are `chart.update`, `chart.on`, `chart.toSvg` and `chart.destroy`. Its events, `pick` and `state`, are listened to with `chart.on`.
+
+Every chart has them.
+
+<Example file="methods/chart.js" mark={['const chart']} chart />
+
+## Change what is drawn
+
+`chart.update` receives what changes, among `data`, `spec`, `options`, `format` and `describe`. The rest stays as it is. What is given takes the whole place of what was there: to change one setting, the others are given with it.
+
+<Example file="methods/spec.js" with="methods/chart.js" mark={['chart.update']} chart />
+
+Rows changed in place are given again. Several changes that follow one another draw the chart once.
+
+<Example file="methods/data.js" with="methods/chart.js" mark={['chart.update']} chart />
+
+`chart.update({})` draws the chart again as it is, once the page has changed its colors.
+
+## Know what is clicked
+
+The event `pick` comes with a click on a mark, or with the key Enter on the one that is read. It tells what the mark stands for.
+
+<Example file="methods/pick.js" with="methods/chart.js" mark={["chart.on('pick'"]} chart />
+
+| Key      | What it holds                                          | When                    |
+| -------- | ------------------------------------------------------ | ----------------------- |
+| `x`      | The value of `spec.x`, or `null` when there is none    | always                  |
+| `series` | The value of `spec.series`                             | the chart has a series  |
+| `levels` | The values of `spec.levels`, down to the slice clicked | a ring beyond the first |
+
+The `x` of a bin is its lower bound, that of a date by period its name (`'2026-01'`). A flow gives its source and its target, a node its name alone in `x`.
+
+With `options.interactive` at `false`, nothing is picked.
+
+## Follow its state
+
+The event `state` tells each change of state. The first one comes after the code that creates the chart: a listener set at once misses nothing.
+
+<Example file="methods/state.js" with="methods/chart.js" mark={["chart.on('state'"]} chart />
+
+| `state`     | What it means                           | What comes with it                                            |
+| ----------- | --------------------------------------- | ------------------------------------------------------------- |
+| `'waiting'` | The figures are asked, and not here yet |                                                               |
+| `'drawn'`   | The chart is drawn                      | `series`: the `name`, the `label` and the `color` of each one |
+| `'empty'`   | There is no row to draw                 |                                                               |
+| `'error'`   | The chart cannot be drawn               | `message`: its `code` and its `values`                        |
+
+The chart shows its state by itself. The event is there for the page around it.
+
+## Stop listening
+
+`chart.on` returns a function, which removes the listener.
+
+<Example file="methods/stop.js" mark={['stop']} />
+
+## Save it as an image
+
+`chart.toSvg` returns the drawing as a text, at the size given, with the colors of the page. It is a whole SVG file. A font loaded by the page is told by its name: where it is not installed, another one takes its place.
+
+<Example file="methods/svg.js" with="methods/chart.js" mark={['chart.toSvg']} chart />
+
+The browser makes a PNG from it.
+
+<Example file="methods/png.js" with="methods/chart.js" mark={['chart.toSvg']} chart />
+
+## Take it away
+
+`chart.destroy` removes the drawing and the listeners, and gives up the figures still awaited. The element stays in the page, ready for another chart.
+
+<Example file="methods/destroy.js" with="methods/chart.js" mark={['chart.destroy']} chart />
+
+## In Vue
+
+The component follows its props, and goes away by itself. The events of the chart are its own, and a reference gives `toSvg`.
+
+<Example file="methods/Chart.vue" mark={['@pick', '@state', 'chart.value.toSvg']} />
+
+## As an element
+
+The element follows its properties, and frees its chart when it leaves the page. Its events are named `abscisse-pick` and `abscisse-state`, and `detail` holds what they tell.
+
+<Example
+  file="methods/element.html"
+  mark={["'abscisse-pick'", "'abscisse-state'", 'chart.data', 'chart.spec']}
+/>
+
+## All the methods and events
+
+Of the chart, returned by `createChart`:
+
+| Method                           | What it receives                                               | What it returns                   |
+| -------------------------------- | -------------------------------------------------------------- | --------------------------------- |
+| `chart.update(change)`           | `{ data, spec, options, format, describe }`, those that change | nothing                           |
+| `chart.on(event, listener)`      | `'pick'` or `'state'`, and a function                          | a function, which stops listening |
+| `chart.toSvg({ width, height })` | a size, in pixels                                              | a text, the drawing in SVG        |
+| `chart.destroy()`                | nothing                                                        | nothing                           |
+
+The same, by the ways to write a chart:
+
+| `createChart`          | In Vue                       | As an element                   |
+| ---------------------- | ---------------------------- | ------------------------------- |
+| `chart.update`         | change a prop                | give a property again           |
+| `chart.on('pick', …)`  | `@pick`                      | `'abscisse-pick'`, in `detail`  |
+| `chart.on('state', …)` | `@state`                     | `'abscisse-state'`, in `detail` |
+| `chart.toSvg`          | `toSvg` of the reference     | `toSvg` of the element          |
+| `chart.destroy`        | when the component goes away | when the element goes away      |

@@ -54,6 +54,7 @@ The pages "Quick start", "Your data" and "Sources" tell a course instead: they k
 - A simple, whole example comes before the general code, and can be copied as it is.
 - The same small data from page to page: months, cups, shops. A second measure or a series only when the setting needs it.
 - What the page is about is lit (`mark`), and nothing else.
+- An example that is used, with a button or a text beside the chart, tells them in comments at its top (`// <button id="sort">…</button>`): `Example` draws them under the chart, and each `id` is alone in its page. `tests/methods.test.ts` presses them.
 - The block of a value holds what to write there and no more, titled with its path (`options.axes.y`). "By default" is on it only when every line of it is the default.
 - Modern JavaScript, real languages of the site (JavaScript, SQL, HTTP, CSS), each with its own colors. Nothing scrolls sideways.
 
