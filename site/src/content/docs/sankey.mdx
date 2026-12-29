@@ -1,0 +1,82 @@
+---
+title: Sankey
+description: Flows from a source to a target, over one step or several.
+---
+
+import Choices from '../../components/Choices.astro'
+import Drawn from '../../components/Drawn.astro'
+import Example from '../../components/Example.astro'
+import Settings from '../../components/Settings.astro'
+import Takes from '../../components/Takes.astro'
+import Uses from '../../components/Uses.astro'
+import { sankey } from '../../choices/sankey.ts'
+
+A Sankey shows what goes from where to where: the wider a flow, the greater its figure. What it draws is in `spec`: `spec.x`, `spec.y` and `spec.series`. Its look is in `options.sankey`.
+
+<Uses of="sankey" />
+
+<Takes of="sankey" />
+
+<Example
+  file="kinds/sankey.js"
+  mark={["kind: 'sankey'", 'x: {', 'y: [', 'series', 'sankey:']}
+  chart
+/>
+
+## Flows
+
+`x` names the source, `series` the target, and `y` the figure of the flow between both.
+
+<Choices of={sankey.flows} at="spec" />
+
+## Several steps
+
+A name that is a target in a row and a source in another joins both flows. A flow can pass over a step. A loop cannot be drawn: a message names it.
+
+<Choices of={sankey.steps} at="spec" />
+
+## Width of the nodes
+
+`nodeWidth` is that of the bars where flows leave and arrive, in pixels.
+
+<Choices of={sankey.nodeWidth} at="options.sankey" />
+
+## Between the nodes
+
+`nodeGap` keeps those of a column apart, in pixels.
+
+<Choices of={sankey.nodeGap} at="options.sankey" />
+
+## Between the flows
+
+`gap` parts the flows of a node, in pixels.
+
+<Choices of={sankey.gap} at="options.sankey" />
+
+## Bend
+
+`bend` is the share of the way that a flow takes to turn.
+
+<Choices of={sankey.bend} at="options.sankey" />
+
+## Opacity
+
+`opacity` is that of the flows, from 0 to 1.
+
+<Choices of={sankey.opacity} at="options.sankey" />
+
+## Edge
+
+`border` draws an edge in the color of the page, in pixels, which parts the flows that cross.
+
+<Choices of={sankey.border} at="options.sankey" />
+
+## All the settings
+
+Of what is drawn, in `spec`:
+
+<Drawn of="sankey" />
+
+Of the look, in `options.sankey`:
+
+<Settings of={{ sankey: 'sankey' }} />

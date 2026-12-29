@@ -1,0 +1,73 @@
+---
+/**
+ * The questions that a kind answers, with the columns to give it: those of `tools/uses.ts`, which
+ * the guide for a language model tells too.
+ */
+import { setBy, USES } from '../../../tools/uses.ts'
+import { write } from '../choices/choice.ts'
+import type { Kind } from '../schema/kinds.ts'
+import Coded from './Coded.astro'
+
+interface Props {
+  of: Kind
+}
+
+const uses = USES[Astro.props.of]
+const hasSeries = uses.some(({ series }) => series !== undefined)
+const hasX = uses.some(({ x }) => x !== undefined)
+/** What a use sets, each one as it is written. */
+const settings = (use: (typeof uses)[number]) => {
+  const { spec, options = {} } = setBy(use)
+  const lines = (of: object) =>
+    Object.entries(of).map(([key, value]) => `${key}: ${write(value, Infinity)}`)
+  return [...lines(spec), ...Object.entries(options).flatMap(([, own]) => lines(own as object))]
+}
+---
+
+<table>
+  <thead>
+    <tr>
+      <th>Question</th>
+      {hasX && (
+        <th>
+          <code>x</code>
+        </th>
+      )}
+      <th>
+        <code>y</code>
+      </th>
+      {hasSeries && (
+        <th>
+          <code>series</code>
+        </th>
+      )}
+    </tr>
+  </thead>
+  <tbody>
+    {uses.map((use) => (
+      <tr>
+        <td>
+          {use.question}
+          {settings(use).map((one) => (
+            <div>
+              <code>{one}</code>
+            </div>
+          ))}
+        </td>
+        {hasX && (
+          <td>
+            <Coded text={use.x ?? '—'} />
+          </td>
+        )}
+        <td>
+          <Coded text={use.y} />
+        </td>
+        {hasSeries && (
+          <td>
+            <Coded text={use.series ?? '—'} />
+          </td>
+        )}
+      </tr>
+    ))}
+  </tbody>
+</table>

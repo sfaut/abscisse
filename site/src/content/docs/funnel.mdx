@@ -1,0 +1,66 @@
+---
+title: Funnel
+description: What is left of a quantity, step after step.
+---
+
+import Choices from '../../components/Choices.astro'
+import Drawn from '../../components/Drawn.astro'
+import Example from '../../components/Example.astro'
+import Settings from '../../components/Settings.astro'
+import Takes from '../../components/Takes.astro'
+import Uses from '../../components/Uses.astro'
+import { funnel } from '../../choices/funnel.ts'
+
+A funnel shows what is left of a quantity, step after step. What it draws is in `spec`: `spec.x`, `spec.y`, `spec.sort` and `spec.direction`. Its look is in `options.funnel`.
+
+<Uses of="funnel" />
+
+<Takes of="funnel" />
+
+<Example file="kinds/funnel.js" mark={["kind: 'funnel'", 'x: {', 'y: [', 'funnel:']} chart />
+
+## Steps
+
+`x` names the steps, and `y` what is left at each one.
+
+<Choices of={funnel.steps} at="spec" />
+
+## Order of the steps
+
+`sort` keeps the order of the data, or puts the greatest first.
+
+<Choices of={funnel.sort} at="spec" />
+
+## Down or to the right
+
+`direction` is the way that the steps follow.
+
+<Choices of={funnel.direction} at="spec" />
+
+## Shares
+
+`shares` writes the part of the first step beside each one, that of the step before between two, both, or none.
+
+<Choices of={funnel.shares} at="options.funnel" />
+
+## Joined steps
+
+`joined` links each step to the next one by a lighter shape.
+
+<Choices of={funnel.joined} at="options.funnel" />
+
+## Corners
+
+`cornerRadius` rounds the steps, in pixels.
+
+<Choices of={funnel.corners} at="options.funnel" />
+
+## All the settings
+
+Of what is drawn, in `spec`:
+
+<Drawn of="funnel" />
+
+Of the look, in `options.funnel`:
+
+<Settings of={{ funnel: 'funnel' }} />

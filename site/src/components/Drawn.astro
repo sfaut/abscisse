@@ -1,0 +1,41 @@
+---
+/**
+ * The table of what a kind takes in `spec`.
+ */
+import { DRAWN, type Kind } from '../schema/kinds.ts'
+import Coded from './Coded.astro'
+
+interface Props {
+  of: Kind
+}
+
+const rows = Object.entries(DRAWN[Astro.props.of])
+---
+
+<table>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Values</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map(([name, told]) => (
+      <tr>
+        <td>
+          <code>{name}</code>
+        </td>
+        {told.map((text) => (
+          <td>
+            <Coded {text} />
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+<p>
+  The columns, their dates and what they compute are told with{' '}
+  <a href="/abscisse/data/">the data</a>.
+</p>

@@ -1,0 +1,84 @@
+---
+title: Pie and donut
+description: Parts of a whole, on one ring or several.
+---
+
+import Choices from '../../components/Choices.astro'
+import Drawn from '../../components/Drawn.astro'
+import Example from '../../components/Example.astro'
+import Settings from '../../components/Settings.astro'
+import Takes from '../../components/Takes.astro'
+import Uses from '../../components/Uses.astro'
+import { pie } from '../../choices/pie.ts'
+
+A pie shows the parts of a whole, when they are few. What it draws is in `spec`: `spec.x`, `spec.y`, `spec.levels`, `spec.sort` and `spec.seriesOrder`. Its look is in `options.pie`.
+
+<Uses of="pie" />
+
+<Takes of="pie" />
+
+<Example file="kinds/pie.js" mark={["kind: 'pie'", 'x: {', 'y: [', 'pie:']} chart />
+
+## Parts
+
+`x` names the column of the parts, and `y` the one that gives their size. A figure below 0 has no slice: a message says so in place of the chart.
+
+<Choices of={pie.parts} at="spec" />
+
+## Order of the slices
+
+`sort` puts the greatest first, clockwise from the top, or keeps the order of the data. `seriesOrder` lists the names in the order wanted.
+
+<Choices of={pie.sort} at="spec" />
+
+## Rings
+
+`levels` lists the columns that cut each part again, from the center outwards, one ring each. A click on a slice zooms in on it.
+
+<Choices of={pie.levels} at="spec" />
+
+## Hole
+
+`hole` is the share of the radius left empty. Above 0, the pie is a donut.
+
+<Choices of={pie.hole} at="options.pie" />
+
+## In the hole
+
+`center` writes there the total, the name of the figure, both, or nothing. It is `'total'` by default.
+
+<Choices of={pie.center} at="options.pie" />
+
+## Labels
+
+`labels` stand outside, joined to their slice, inside, or nowhere. The names go to the legend when they are not outside.
+
+<Choices of={pie.labels} at="options.pie" />
+
+## What the labels say
+
+`labelContent` lists what they tell, among the name, the value and the share.
+
+<Choices of={pie.content} at="options.pie" />
+
+## Small slices
+
+`others` gathers them in one slice, which a click opens: those under `minShare` of the whole, and those beyond `maxSlices`.
+
+<Choices of={pie.others} at="options.pie" />
+
+## Rings shown
+
+`maxLevels` limits the rings drawn. The next ones wait for a click.
+
+<Choices of={pie.rings} at="options.pie" />
+
+## All the settings
+
+Of what is drawn, in `spec`:
+
+<Drawn of="pie" />
+
+Of the look, in `options.pie`:
+
+<Settings of={{ pie: 'pie' }} />
