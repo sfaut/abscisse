@@ -254,3 +254,14 @@ site-search dialog {
   color: var(--sl-color-text-accent);
   font-size: 0.8125rem;
 }
+
+/* Beside the name of the code, at the left of the button that copies it. */
+.expressive-code .header:has(.try) {
+  display: flex;
+  align-items: center;
+}
+
+.expressive-code .header .try {
+  margin-inline-end: 3.5rem;
+  color: #92bced;
+}

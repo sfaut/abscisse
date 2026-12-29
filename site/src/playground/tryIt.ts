@@ -15,7 +15,8 @@ export const isWritable = (input: ChartInput): input is ChartInput & Sheet =>
   !('read' in input.data) && input.format === undefined && input.describe === undefined
 
 /**
- * Puts a link under a chart, which opens it in the playground, in a new tab.
+ * Puts a link on a chart, which opens it in the playground, in a new tab: beside the name of its
+ * code, near the button that copies it, or under a chart shown without code.
  *
  * @param place Element of the chart.
  * @param input Chart.
@@ -27,7 +28,10 @@ export async function tryIt(place: HTMLElement, input: ChartInput, base: string)
   const link = document.createElement('a')
   link.className = 'try'
   link.target = '_blank'
-  link.textContent = 'Try it in the playground'
+  link.textContent = 'Try it'
+  link.ariaLabel = 'Try it in the playground, in a new tab'
   link.href = `${base.replace(/\/$/, '')}/playground/#${await writeLink({ data, spec, options })}`
-  place.after(link)
+  const head = place.previousElementSibling?.querySelector('.has-title .header')
+  if (head) head.append(link)
+  else place.after(link)
 }
