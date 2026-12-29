@@ -21,11 +21,13 @@ The page "Axes and fixed lines" (`site/src/content/docs/axes.mdx`) is the model 
 
 1. **What it is, and where it is written**: a sentence or two, with the whole path of every setting in the object (`options.axes.x`, `options.references`, `spec.x.label`).
 2. **Which charts take it**, and which leave it aside. A test measures it, never the memory of who writes.
-3. **A whole example**, `site/src/examples/options/<page>.js`: data, `spec`, `options` and the call, with the settings in their place in the object and lit in the code, then its chart.
+3. **A whole example**, `site/src/examples/options/<page>.js`, or `kinds/<page>.js` for a kind: data, `spec`, `options` and the call, with the settings in their place in the object and lit in the code, then its chart.
 4. **A section per setting**: its text names the setting and says what it does, then `Choices` shows every value.
 5. **"All the settings"**, last: before each table, the whole path again ("Of an axis, in `options.axes.x` or `options.axes.y`:"), then `Settings`.
 
-`tests/site.test.ts` checks the paths, the example and the end of each page listed in `SHARED`: a new page is added there.
+`tests/site.test.ts` checks the paths, the example and the end of each page listed in `SHARED` and `KINDS`: a new page is added there.
+
+The page of a kind has the same skeleton, on the model of `bar.mdx`. Its introduction says what the chart is good at, then places what is drawn (`spec.x`, `spec.stack`…) and the look (`options.bar`). The second paragraph links to the pages of the shared settings that it takes. Its sections go from the data to the look: what gives the marks, the dates, the series, the ways to arrange them, then the settings under its name. A choice of `spec` is `written`, under a block titled `spec`. The last tables are two: "Of what is drawn, in `spec`:" and "Of the look, in `options.bar`:".
 
 The pages "Quick start", "Your data" and "Sources" tell a course instead: they keep the rules below, not the skeleton.
 

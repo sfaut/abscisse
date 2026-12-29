@@ -18,31 +18,31 @@ Lines, bars and histograms have them all. A radar takes the bounds, the scale an
 
 `title` writes what the axis measures.
 
-<Choices of={axes.title} at="axes" />
+<Choices of={axes.title} at="options.axes" />
 
 ## Bounds
 
 `min` and `max` set the ends of an axis of numbers. `fromZero` starts it at 0, as bars, areas and stacks do unless a bound says otherwise. What lies beyond a bound is cut, and the chart says so.
 
-<Choices of={axes.bounds} at="axes.y" />
+<Choices of={axes.bounds} at="options.axes.y" />
 
 ## Scale
 
 A linear scale compares differences. A logarithmic one compares ratios: each step multiplies the value. It has no place for 0 nor for what is below.
 
-<Choices of={axes.scale} at="axes.y" />
+<Choices of={axes.scale} at="options.axes.y" />
 
 ## Grid
 
 `grid` carries the graduations of an axis across the drawing.
 
-<Choices of={axes.grid} at="axes" />
+<Choices of={axes.grid} at="options.axes" />
 
 ## Labels without room
 
 `labels.overflow` says what becomes of labels that do not fit side by side: cut, one in several, on several lines, or turned. `auto` cuts the texts, and keeps one in several of the dates and numbers. `labels.maxLength` is the longest turned label, in pixels.
 
-<Choices of={axes.labels} at="axes.x.labels" />
+<Choices of={axes.labels} at="options.axes.x.labels" />
 
 ## Fixed lines
 
