@@ -15,6 +15,8 @@ Versions follow [semantic versioning](https://semver.org/). Until v1.0.0, a mino
 
 ### 📝 Documentation
 
+- Manual: a [site](https://sfaut.github.io/abscisse/) shows every setting, with the chart that each of its values draws, and a page per kind. Its first page draws a chart in a few lines.
+- Playground: every kind and every setting [on ready-made data or on yours](https://sfaut.github.io/abscisse/playground/), without installing anything. The chart leaves as code, as an image or as a link, or goes on in CodePen, JSFiddle or StackBlitz.
 - `GUIDE.md`: for each kind, the questions it answers, with what `x`, `y` and `series` hold for each one.
 - README: how to draw the rows of a server, computed or not, and how to write a source, with its `capabilities` and the names of the periods.
 

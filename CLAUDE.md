@@ -2,7 +2,7 @@
 
 Charts drawn in SVG from data and a short description: a library for a plain page, Vue, or an HTML element. It comes from [Prisme](https://github.com/sfaut/prisme), and knows nothing of it.
 
-`README.md` is for the developer who uses it, `GUIDE.md` for a language model that writes charts, `CHANGELOG.md` for who follows its versions. The decisions taken so far, and the course of the work, are in Prisme: `docs/roadmaps/ABSCISSE.md`, `ABSCISSE-KINDS.md` and `ABSCISSE-OPENING.md`, `docs/ideas/ABSCISSE-NAMES.md`.
+`README.md` is for the developer who uses it, `GUIDE.md` for a language model that writes charts, `CHANGELOG.md` for who follows its versions, and the site (`site/`) for all of them: quick start, manual, playground. The decisions taken so far, and the course of the work, are in Prisme: `docs/roadmaps/ABSCISSE.md`, `ABSCISSE-KINDS.md` and `ABSCISSE-OPENING.md`, `docs/ideas/ABSCISSE-NAMES.md`.
 
 ## Rules
 
@@ -12,8 +12,9 @@ Charts drawn in SVG from data and a short description: a library for a plain pag
 4. **Modern JavaScript only**: ES modules, ES2023.
 5. A setting is added to the types, to `schema.json` and to `checkChart` together: a test compares them.
 6. Every example shown (README, guide, site) is run by a test.
-7. A change that a user can see gets its line in `CHANGELOG.md`, under "Unreleased", in the same commit. The changelog and the releases have the format of those of Prisme: 🚀 Launch, a short paragraph written with the version, then, when they have something to say, ✨ New features, 💥 Breaking changes, 🗑️ Removed features, 🐞 Bug fixes, 🔒 Security, ⚙️ Internal improvements and 📝 Documentation. A line opens with its subject ("Legend: …").
-8. In v0.x, a minor version may change the API: its notes say how to follow.
+7. **A change goes with every document that speaks of it**, in the same commit: `README.md`, `GUIDE.md`, the pages of the site, the comments of the types, this file. Two documents never say two things of one behaviour.
+8. A change that a user can see gets its line in `CHANGELOG.md`, under "Unreleased", in the same commit. The changelog and the releases have the format of those of Prisme: 🚀 Launch, a short paragraph written with the version, then, when they have something to say, ✨ New features, 💥 Breaking changes, 🗑️ Removed features, 🐞 Bug fixes, 🔒 Security, ⚙️ Internal improvements and 📝 Documentation. A line opens with its subject ("Legend: …").
+9. In v0.x, a minor version may change the API: its notes say how to follow.
 
 ## Pages of the site
 
@@ -77,6 +78,8 @@ The pages "Quick start", "Your data" and "Sources" tell a course instead: they k
 
 - Every setting of `schema.json` has its control, made from the schema (`site/src/playground/form.ts`); every kind starts from a dataset (`datasets.ts`). The tests refuse a setting or a kind that is forgotten.
 - What is written there is read, never run. The link holds the data, and the page says so.
+- What is done with the chart stands under it, in three lines: copy, save, open in. A service (`openIn.ts`) receives a form at the click alone, and is tried for real before it is offered.
+- A chart of the manual opens in it by "Try it", beside the name of its code (`tryIt.ts`), unless it needs a function or a source.
 
 ### Before a page is shown
 

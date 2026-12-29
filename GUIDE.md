@@ -2,6 +2,8 @@
 
 A short guide for who writes charts, a person or a language model. The charts are written here in JSON; in a page, they are JavaScript objects. A chart is an object of three parts: `spec`, what to draw; `data`, its figures; `options`, how to draw it, which can be left out.
 
+The [manual](https://sfaut.github.io/abscisse/axes/) shows what each value of each setting draws, with a page per kind, and the [playground](https://sfaut.github.io/abscisse/playground/) tries a chart on ready-made data or on yours.
+
 ```json
 {
   "spec": {
@@ -85,9 +87,9 @@ A donut is a `pie` with `options.pie.hole` above 0. An area is a `line` with `op
 ## Data
 
 - Rows, `[{ "month": "2026-01", "amount": 70 }]`, or columns of one length, `{ "month": ["2026-01"], "amount": [70] }`.
-- A value is a number, a text or `null`. A number is not a text: `70`, never `"70"`.
+- A value is a number, a text or `null`. A number is written without quotes, `70`: a measure reads `"70"` too, but `x` and `series` take it as a text.
 - A date is a text, written year first: `"2026"`, `"2026-01"`, `"2026-01-31"`, `"2026-01-31 14:05"`.
-- `compute` is `sum`, `avg`, `count`, `min` or `max`. Every measure has one, or none has.
+- `compute` is `sum`, `avg`, `count`, `min` or `max`. Every measure has one, or none has. An average is written with two decimals, or three digits below 1.
 - Dates already grouped, one row per month, need no `period`: give `"type": "date"` to `x`, so that its axis is one of dates.
 - `period` and `part` group dates, `bins` groups numbers: all three need a `compute`.
   - `"period": "month"`: each month of each year. Also `{ "every": 10, "unit": "minute" }`.
@@ -149,4 +151,4 @@ In a page, from a CDN, without anything to install:
 </script>
 ```
 
-The other ways, with npm and in Vue, are in the README. A chart takes the size of its container, which needs a height.
+The other ways, with npm, in Vue or as an HTML element, are in the [quick start](https://sfaut.github.io/abscisse/quick-start/). A chart takes the size of its container, which needs a height.
