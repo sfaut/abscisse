@@ -1,0 +1,98 @@
+---
+/**
+ * The values of a setting side by side: for each one, what to write, then the chart it gives, on
+ * the same data. The place where it is written is told once.
+ */
+import { type Choice, write } from '../choices/choice.ts'
+
+interface Props {
+  of: Choice[]
+  /** Path of the options under which the values are written, as `axes.y`. */
+  at: string
+}
+
+const { of: choices, at } = Astro.props
+/** What a choice writes under the path: the inside of an object, or a value whole. */
+const inside = (options: unknown) => {
+  const value = at.split('.').reduce((node, key) => (node as Record<string, unknown>)[key], options)
+  return Array.isArray(value)
+    ? value.map((one) => write(one, Infinity)).join(',\n')
+    : Object.entries(value as object)
+        .map(([key, one]) => `${key}: ${write(one, Infinity)}`)
+        .join(', ')
+}
+---
+
+<div class="choices not-content">
+  <p>
+    In <code>options.{at}</code>
+  </p>
+  {choices.map(({ spec, data, options, initial }) => (
+    <figure>
+      <figcaption>
+        <code>{inside(options)}</code>
+        {initial && <span>default</span>}
+      </figcaption>
+      <div class="choice" data-chart={JSON.stringify({ spec, data, options })} />
+    </figure>
+  ))}
+</div>
+
+<script>
+  import { type ChartInput, createChart } from 'abscisse'
+
+  for (const place of document.querySelectorAll<HTMLElement>('[data-chart]')) {
+    createChart(place, JSON.parse(place.dataset.chart!) as ChartInput)
+  }
+</script>
+
+<style>
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    gap: 2.25rem 2rem;
+  }
+
+  p {
+    grid-column: 1 / -1;
+    margin-block-end: -1rem;
+    color: var(--sl-color-gray-3);
+    font-size: 0.875rem;
+  }
+
+  figure {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 0.75rem;
+    min-width: 0;
+    margin: 0;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    align-content: end;
+    gap: 0.25rem 0.75rem;
+  }
+
+  code {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.875rem;
+    white-space: pre-line;
+  }
+
+  figcaption code {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  span {
+    color: var(--sl-color-gray-3);
+    font-size: 0.8125rem;
+  }
+
+  .choice {
+    height: 14rem;
+  }
+</style>

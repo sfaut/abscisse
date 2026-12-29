@@ -39,6 +39,7 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'Source code', href: 'https://github.com/sfaut/abscisse' }],
       sidebar: [
         { label: 'Start', items: ['quick-start', 'data', 'sources'] },
+        { label: 'Every chart', items: ['axes'] },
       ],
     }),
   ],

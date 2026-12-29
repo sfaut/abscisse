@@ -41,7 +41,7 @@ npm run type-check       # astro check, types of the components
 npm run build            # site/dist, which GitHub Pages serves
 ```
 
-An example of the site is a file of `site/src/examples/`, shown by the component `Example` and run by `tests/site.test.ts`.
+An example of the site is a file of `site/src/examples/`, shown by the component `Example` and run by `tests/site.test.ts`. The values of a setting are in `site/src/choices/`, shown by `Choices` one chart each, and `tests/choices.test.ts` refuses a page that forgets one; the tables of the settings are read from `schema.json`.
 
 ## Git
 

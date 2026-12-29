@@ -1,0 +1,51 @@
+---
+/**
+ * The table of the settings under some paths of the options, from `schema.json`. Several paths have
+ * the same settings: a default that differs is told for each one.
+ */
+import { settingsOf } from '../schema/settings.ts'
+
+interface Props {
+  /** Paths, by the name they are told with. */
+  of: Record<string, string>
+}
+
+const lists = Object.entries(Astro.props.of).map(([name, path]) => ({
+  name,
+  all: settingsOf(path),
+}))
+const rows = lists[0]!.all.map((setting, row) => {
+  const defaults = lists.map(({ name, all }) => ({ name, value: all[row]!.default }))
+  const isSame = defaults.every(({ value }) => value === defaults[0]!.value)
+  const told = isSame
+    ? setting.default
+    : defaults.map((one) => `${one.value} for ${one.name}`).join(', ')
+  return { ...setting, default: told || 'required' }
+})
+/** The pieces of a text, a code being between backquotes. */
+const pieces = (text: string) => text.split('`').map((piece, i) => ({ piece, isCode: i % 2 === 1 }))
+---
+
+<table>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>Values</th>
+      <th>Default</th>
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr>
+        <td>
+          <code>{row.name}</code>
+        </td>
+        {[row.values, row.default].map((text) => (
+          <td>
+            {pieces(text).map(({ piece, isCode }) => (isCode ? <code>{piece}</code> : piece))}
+          </td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>

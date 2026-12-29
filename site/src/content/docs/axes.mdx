@@ -1,0 +1,61 @@
+---
+title: Axes and fixed lines
+description: Name, bounds, scale, grid and labels of the axes, and the lines drawn across them.
+---
+
+import Choices from '../../components/Choices.astro'
+import Example from '../../components/Example.astro'
+import Settings from '../../components/Settings.astro'
+import { axes } from '../../choices/axes.ts'
+
+An axis settles itself on the data. Its settings are in `options.axes.x` and `options.axes.y`, and the fixed lines in `options.references`.
+
+Lines, bars and histograms have them all. A radar takes the bounds, the scale and the grid of Y. The other charts have no axes, and leave these settings aside.
+
+<Example file="options/axes.js" mark={['axes', 'references']} chart />
+
+## Name
+
+`title` writes what the axis measures.
+
+<Choices of={axes.title} at="axes" />
+
+## Bounds
+
+`min` and `max` set the ends of an axis of numbers. `fromZero` starts it at 0, as bars, areas and stacks do unless a bound says otherwise. What lies beyond a bound is cut, and the chart says so.
+
+<Choices of={axes.bounds} at="axes.y" />
+
+## Scale
+
+A linear scale compares differences. A logarithmic one compares ratios: each step multiplies the value. It has no place for 0 nor for what is below.
+
+<Choices of={axes.scale} at="axes.y" />
+
+## Grid
+
+`grid` carries the graduations of an axis across the drawing.
+
+<Choices of={axes.grid} at="axes" />
+
+## Labels without room
+
+`labels.overflow` says what becomes of labels that do not fit side by side: cut, one in several, on several lines, or turned. `auto` cuts the texts, and keeps one in several of the dates and numbers. `labels.maxLength` is the longest turned label, in pixels.
+
+<Choices of={axes.labels} at="axes.x.labels" />
+
+## Fixed lines
+
+A fixed line marks a value of an axis: a target, a threshold, a date. There can be as many as needed.
+
+<Choices of={axes.references} at="references" />
+
+## All the settings
+
+Of an axis, `axes.x` or `axes.y`:
+
+<Settings of={{ X: 'axes.x', Y: 'axes.y' }} />
+
+Of a fixed line, in the list `references`:
+
+<Settings of={{ line: 'references' }} />
