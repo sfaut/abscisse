@@ -27,7 +27,16 @@ The page "Axes and fixed lines" (`site/src/content/docs/axes.mdx`) is the model 
 
 `tests/site.test.ts` checks the paths, the example and the end of each page listed in `SHARED` and `KINDS`: a new page is added there.
 
-The page of a kind has the same skeleton, on the model of `bar.mdx`. Its introduction says what the chart is good at, then places what is drawn (`spec.x`, `spec.stack`…) and the look (`options.bar`). The second paragraph links to the pages of the shared settings that it takes. Its sections go from the data to the look: what gives the marks, the dates, the series, the ways to arrange them, then the settings under its name. A choice of `spec` is `written`, under a block titled `spec`. The last tables are two: "Of what is drawn, in `spec`:" and "Of the look, in `options.bar`:".
+The page of a kind has the same skeleton, on the model of `bar.mdx`, with an introduction in four parts:
+
+1. What the chart is good at, then the places: what is drawn (`spec.x`, `spec.stack`…) and the look (`options.bar`).
+2. **Its typical uses** (`Uses`): the questions it answers and, for each one, what `x`, `y` and `series` hold, with the settings it needs.
+3. The shared settings that it takes, with a link to each page (`Takes`), and those without effect.
+4. Its whole example.
+
+Its sections go from the data to the look: what gives the marks, the dates, the series, the ways to arrange them, then the settings under its name. A choice of `spec` is `written`, under a block titled `spec`. The last tables are two: "Of what is drawn, in `spec`:" (`Drawn`) and "Of the look, in `options.bar`:" (`Settings`).
+
+The uses have one source, `tools/uses.ts`, which also writes the table of `GUIDE.md` for an AI that picks a chart: `tests/uses.test.ts` draws each one and refuses a guide that differs. What a kind takes is in `site/src/schema/kinds.ts`, measured by `tests/choices.test.ts`: a key without a visible effect on a kind is not on its page.
 
 The pages "Quick start", "Your data" and "Sources" tell a course instead: they keep the rules below, not the skeleton.
 
@@ -51,7 +60,7 @@ The pages "Quick start", "Your data" and "Sources" tell a course instead: they k
 ### Charts
 
 - One per row, never two, under the block of code that gives it.
-- Every value of a setting has its own, even if that makes many. Two charts of a group must differ at the width of the site: the data are chosen for it, and a test checks it.
+- Every value of a setting has its own, even if that makes many. Two charts of a group must differ at the width of the site: the data are chosen for it, and a test checks it. On the page of a kind, every value but the default one changes the drawing.
 - A setting that takes a list is shown with one item, then with several.
 - What is read under the pointer is shown at rest (`point`), and the live chart answers over it.
 - A fixed size stays under 340 pixels wide, that of a phone.
