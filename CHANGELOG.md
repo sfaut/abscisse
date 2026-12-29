@@ -8,6 +8,7 @@ Versions follow [semantic versioning](https://semver.org/). Until v1.0.0, a mino
 
 - Legend: a name could be cut when the font of the page arrived after the drawing. The chart is now drawn again with it.
 - Radar: `stack: 'share'` wrote percentages beside figures that were not shares. A radar draws its outlines from the center, whatever `stack` says.
+- Sums: a sum of decimals no longer shows its rounding: `1485.2`, where the chart wrote `1485.2000000000005`.
 - Sources: `tableFromRows` accepts a period written as its first instant, as `date_trunc` does: `2026-01-01` for the month `2026-01`. The axis showed days instead of months.
 - TypeScript: rows typed by an `interface` are accepted, as those typed by a `type` already were.
 

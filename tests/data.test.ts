@@ -27,6 +27,12 @@ describe('dataSource', () => {
     })
   })
 
+  it('gives back what a sum of decimals loses to rounding', async () => {
+    const rows = [0.1, 0.2, 1e16, 0.3, -1e16, 2.4].map((amount) => ({ amount }))
+    expect(await values(rows.slice(0, 2), { groups: [], measures: sum })).toEqual([[0.3]])
+    expect(await values(rows, { groups: [], measures: sum })).toEqual([[3]])
+  })
+
   it('groups by any column, in the order of the data', async () => {
     const query = { groups: [{ field: 'shelf' }, { field: 'country' }], measures: sum }
     expect(await values(sales, query)).toEqual([
