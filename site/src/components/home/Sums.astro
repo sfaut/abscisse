@@ -57,7 +57,7 @@ const { names, rows, unit, count, said } = told(FIRST)
 </section>
 
 <script>
-  import { type Chart, DEFAULT_COLORS } from 'abscisse'
+  import type { Chart } from 'abscisse'
 
   import { draw, dressed, fontReady } from '../../home/draw.ts'
   import { type Chosen, told } from '../../home/sums.ts'
@@ -90,9 +90,7 @@ const { names, rows, unit, count, said } = told(FIRST)
     // Figures already computed leave nothing to ask.
     find('[data-pick=compute]').hidden = chosen.give === 'ready'
     find('[data-pick=by]').hidden = chosen.give === 'ready' || chosen.kind === 'pie'
-    // On the indigo, the lighter tones of the colors by default: the full ones are lost on it.
-    const colors = DEFAULT_COLORS.slice(10, 20)
-    const input = { ...own, options: { colors, line: { width: 3, curve: 'smooth' as const } } }
+    const input = { ...own, options: { line: { width: 3, curve: 'smooth' as const } } }
     if (chart) chart.update(dressed(input))
     else chart = draw(find('[data-drawn]'), input)
   }
