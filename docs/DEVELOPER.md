@@ -139,4 +139,4 @@ npm run type-check    # types of the components
 npm run build         # site/dist/
 ```
 
-The search is made by the build, and answers in `npm run preview` alone. The CI runs the tests, the types and the build of the site at each push.
+The search is made by the build, and answers in `npm run preview` alone. "Open in" is tried there too, never in a page shown inside a protected frame (`sandbox`): the tab that it opens keeps the restrictions of the frame, and JSFiddle refuses it. The CI runs the tests, the types and the build of the site at each push.
