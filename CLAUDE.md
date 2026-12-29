@@ -12,9 +12,61 @@ Charts drawn in SVG from data and a short description: a library for a plain pag
 4. **Modern JavaScript only**: ES modules, ES2023.
 5. A setting is added to the types, to `schema.json` and to `checkChart` together: a test compares them.
 6. Every example shown (README, guide, site) is run by a test.
-   In the pages of the site, the prose is abstract: it states the principle, and never speaks of the data of the example. The code shows, and a comment in the code makes clear what needs it.
 7. A change that a user can see gets its line in `CHANGELOG.md`, under "Unreleased", in the same commit. The changelog and the releases have the format of those of Prisme: 🚀 Launch, a short paragraph written with the version, then, when they have something to say, ✨ New features, 💥 Breaking changes, 🗑️ Removed features, 🐞 Bug fixes, 🔒 Security, ⚙️ Internal improvements and 📝 Documentation. A line opens with its subject ("Legend: …").
 8. In v0.x, a minor version may change the API: its notes say how to follow.
+
+## Pages of the site
+
+The page "Axes and fixed lines" (`site/src/content/docs/axes.mdx`) is the model of every page on settings. All have its skeleton, in this order:
+
+1. **What it is, and where it is written**: a sentence or two, with the whole path of every setting in the object (`options.axes.x`, `options.references`, `spec.x.label`).
+2. **Which charts take it**, and which leave it aside. A test measures it, never the memory of who writes.
+3. **A whole example**, `site/src/examples/options/<page>.js`: data, `spec`, `options` and the call, with the settings in their place in the object and lit in the code, then its chart.
+4. **A section per setting**: its text names the setting and says what it does, then `Choices` shows every value.
+5. **"All the settings"**, last: before each table, the whole path again ("Of an axis, in `options.axes.x` or `options.axes.y`:"), then `Settings`.
+
+`tests/site.test.ts` checks the paths, the example and the end of each page listed in `SHARED`: a new page is added there.
+
+The pages "Quick start", "Your data" and "Sources" tell a course instead: they keep the rules below, not the skeleton.
+
+### Prose
+
+- It is abstract: it states the principle, and never speaks of the data of the example. The code shows, and a comment in the code makes clear what needs it.
+- Short sentences, one idea each, that say what a thing is or does before what it is not.
+- A section on a setting names it between backquotes, with what each value does; the title of the section says the need in plain words ("Labels without room").
+- A setting that only some charts take says which ones in its section.
+- Nothing of the inside of the library (D3, the layers), and no format imposed where several are taken: data are not "JSON".
+- The path is written whole wherever a table or an introduction places a setting. The sentence is always the same: "Of a title, in `options.title` or `options.subtitle`:".
+
+### Code
+
+- A simple, whole example comes before the general code, and can be copied as it is.
+- The same small data from page to page: months, cups, shops. A second measure or a series only when the setting needs it.
+- What the page is about is lit (`mark`), and nothing else.
+- The block of a value holds what to write there and no more, titled with its path (`options.axes.y`). "By default" is on it only when every line of it is the default.
+- Modern JavaScript, real languages of the site (JavaScript, SQL, HTTP, CSS), each with its own colors. Nothing scrolls sideways.
+
+### Charts
+
+- One per row, never two, under the block of code that gives it.
+- Every value of a setting has its own, even if that makes many. Two charts of a group must differ at the width of the site: the data are chosen for it, and a test checks it.
+- A setting that takes a list is shown with one item, then with several.
+- What is read under the pointer is shown at rest (`point`), and the live chart answers over it.
+- A fixed size stays under 340 pixels wide, that of a phone.
+- A chart stands in an element `not-content`, or Starlight spaces what is inside.
+
+### Tables and look
+
+- Tables are plain, one row per item: setting, every possible value, default. They come from `schema.json` (`Settings`) when it knows them.
+- No shadow, no frame around a chart, nothing huge. The colors come from `theme.css`, and what Starlight draws is redrawn in `manual.css`.
+- A change of look goes through the skill `frontend-design`.
+
+### Before a page is shown
+
+- All the checks pass, and `tests/choices.test.ts` and `tests/site.test.ts` know the page: its values, the charts it names, its places.
+- It is in the sidebar of `site/astro.config.ts`, so that "Previous" and "Next" lead to it.
+- It is looked at whole, by day, by night and on a phone 390 pixels wide, without anything beyond the window.
+- It is compared with the page on axes, part by part. The maintainer approves the first page of a new kind before the others are written.
 
 ## Languages
 

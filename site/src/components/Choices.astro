@@ -43,12 +43,7 @@ const place = at === undefined ? 'options' : `options.${at}`
   for (const place of document.querySelectorAll<HTMLElement>('[data-chart]')) {
     const chart = createChart(place, JSON.parse(place.dataset.chart!) as ChartInput)
     const { point } = place.dataset
-    if (point !== undefined) {
-      const stop = chart.on('state', () => {
-        stop()
-        showReading(place, JSON.parse(point) as [number, number])
-      })
-    }
+    if (point !== undefined) showReading(place, chart, JSON.parse(point) as [number, number])
   }
 </script>
 
@@ -66,28 +61,6 @@ const place = at === undefined ? 'options' : `options.${at}`
   }
 
   .choice {
-    position: relative;
     height: 16rem;
-  }
-
-  .choice:is(:hover, :focus-within) > :global(.still) {
-    display: none;
-  }
-
-  /* The chart under its picture is there for the pointer alone. */
-  .choice:not(:hover, :focus-within):has(> :global(.still)) > :global(.abscisse:not(.still)) {
-    opacity: 0;
-  }
-
-  .choice > :global(.still) {
-    position: absolute !important;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .choice :global(.arrow) {
-    position: absolute;
-    z-index: 2;
-    width: 1rem;
   }
 </style>

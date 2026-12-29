@@ -6,69 +6,68 @@ sidebar:
 ---
 
 import Choices from '../../components/Choices.astro'
+import Example from '../../components/Example.astro'
 import Settings from '../../components/Settings.astro'
 import { tooltip } from '../../choices/tooltip.ts'
 
-The tooltip gives the exact figures of a place, and the guides show where it is. The pointer, the finger and the arrows of the keyboard open them.
+The tooltip gives the exact figures of a place, and the guides show where it is. Their settings are in `options.tooltip`, `options.guides.x` and `options.guides.y`.
 
-Each chart below shows what is read under an arrow. Move over it to read the rest.
+Every chart has a tooltip. Lines, bars and histograms have all the guides. A radar and a ranking by period take the line of X alone. The other charts leave them aside.
+
+Each chart shows what is read under an arrow. Move over it to read the rest.
+
+<Example file="options/tooltip.js" mark={['tooltip', 'guides']} chart point={[0.6, 0.55]} />
 
 ## What opens it
 
-Anywhere at a value of X, on a mark alone, or never. The guides remain.
+`trigger` opens it anywhere at a value of X, on a mark alone, or never. The guides remain. The pointer, the finger and the arrows of the keyboard open it alike.
+
+`'mark'` is for lines, bars, histograms, radars and rankings by period.
 
 <Choices of={tooltip.trigger} at="tooltip" />
 
 ## Where it stands
 
-It follows the pointer, stands beside the mark read, or over it.
+`place` has it follow the pointer, or stand beside the mark read, or over it.
 
 <Choices of={tooltip.place} at="tooltip" />
 
 ## Which series
 
-Every series at that place, or the one pointed.
+`values` tells every series at that place, or the one pointed. It is for lines, bars, histograms, radars and rankings by period.
 
 <Choices of={tooltip.values} at="tooltip" />
 
 ## In which order
 
-That of the series, or the greatest value first.
+`sort` keeps the order of the series, or puts the greatest value first. It is for lines, bars, histograms and radars.
 
 <Choices of={tooltip.sort} at="tooltip" />
 
 ## Total and shares
 
+`total` adds the sum of the values, and `shares` the part of each one. The total is for lines, bars, histograms, pies, radars and rankings by period.
+
 <Choices of={tooltip.sums} at="tooltip" />
 
 ## Look
 
-`background` is dark on every page, or that of the page. `swatch` is the color before each name.
+`background` is dark on every page, or that of the page. `opacity` lets the drawing show through. `swatch` is the color before each name.
 
 <Choices of={tooltip.look} at="tooltip" />
 
 ## Guides
 
-`auto` draws a line on lines and a band on bars. `label` writes on the axis the value that is read.
+`line` is the guide drawn from the place read: `auto` gives a line on lines and a band on bars. `label` writes on the axis the value that is read.
 
 <Choices of={tooltip.guides} at="guides" />
 
-## Which charts follow them
-
-| Settings                                                                | Charts                                                    |
-| ----------------------------------------------------------------------- | --------------------------------------------------------- |
-| `trigger: 'none'`, `place`, `background`, `opacity`, `swatch`, `shares` | All                                                       |
-| `trigger: 'mark'`, `values`, `guides.x.line`                            | Lines, bars, histograms, rankings by period, radars       |
-| `sort`                                                                  | Lines, bars, histograms, radars                           |
-| `total`                                                                 | Lines, bars, histograms, pies, rankings by period, radars |
-| `guides.x.label`, `guides.y`                                            | Lines, bars, histograms                                   |
-
 ## All the settings
 
-In `tooltip`:
+Of the tooltip, in `options.tooltip`:
 
 <Settings of={{ tooltip: 'tooltip' }} />
 
-In `guides.x` and `guides.y`:
+Of a guide, in `options.guides.x` or `options.guides.y`:
 
 <Settings of={{ X: 'guides.x', Y: 'guides.y' }} />

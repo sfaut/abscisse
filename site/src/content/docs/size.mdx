@@ -6,10 +6,15 @@ sidebar:
 ---
 
 import Choices from '../../components/Choices.astro'
+import Example from '../../components/Example.astro'
 import Settings from '../../components/Settings.astro'
 import { size } from '../../choices/size.ts'
 
-A chart fits where it is put, and says when it cannot be read well.
+A chart fits where it is put, and says when it cannot be read well. Its settings are in `options`: `options.size`, `options.interactive`, `options.edges` and `options.crowdedAbove`.
+
+Every chart takes the size and the interaction. The incomplete periods are for lines and bars. The limit is for bars, pies, radars, funnels, Sankeys and rankings by period.
+
+<Example file="options/size.js" mark={['size', 'interactive', 'edges', 'crowdedAbove']} chart />
 
 ## Size
 
@@ -25,7 +30,7 @@ A chart fills its container, and follows its size. An element without a height g
 
 ## Incomplete periods
 
-Data seldom start on the first day of a month, or end on the last. By default, the first and the last periods are drawn over the time that the data cover, a dashed line leading to them. With `full`, they are drawn as the others, and the chart names them.
+`edges` says how the first and the last periods are drawn. Data seldom start on the first day of a month, or end on the last. By default, the first and the last periods are drawn over the time that the data cover, a dashed line leading to them. `edges: 'full'` changes that: they are drawn as the others, and the chart names them.
 
 <Choices of={size.edges} />
 
@@ -37,6 +42,6 @@ Beyond `crowdedAbove` categories, the chart says that it is hard to read. Dates 
 
 ## All the settings
 
-In `options`:
+Of the chart, in `options`:
 
 <Settings list={['size', 'interactive', 'edges', 'crowdedAbove']} />
