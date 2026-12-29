@@ -13,6 +13,7 @@ Versions follow [semantic versioning](https://semver.org/). Until v1.0.0, a mino
 
 ### 📝 Documentation
 
+- `GUIDE.md`: for each kind, the questions it answers, with what `x`, `y` and `series` hold for each one.
 - README: how to draw the rows of a server, computed or not, and how to write a source, with its `capabilities` and the names of the periods.
 
 ## v0.1.0 (2026-12-27)
