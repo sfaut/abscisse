@@ -3,7 +3,9 @@
  * Mona Sans and Geist Mono.
  */
 
-:root {
+/* The window of the search is in the bar above, and keeps the colors of the page. */
+:root,
+.header site-search dialog {
   --sl-font: 'Mona Sans Variable';
   --sl-font-mono: 'Geist Mono Variable';
   --sl-text-h1: 2.75rem;
@@ -26,7 +28,8 @@
   --sl-color-hairline-shade: var(--sl-color-gray-5);
 }
 
-:root[data-theme='light'] {
+:root[data-theme='light'],
+:root[data-theme='light'] .header site-search dialog {
   --sl-color-white: #232145;
   --sl-color-gray-1: #2d2b55;
   --sl-color-gray-2: #37355f;
@@ -70,20 +73,17 @@ h1,
 .sl-markdown-content {
   --abscisse-text: var(--sl-color-white);
   --abscisse-muted: var(--sl-color-gray-3);
-  --abscisse-axis: var(--sl-color-hairline-shade);
+  --abscisse-axis: var(--sl-color-gray-6);
   --abscisse-surface: var(--sl-color-bg);
 }
 
 :root[data-theme='dark'] .sl-markdown-content {
+  --abscisse-warning: #f3b774;
   --abscisse-error: #f1a5a4;
 }
 
 .drawn {
   height: 20rem;
-}
-
-starlight-tabs [role='tab'] {
-  white-space: nowrap;
 }
 
 .sl-markdown-content :not(pre) > code {
@@ -101,20 +101,4 @@ starlight-tabs [role='tab'] {
 
 .expressive-code .frame .copy button:is(:hover, :focus-visible) {
   opacity: 1;
-}
-
-@media (min-width: 50rem) {
-  .sl-markdown-content td code {
-    white-space: nowrap;
-  }
-}
-
-@media (max-width: 30rem) {
-  .sl-markdown-content :is(th, td):not(:last-child) {
-    padding-inline-end: 0.5rem;
-  }
-
-  .sl-markdown-content :is(th, td):not(:first-child) {
-    padding-inline-start: 0.5rem;
-  }
 }

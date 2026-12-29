@@ -1,11 +1,13 @@
 import { defineConfig, globalIgnores } from 'eslint/config'
 import skipFormatting from 'eslint-config-prettier/flat'
+import astro from 'eslint-plugin-astro'
 import tseslint from 'typescript-eslint'
 
 /** What no file of the package imports: Prisme, and the modules of D3 that write in the page. */
 const FOREIGN = [
   {
     group: ['@/*', '@pivot-engine*', 'prisme*', '**/web/**', '**/crates/**'],
+    caseSensitive: true,
     message: 'Abscisse knows nothing of Prisme.',
   },
   {
@@ -17,6 +19,7 @@ const FOREIGN = [
 export default defineConfig(
   globalIgnores(['**/dist/**', 'site/.astro/**']),
   ...tseslint.configs.recommended,
+  ...astro.configs.recommended,
   { rules: { '@typescript-eslint/no-restricted-imports': ['error', { patterns: FOREIGN }] } },
   {
     name: 'abscisse/core',

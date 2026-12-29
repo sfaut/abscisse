@@ -30,7 +30,13 @@ if (code === undefined) throw new Error(`No example ${file}`)
 ---
 
 <Code {code} lang={file.split('.').at(-1)!} {title} {mark} />
-{chart && <div class="drawn" data-example={before ? `${before} ${file}` : file} data-answer={answer && files[`../examples/${answer}`]} />}
+{chart && (
+  <div
+    class="drawn"
+    data-example={before ? `${before} ${file}` : file}
+    data-answer={answer && files[`../examples/${answer}`]}
+  />
+)}
 
 <script>
   // Each file runs as the reader would run it: it finds its place under the name it asks for.
