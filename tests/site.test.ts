@@ -2,7 +2,7 @@
  * The examples of the site: each one is run as it is shown, and draws what its page says.
  */
 
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 
 import { describe, expect, it, vi } from 'vitest'
@@ -229,6 +229,13 @@ describe('Sources', () => {
     const [problem] = await checkChart({ data, spec: refused! })
     expect(code).toContain(`// ${problem?.text}\n`)
     expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('has every page that the README links to', () => {
+    const links = [...readFileSync('README.md', 'utf8').matchAll(/abscisse\/([a-z-]+)\/\)/g)]
+    expect(links.length).toBeGreaterThan(Object.keys(DRAWN).length)
+    for (const [, page] of links)
+      expect(existsSync(`site/src/content/docs/${page}.mdx`), page).toBe(true)
   })
 
   it('names the periods as the README, whose names are tested', () => {

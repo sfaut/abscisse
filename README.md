@@ -2,6 +2,10 @@
 
 Charts drawn in SVG from your data and a short description, without a framework: lines, bars, pie and donut, histogram, ranking, radar, funnel, Sankey, gauge and radial bars, units and waffle, heatmap. The charts follow the size of their container, the light and dark modes of the page, and the format of numbers and dates that the page gives.
 
+- **[Quick start](https://sfaut.github.io/abscisse/quick-start/)**: a first chart in a page, with npm, in Vue or as an HTML element.
+- **[Manual](https://sfaut.github.io/abscisse/axes/)**: every setting, with the chart that each of its values draws.
+- **[Playground](https://sfaut.github.io/abscisse/playground/)**: every kind and every setting, on ready-made data or on yours, without installing anything.
+
 ## Install
 
 Nothing to install, from a CDN: one file, which also defines the element `<abscisse-chart>`.
@@ -62,25 +66,31 @@ A chart is made of **what** to draw (`spec`), its figures (`data`) and, if neede
 </script>
 ```
 
-`createChart` returns the chart: `update` changes a part of its input, `on('pick', …)` tells the point clicked, `on('state', …)` its state, `toSvg` gives the drawing as a text, and `destroy` takes it away.
+`createChart` returns the chart: `update` changes a part of its input, `on('pick', …)` tells the point clicked, `on('state', …)` its state, `toSvg` gives the drawing as a text, and `destroy` takes it away: [methods and events](https://sfaut.github.io/abscisse/methods/).
+
+## Playground
+
+In the [playground](https://sfaut.github.io/abscisse/playground/), a chart changes with its settings, its data or its code, whichever is at hand. It starts from ready-made data or from yours: CSV, cells of a spreadsheet, JSON, or the objects of a script. A click on a mark finds the rows behind it.
+
+The chart then leaves as JavaScript, as a whole page, as an image (SVG, PNG) or as a link, or goes on in CodePen, JSFiddle or StackBlitz. The page has no server: the data stay in the browser, except in the link, which holds them, and in the service where the chart is opened.
 
 ## Kinds
 
-| `kind`      | Draws                                                 | Settings of its own |
-| ----------- | ----------------------------------------------------- | ------------------- |
-| `line`      | Lines, areas, stacked by value or by share            | `options.line`      |
-| `bar`       | Bars, vertical or horizontal, side by side or stacked | `options.bar`       |
-| `pie`       | Pie and donut, on one or several levels               | `options.pie`       |
-| `histogram` | Number of rows per bin of a number                    | `options.histogram` |
-| `ranking`   | Ranks along X, or a podium                            | `options.ranking`   |
-| `radar`     | One spoke per value of X, one outline per series      | `options.radar`     |
-| `funnel`    | What is left of a quantity, step after step           | `options.funnel`    |
-| `sankey`    | Flows from a source to a target                       | `options.sankey`    |
-| `gauge`     | A figure on a dial, or one ring per value             | `options.gauge`     |
-| `unit`      | One mark per unit: waffle, assembly, pictograms       | `options.unit`      |
-| `heatmap`   | Two dimensions and a color, or days in a calendar     | `options.heatmap`   |
+| `kind`                                                     | Draws                                                 | Settings of its own |
+| ---------------------------------------------------------- | ----------------------------------------------------- | ------------------- |
+| [`line`](https://sfaut.github.io/abscisse/line/)           | Lines, areas, stacked by value or by share            | `options.line`      |
+| [`bar`](https://sfaut.github.io/abscisse/bar/)             | Bars, vertical or horizontal, side by side or stacked | `options.bar`       |
+| [`pie`](https://sfaut.github.io/abscisse/pie/)             | Pie and donut, on one or several levels               | `options.pie`       |
+| [`histogram`](https://sfaut.github.io/abscisse/histogram/) | Number of rows per bin of a number                    | `options.histogram` |
+| [`ranking`](https://sfaut.github.io/abscisse/ranking/)     | Ranks along X, or a podium                            | `options.ranking`   |
+| [`radar`](https://sfaut.github.io/abscisse/radar/)         | One spoke per value of X, one outline per series      | `options.radar`     |
+| [`funnel`](https://sfaut.github.io/abscisse/funnel/)       | What is left of a quantity, step after step           | `options.funnel`    |
+| [`sankey`](https://sfaut.github.io/abscisse/sankey/)       | Flows from a source to a target                       | `options.sankey`    |
+| [`gauge`](https://sfaut.github.io/abscisse/gauge/)         | A figure on a dial, or one ring per value             | `options.gauge`     |
+| [`unit`](https://sfaut.github.io/abscisse/unit/)           | One mark per unit: waffle, assembly, pictograms       | `options.unit`      |
+| [`heatmap`](https://sfaut.github.io/abscisse/heatmap/)     | Two dimensions and a color, or days in a calendar     | `options.heatmap`   |
 
-Every setting has a default. They are described in the types, which an editor shows, and in `schema.json`. [`GUIDE.md`](https://github.com/sfaut/abscisse/blob/master/GUIDE.md) helps to choose a kind and shows the frequent settings; it is written for a language model as well.
+Each kind has its page in the manual. Every setting has a default. They are described in the types, which an editor shows, and in `schema.json`. [`GUIDE.md`](https://github.com/sfaut/abscisse/blob/master/GUIDE.md) helps to choose a kind and shows the frequent settings; it is written for a language model as well.
 
 ## Data
 
@@ -265,7 +275,7 @@ A row added to reactive data, taken away from them or changed draws the chart ag
 
 - The colors of the series are `options.colors`. `abscisse/palette` holds palettes, a generator of random ones, and the measures of their contrast and of their distance for a color-blind reader.
 - The colors of the frame are CSS variables, set on the container or above it: `--abscisse-text`, `--abscisse-muted`, `--abscisse-axis`, `--abscisse-surface`, `--abscisse-warning`, `--abscisse-error`, `--abscisse-tooltip-surface`, `--abscisse-tooltip-text`.
-- `format` writes the values and `describe` the messages, in the language of the reader. A value that stands for a part of a date comes with it, `format(1, 'sold_at', 'label', 'day-of-week')`. Without them, values are written as they are, and messages and days of the week are in English.
+- `format` writes the values and `describe` the messages, in the language of the reader. A value that stands for a part of a date comes with it, `format(1, 'sold_at', 'label', 'day-of-week')`. Without them, values are written as they are, averages with two decimals, and messages and days of the week are in English.
 
 ## Development
 
@@ -279,6 +289,14 @@ npm run lint
 npm run format
 npm test -- --run --update  # writes schema.json again, after a change of the settings
 npm run build               # dist/: the four entries and the single file
+```
+
+The manual and the playground are in `site/`. After `npm install` there:
+
+```
+npm run dev                 # http://localhost:4321/abscisse/
+npm run type-check
+npm run build               # site/dist/
 ```
 
 Abscisse comes from [Prisme](https://github.com/sfaut/prisme), a SQL client, and knows nothing of it. Its changes are in the [changelog](https://github.com/sfaut/abscisse/blob/master/CHANGELOG.md).
