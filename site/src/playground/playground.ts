@@ -21,55 +21,10 @@ import { DATASETS } from './datasets.ts'
 import { controls, type Host, takesMeasures } from './form.ts'
 import { LONGEST, readLink, type Sheet, writeLink } from './link.ts'
 import { readScript } from './literal.ts'
+import { openIn, SERVICES } from './openIn.ts'
+import { writeCode, writePage, writeScript } from './write.ts'
 
 type Tree = Record<string, unknown>
-
-/**
- * Writes the description and the options of a chart, as the documentation does.
- *
- * @param sheet Chart.
- */
-export function writeCode({ spec, options }: Pick<Sheet, 'spec' | 'options'>): string {
-  const isPlain = Object.keys(options).length === 0
-  return `const spec = ${write(spec, 60)}${isPlain ? '' : `\n\nconst options = ${write(options, 60)}`}\n`
-}
-
-/**
- * Writes the whole script of a chart, with its data.
- *
- * @param sheet Chart.
- * @param from Where the library comes from.
- */
-export function writeScript(sheet: Sheet, from = 'abscisse'): string {
-  const given = Object.keys(sheet.options).length === 0 ? 'data, spec' : 'data, spec, options'
-  return `import { createChart } from '${from}'
-
-const data = ${write(sheet.data, 100)}
-
-${writeCode(sheet)}
-createChart(document.getElementById('chart'), { ${given} })
-`
-}
-
-/**
- * Writes a page that draws a chart, to open as it is.
- *
- * @param sheet Chart.
- */
-export function writePage(sheet: Sheet): string {
-  // A text of the data cannot close the script.
-  const script = writeScript(sheet, 'https://unpkg.com/abscisse').replaceAll('</', '<\\/')
-  return `<!doctype html>
-<meta charset="utf-8" />
-<title>Chart</title>
-
-<div id="chart" style="height: 20rem"></div>
-
-<script type="module">
-${script.trimEnd().replace(/^(?=.)/gm, '  ')}
-</script>
-`
-}
 
 /**
  * Changes a place in an object, and takes away what becomes empty.
@@ -293,10 +248,10 @@ export async function start(root: HTMLElement): Promise<void> {
     const isLong = link.length > LONGEST
     find<HTMLButtonElement>('copy-link').disabled = isLong
     find('link').textContent = isLong
-      ? 'These data are too large for a link.'
+      ? 'Your data are too large for a link. A service receives them when you open the chart in it.'
       : isCut
         ? 'The link could not be read: it may have been cut. This is the first chart of the playground.'
-        : 'The address of this page follows your changes. It holds the data: who has the link has them.'
+        : 'The link holds your data. A service receives them when you open the chart in it.'
     // Without its chart, an address would open another one.
     history.replaceState(null, '', isLong ? location.pathname : `#${link}`)
   }
@@ -503,6 +458,9 @@ export async function start(root: HTMLElement): Promise<void> {
     pen.drawImage(picture, 0, 0, canvas.width, canvas.height)
     save(canvas.toDataURL('image/png'), 'chart.png')
   })
+
+  for (const service of SERVICES)
+    find(service.id).addEventListener('click', () => openIn(service, sheet))
 
   /** Opens the chart of the address, else the first one. */
   async function openAddress(): Promise<void> {

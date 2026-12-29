@@ -5,6 +5,7 @@
 import { TabItem, Tabs } from '@astrojs/starlight/components'
 
 import { DATASETS } from '../playground/datasets.ts'
+import { SERVICES } from '../playground/openIn.ts'
 ---
 
 <div class="playground not-content">
@@ -32,23 +33,37 @@ import { DATASETS } from '../playground/datasets.ts'
         Show them
       </button>
     </p>
-    <div class="actions">
-      <button type="button" id="copy-script">
-        Copy as JavaScript
-      </button>
-      <button type="button" id="copy-page">
-        Copy as a page
-      </button>
-      <button type="button" id="copy-link">
-        Copy the link
-      </button>
-      <button type="button" id="save-svg">
-        Save as SVG
-      </button>
-      <button type="button" id="save-png">
-        Save as PNG
-      </button>
-    </div>
+    <dl class="actions">
+      <dt>Copy</dt>
+      <dd>
+        <button type="button" id="copy-script" aria-label="Copy as JavaScript">
+          JavaScript
+        </button>
+        <button type="button" id="copy-page" aria-label="Copy as a page">
+          HTML page
+        </button>
+        <button type="button" id="copy-link" aria-label="Copy the link">
+          Link
+        </button>
+      </dd>
+      <dt>Save</dt>
+      <dd>
+        <button type="button" id="save-svg" aria-label="Save as SVG">
+          SVG
+        </button>
+        <button type="button" id="save-png" aria-label="Save as PNG">
+          PNG
+        </button>
+      </dd>
+      <dt>Open in</dt>
+      <dd>
+        {SERVICES.map(({ id, name }) => (
+          <button type="button" id={id} aria-label={`Open in ${name}, in a new tab`}>
+            {name}
+          </button>
+        ))}
+      </dd>
+    </dl>
     <p id="link" class="quiet"></p>
   </div>
 
@@ -105,15 +120,39 @@ import { DATASETS } from '../playground/datasets.ts'
     gap: 1rem;
   }
 
+  /* The chart comes soon, and its actions stay in the window. */
+  .content-panel:has(+ .content-panel .playground) {
+    padding-block: 1.5rem 0;
+  }
+
+  .content-panel:has(.playground) {
+    padding-block-start: 1.25rem;
+  }
+
   .playground .from,
-  .playground .actions {
+  .playground .actions dd {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
   }
 
+  /* What is done with the chart, laid out as its settings are. */
   .playground .actions {
-    gap: 0.5rem;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.375rem 1rem;
+    align-items: center;
+    margin: 0;
+  }
+
+  .playground .actions dt {
+    color: var(--sl-color-gray-3);
+    font-weight: 600;
+  }
+
+  .playground .actions dd {
+    gap: 0.375rem;
+    margin: 0;
   }
 
   .playground .from label:not([hidden]) {
@@ -125,7 +164,7 @@ import { DATASETS } from '../playground/datasets.ts'
   }
 
   #drawing {
-    height: clamp(16rem, 52vh, 34rem);
+    height: clamp(16rem, 47vh, 34rem);
   }
 
   #drawing.late {
