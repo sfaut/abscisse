@@ -2,7 +2,7 @@
 
 Charts drawn in SVG from data and a short description: a library for a plain page, Vue, or an HTML element. It comes from [Prisme](https://github.com/sfaut/prisme), and knows nothing of it.
 
-`README.md` is for the developer who uses it, `GUIDE.md` for a language model that writes charts, `CHANGELOG.md` for who follows its versions, and the site (`site/`) for all of them: quick start, manual, playground. The decisions taken so far, and the course of the work, are in Prisme: `docs/roadmaps/ABSCISSE.md`, `ABSCISSE-KINDS.md` and `ABSCISSE-OPENING.md`, `docs/ideas/ABSCISSE-NAMES.md`.
+`README.md` is for the developer who uses it, `docs/GUIDE.md` for a language model that writes charts, `docs/CHANGELOG.md` for who follows its versions, and the site (`site/`) for all of them: quick start, manual, playground. The documents are in `docs/`, but for `README.md`, `LICENSE` and this file, which GitHub, npm and Claude Code look for at the root. The decisions taken so far, and the course of the work, are in Prisme: `docs/roadmaps/ABSCISSE.md`, `ABSCISSE-KINDS.md` and `ABSCISSE-OPENING.md`, `docs/ideas/ABSCISSE-NAMES.md`.
 
 ## Rules
 
@@ -12,8 +12,8 @@ Charts drawn in SVG from data and a short description: a library for a plain pag
 4. **Modern JavaScript only**: ES modules, ES2023.
 5. A setting is added to the types, to `schema.json` and to `checkChart` together: a test compares them.
 6. Every example shown (README, guide, site) is run by a test.
-7. **A change goes with every document that speaks of it**, in the same commit: `README.md`, `GUIDE.md`, the pages of the site, the comments of the types, this file. Two documents never say two things of one behaviour.
-8. A change that a user can see gets its line in `CHANGELOG.md`, under "Unreleased", in the same commit. The changelog and the releases have the format of those of Prisme: 🚀 Launch, a short paragraph written with the version, then, when they have something to say, ✨ New features, 💥 Breaking changes, 🗑️ Removed features, 🐞 Bug fixes, 🔒 Security, ⚙️ Internal improvements and 📝 Documentation. A line opens with its subject ("Legend: …").
+7. **A change goes with every document that speaks of it**, in the same commit: `README.md`, `docs/GUIDE.md`, the pages of the site, the comments of the types, this file. Two documents never say two things of one behaviour.
+8. A change that a user can see gets its line in `docs/CHANGELOG.md`, under "Unreleased", in the same commit. The changelog and the releases have the format of those of Prisme: 🚀 Launch, a short paragraph written with the version, then, when they have something to say, ✨ New features, 💥 Breaking changes, 🗑️ Removed features, 🐞 Bug fixes, 🔒 Security, ⚙️ Internal improvements and 📝 Documentation. A line opens with its subject ("Legend: …").
 9. In v0.x, a minor version may change the API: its notes say how to follow.
 
 ## Pages of the site
@@ -37,7 +37,7 @@ The page of a kind has the same skeleton, on the model of `bar.mdx`, with an int
 
 Its sections go from the data to the look: what gives the marks, the dates, the series, the ways to arrange them, then the settings under its name. A choice of `spec` is `written`, under a block titled `spec`. The last tables are two: "Of what is drawn, in `spec`:" (`Drawn`) and "Of the look, in `options.bar`:" (`Settings`).
 
-The uses have one source, `tools/uses.ts`, which also writes the table of `GUIDE.md` for an AI that picks a chart: `tests/uses.test.ts` draws each one and refuses a guide that differs. What a kind takes is in `site/src/schema/kinds.ts`, measured by `tests/choices.test.ts`: a key without a visible effect on a kind is not on its page.
+The uses have one source, `tools/uses.ts`, which also writes the table of `docs/GUIDE.md` for an AI that picks a chart: `tests/uses.test.ts` draws each one and refuses a guide that differs. What a kind takes is in `site/src/schema/kinds.ts`, measured by `tests/choices.test.ts`: a key without a visible effect on a kind is not on its page.
 
 The pages "Quick start", "Your data" and "Sources" tell a course instead: they keep the rules below, not the skeleton.
 

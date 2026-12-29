@@ -62,9 +62,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          awk --assign tag="$TAG" '/^## / { on = ($2 == tag) } on && !/^## /' CHANGELOG.md > notes.md
+          awk --assign tag="$TAG" '/^## / { on = ($2 == tag) } on && !/^## /' docs/CHANGELOG.md > notes.md
           if ! grep --quiet '[^[:space:]]' notes.md; then
-            echo "::error::CHANGELOG.md has no notes for $TAG."
+            echo "::error::docs/CHANGELOG.md has no notes for $TAG."
             exit 1
           fi
           gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes-file notes.md

@@ -13,6 +13,10 @@ Versions follow [semantic versioning](https://semver.org/). Until v1.0.0, a mino
 - Sources: `tableFromRows` accepts a period written as its first instant, as `date_trunc` does: `2026-01-01` for the month `2026-01`. The axis showed days instead of months.
 - TypeScript: rows typed by an `interface` are accepted, as those typed by a `type` already were.
 
+### ⚙️ Internal improvements
+
+- Package: `GUIDE.md` and `CHANGELOG.md` are in its folder `docs/`.
+
 ### 📝 Documentation
 
 - Manual: a [site](https://sfaut.github.io/abscisse/) shows every setting, with the chart that each of its values draws, and a page per kind. Its first page draws a chart in a few lines.
