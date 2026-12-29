@@ -186,3 +186,29 @@ site-search dialog {
   border-radius: 0.625rem;
   background: var(--sl-color-bg);
 }
+
+/* A chart at rest, shown read at a place. */
+[data-point] {
+  position: relative;
+}
+
+[data-point]:is(:hover, :focus-within) > .still {
+  display: none;
+}
+
+/* The chart under its picture is there for the pointer alone. */
+[data-point]:not(:hover, :focus-within):has(> .still) > .abscisse:not(.still) {
+  opacity: 0;
+}
+
+[data-point] > .still {
+  position: absolute !important;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-point] .arrow {
+  position: absolute;
+  z-index: 2;
+  width: 1rem;
+}

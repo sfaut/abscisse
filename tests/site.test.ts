@@ -317,7 +317,8 @@ describe('Texts and languages', () => {
   it('lists the places of a value', () => {
     const contract = readFileSync('src/contracts/chart.ts', 'utf8')
     const places = /type TextPlace = (.*)/.exec(contract)?.[1]?.match(/\w+/g)
-    expect([...page.matchAll(/^\| `(\w+)` /gm)].map(([, place]) => place)).toEqual(places)
+    const [before = ''] = page.split('## All the settings')
+    expect([...before.matchAll(/^\| `(\w+)` /gm)].map(([, place]) => place)).toEqual(places)
   })
 })
 
@@ -345,5 +346,44 @@ describe('Colors', () => {
       ...new Set(readFileSync(path, 'utf8').match(/--abscisse-[a-z-]+/g)),
     ]
     expect(variables(`${FOLDER}/colors/night.css`)).toEqual(variables('src/draw/theme.ts'))
+  })
+})
+
+/** Every page of the shared options, and the places of its settings. */
+const SHARED = {
+  titles: ['options.title', 'options.subtitle', 'options.legend'],
+  axes: ['options.axes.x', 'options.axes.y', 'options.references'],
+  values: ['options.valueLabels'],
+  tooltip: ['options.tooltip', 'options.guides.x', 'options.guides.y'],
+  colors: ['options.colors', 'options.colorsByName'],
+  size: ['options.size', 'options.interactive', 'options.edges', 'options.crowdedAbove'],
+  texts: ['spec.x', 'spec.y[]', 'spec.series', 'format', 'describe'],
+}
+
+describe.each(Object.entries(SHARED))('The page "%s"', (name, places) => {
+  const page = readFileSync(`site/src/content/docs/${name}.mdx`, 'utf8')
+  const [intro = '', ...sections] = page.split(/^## /m)
+  const last = sections.at(-1) ?? ''
+
+  it('tells where its settings are, then shows them in their object', async () => {
+    for (const place of places) expect(intro).toContain(`\`${place}`)
+    expect(intro).toContain(`file="options/${name}.js"`)
+    const chart = run(`options/${name}.js`)
+    expect(await checkChart(chart)).toEqual([])
+    for (const place of places) {
+      const given = place
+        .replace('[]', '.0')
+        .split('.')
+        .reduce<unknown>((at, key) => (at as Record<string, unknown> | undefined)?.[key], chart)
+      if (place !== 'spec.series') expect(given, place).toBeDefined()
+    }
+  })
+
+  it('ends with all the settings, and tells their place again', () => {
+    expect(last).toMatch(/^All the settings\n/)
+    const isListed = last.includes('list={')
+    if (isListed) expect(last).toContain('in `options`:')
+    for (const place of places)
+      expect(last).toContain(isListed ? `'${place.replace('options.', '')}'` : `\`${place}\``)
   })
 })

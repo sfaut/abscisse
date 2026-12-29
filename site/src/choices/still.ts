@@ -2,6 +2,7 @@
  * A chart at rest that shows what the pointer reads at a place, with the tooltip and the guides
  * that the library draws there. The pointer over it finds the chart itself.
  */
+import type { Chart } from 'abscisse'
 
 const ARROW =
   '<svg viewBox="0 0 16 22" aria-hidden="true"><path d="M1 1v16l4-3.6 2.7 6.3 2.9-1.3-2.7-6.1H14z" fill="#fff" stroke="#17162e" stroke-width="1.4" stroke-linejoin="round"/></svg>'
@@ -10,9 +11,14 @@ const ARROW =
  * Shows a reading over a chart, as long as the pointer is not there.
  *
  * @param place Element that holds the chart.
+ * @param chart Chart, read once it is drawn.
  * @param point Place read, as shares of the width and of the height.
  */
-export function showReading(place: HTMLElement, [across, down]: [number, number]): void {
+export function showReading(
+  place: HTMLElement,
+  chart: Chart,
+  [across, down]: [number, number],
+): void {
   let still: HTMLElement | null = null
 
   /** Takes a picture of the chart as the library draws it under a pointer. */
@@ -56,7 +62,10 @@ export function showReading(place: HTMLElement, [across, down]: [number, number]
     },
     { threshold: 0.99 },
   )
-  seen.observe(place)
+  const stop = chart.on('state', () => {
+    stop()
+    seen.observe(place)
+  })
   let width = place.clientWidth
   new ResizeObserver(() => {
     if (place.clientWidth === width) return

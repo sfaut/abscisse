@@ -265,4 +265,40 @@ describe('The charts that the pages of the shared options name', () => {
     )
     expect(following.flat()).toEqual(kinds)
   })
+  it.each<[string, ChartSpec['x'], ChartOptions, string[]]>([
+    ['edges', { field: 'day', period: 'month' }, { edges: 'full' }, ['line', 'bar']],
+    [
+      'crowdedAbove',
+      { field: 'at', type: 'text' },
+      { crowdedAbove: 1 },
+      ['bar', 'pie', 'radar', 'funnel'],
+    ],
+  ])('%s, by X', async (_, byX, options, kinds) => {
+    const days = { ...data, day: data.at.map((month, index) => `${month}-${12 + index}`) }
+    const following = await Promise.all(
+      ALL.filter((kind) => !['histogram', 'podium', 'ranking', 'sankey'].includes(kind)).map(
+        async (kind) => {
+          const own: ChartSpec = { ...KINDS[kind]! }
+          delete own.series
+          const spec = { ...own, x: byX, y: sum } as ChartSpec
+          const [one, other] = await Promise.all([
+            look({ spec, data: days }, []),
+            look({ spec, data: days, options }, []),
+          ])
+          return one === other ? [] : [kind]
+        },
+      ),
+    )
+    expect(following.flat()).toEqual(kinds)
+  })
+
+  it('crowdedAbove, by series', async () => {
+    const following = await Promise.all(
+      ['podium', 'ranking', 'sankey'].map(async (kind) => {
+        const own = await look({ spec: KINDS[kind]!, data, options: { crowdedAbove: 1 } }, POINTS)
+        return own === (await bases[kind]) ? [] : [kind]
+      }),
+    )
+    expect(following.flat()).toEqual(['ranking', 'sankey'])
+  })
 })

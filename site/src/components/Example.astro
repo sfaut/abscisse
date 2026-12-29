@@ -17,9 +17,11 @@ interface Props {
   answer?: string
   /** Draws the chart under the code. */
   chart?: boolean
+  /** Place that the chart shows read, as shares of its width and of its height. */
+  point?: [number, number]
 }
 
-const { file, title, mark = [], with: before, answer, chart = false } = Astro.props
+const { file, title, mark = [], with: before, answer, chart = false, point } = Astro.props
 const files = import.meta.glob<string>('../examples/**/*', {
   query: '?raw',
   import: 'default',
@@ -32,8 +34,9 @@ if (code === undefined) throw new Error(`No example ${file}`)
 <Code {code} lang={file.split('.').at(-1)!} {title} {mark} />
 {chart && (
   <div
-    class="drawn"
+    class="drawn not-content"
     data-example={before ? `${before} ${file}` : file}
+    data-point={point && JSON.stringify(point)}
     data-answer={answer && files[`../examples/${answer}`]}
   />
 )}
@@ -46,6 +49,8 @@ if (code === undefined) throw new Error(`No example ${file}`)
   })
   import { createChart, tableFromRows } from 'abscisse'
 
+  import { showReading } from '../choices/still.ts'
+
   for (const place of document.querySelectorAll<HTMLElement>('[data-example]')) {
     const files = place.dataset.example!.split(' ')
     void Promise.all(files.map((file) => examples[`../examples/${file}`]!())).then((texts) => {
@@ -55,7 +60,13 @@ if (code === undefined) throw new Error(`No example ${file}`)
       const page = { getElementById: () => place }
       const names = ['createChart', 'tableFromRows', 'document', 'fetch']
       const server = () => Promise.resolve(new Response(place.dataset.answer))
-      new Function(...names, body)(createChart, tableFromRows, page, server)
+      const { point } = place.dataset
+      const draw: typeof createChart = (element, input) => {
+        const chart = createChart(element, input)
+        if (point) showReading(place, chart, JSON.parse(point) as [number, number])
+        return chart
+      }
+      new Function(...names, body)(draw, tableFromRows, page, server)
     })
   }
 </script>
