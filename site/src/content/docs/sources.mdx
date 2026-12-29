@@ -36,11 +36,21 @@ A source is an object of two properties: `capabilities`, what the server can com
 
 ## On the server
 
-A question becomes a grouped query, in the language of the database.
+The server receives the question as `read` sends it: here, in the body of a request.
 
-<Example file="sources/figures.sql" />
+<Example file="sources/request.http" title="Received" />
 
-The names of the question come from the page. Before they enter a query, the server checks that each column and each computation is among those it allows.
+`groups` tells what makes a row, `measures` what to compute for each one. Each entry becomes a column of a grouped query, here for SQLite:
+
+<Example file="sources/figures.sql" title="Query" />
+
+The rows of the query, sent in JSON, are the answer.
+
+<Example file="sources/answer.json" title="Sent" />
+
+Another chart asks another question, so the server writes the query from what it receives. The names come from the page: it only writes those it knows.
+
+<Example file="sources/write.js" title="From any question to its query" />
 
 ## What the source can do
 
