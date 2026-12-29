@@ -2,7 +2,7 @@
 
 Charts drawn in SVG from data and a short description: a library for a plain page, Vue, or an HTML element. It comes from [Prisme](https://github.com/sfaut/prisme), and knows nothing of it.
 
-`README.md` is for the developer who uses it, `docs/GUIDE.md` for a language model that writes charts, `docs/CHANGELOG.md` for who follows its versions, and the site (`site/`) for all of them: quick start, manual, playground. The documents are in `docs/`, but for `README.md`, `LICENSE` and this file, which GitHub, npm and Claude Code look for at the root. The decisions taken so far, and the course of the work, are in Prisme: `docs/roadmaps/ABSCISSE.md`, `ABSCISSE-KINDS.md` and `ABSCISSE-OPENING.md`, `docs/ideas/ABSCISSE-NAMES.md`.
+`README.md` is for the developer who uses it, `docs/GUIDE.md` for a language model that writes charts, `docs/CHANGELOG.md` for who follows its versions, `docs/DEVELOPER.md` for who changes this documentation, and the site (`site/`) for all of them: quick start, manual, playground. The documents are in `docs/`, but for `README.md`, `LICENSE` and this file, which GitHub, npm and Claude Code look for at the root. The decisions taken so far, and the course of the work, are in Prisme: `docs/roadmaps/ABSCISSE.md`, `ABSCISSE-KINDS.md` and `ABSCISSE-OPENING.md`, `docs/ideas/ABSCISSE-NAMES.md`.
 
 ## Rules
 

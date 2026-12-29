@@ -299,6 +299,8 @@ npm run type-check
 npm run build               # site/dist/
 ```
 
+[`docs/DEVELOPER.md`](https://github.com/sfaut/abscisse/blob/master/docs/DEVELOPER.md) tells how the documentation is made: where each thing comes from, and what to change.
+
 Abscisse comes from [Prisme](https://github.com/sfaut/prisme), a SQL client, and knows nothing of it. Its changes are in the [changelog](https://github.com/sfaut/abscisse/blob/master/docs/CHANGELOG.md).
 
 ## License

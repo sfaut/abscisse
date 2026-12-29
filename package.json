@@ -45,7 +45,8 @@
   "files": [
     "dist",
     "schema.json",
-    "docs"
+    "docs/GUIDE.md",
+    "docs/CHANGELOG.md"
   ],
   "exports": {
     ".": {
