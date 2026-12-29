@@ -138,7 +138,7 @@ export function randomPalette(seed: number | string, count = 8): Shades[] {
  * @param colors Colors to keep away from.
  */
 function farthest(candidates: readonly string[], colors: readonly string[]): string {
-  let [best = '#217bf4'] = candidates
+  let [best = '#2f6fde'] = candidates
   let most = -1
   for (const candidate of candidates) {
     const away = Math.min(

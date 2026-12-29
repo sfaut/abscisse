@@ -1,11 +1,10 @@
 /**
- * The charts of the home page: the colors of the page, which follow the day and the night by
- * themselves, and the short names of the months and of the days.
+ * The charts of the home page, in the colors that a chart takes by itself, with the short names of
+ * the months and of the days.
  */
 
 import { type Chart, type ChartInput, createChart, type ValueFormat } from 'abscisse'
 
-const COLORS = [1, 2, 3, 4, 5].map((rank) => `var(--chart-${rank})`)
 const NUMBER = new Intl.NumberFormat('en', { maximumFractionDigits: 1 })
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 const MONTH = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' })
@@ -30,12 +29,12 @@ export function draw(place: HTMLElement, input: ChartInput): Chart {
 }
 
 /**
- * A chart in the colors and the words of the page.
+ * A chart in the words of the page.
  *
  * @param input Chart.
  */
 export function dressed(input: ChartInput): ChartInput {
-  return { format, ...input, options: { colors: COLORS, ...input.options } }
+  return { format, ...input }
 }
 
 /**

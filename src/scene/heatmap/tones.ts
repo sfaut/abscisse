@@ -4,6 +4,7 @@
  */
 
 import { given } from '../../settings/words'
+import { isLight } from '../ink'
 import type { Setting } from '../setting'
 
 /**
@@ -102,14 +103,17 @@ function hueOf(color: string): number | null {
 }
 
 /**
- * The color of a palette whose hue is the farthest from another one, among its first eight.
+ * The color of a palette whose hue is the farthest from another one, among its first six; a
+ * light color only when there is no other, as its weak tones are lost on a white page.
  *
  * @param from Color.
  * @param palette Palette.
  */
 function farthest(from: string, palette: readonly string[]): string {
   const hue = hueOf(from)
-  const others = palette.slice(0, 8).filter((color) => color !== from)
+  const near = palette.slice(0, 6).filter((color) => color !== from)
+  const dark = near.filter((color) => !isLight(color))
+  const others = dark.length > 0 ? dark : near
   if (hue === null) return others[0] ?? from
   const away = (color: string) => {
     const own = hueOf(color)

@@ -5,7 +5,6 @@
 
 import { type Chart, type ChartOptions, createChart, type UnitOptions } from 'abscisse'
 
-import { METABASE } from './palette'
 import { FORM, FORMS } from './unit'
 
 /**
@@ -101,7 +100,7 @@ export function showPlayground(place: Element): Chart {
   const [holder, form, code] = ['.chart', 'form', 'pre'].map(
     (one) => article.querySelector(one) as HTMLElement,
   ) as [HTMLElement, HTMLElement, HTMLElement]
-  const optionsNow = (): ChartOptions => ({ colors: METABASE, unit: unit as UnitOptions })
+  const optionsNow = (): ChartOptions => ({ unit: unit as UnitOptions })
   const chart = createChart(holder, {
     spec: FORM.spec,
     data: FORM.data,

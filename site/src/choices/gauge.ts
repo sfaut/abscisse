@@ -14,9 +14,9 @@ const sums = {
   data: { cups: [412], cakes: [180] },
 }
 const zones = [
-  { from: 0, to: 60, color: '#059a46', label: 'Calm' },
-  { from: 60, to: 85, color: '#be6600', label: 'Busy' },
-  { from: 85, to: 100, color: '#de3a46', label: 'Full' },
+  { from: 0, to: 60, color: '#7ab33f', label: 'Calm' },
+  { from: 60, to: 85, color: '#f2b705', label: 'Busy' },
+  { from: 85, to: 100, color: '#e4572e', label: 'Full' },
 ]
 
 /**
@@ -54,7 +54,7 @@ export const gauge = {
           max: 100,
           targets: [
             { at: 50, label: 'Low' },
-            { at: 80, label: 'High', color: '#de3a46' },
+            { at: 80, label: 'High', color: '#e4572e' },
           ],
         },
       },

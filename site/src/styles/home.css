@@ -13,11 +13,6 @@
   --accent: #2f6cc0;
   --on-accent: #fff;
   --focus: var(--accent);
-  --chart-1: #427fd3;
-  --chart-2: #db5654;
-  --chart-3: #efc406;
-  --chart-4: #885eb1;
-  --chart-5: #7bc8c8;
 }
 
 /* The indigo above keeps the colors of the night, by day too. */
@@ -28,11 +23,6 @@
   --tint: #26254a;
   --accent: #92bced;
   --on-accent: #232145;
-  --chart-1: #649ee4;
-  --chart-2: #e58d8c;
-  --chart-3: #f3d457;
-  --chart-4: #a789c6;
-  --chart-5: #a2d9d9;
 }
 
 .stage {

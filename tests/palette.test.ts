@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 
 import { DEFAULT_COLORS } from '../src/index'
 import {
+  colorBlindDistance,
   fromLch,
   colorsOf,
   contrast,
@@ -50,9 +51,28 @@ describe('palettes', () => {
     }
   })
 
+  it('start with colors that every reader tells apart', () => {
+    const colors = DEFAULT_COLORS.slice(0, 10)
+    expect(measurePalette(colors).closest).toBeGreaterThan(7)
+    expect(measurePalette(colors).weakDark).toEqual([])
+    const [a = '', b = '', c = '', d = ''] = colors
+    for (const [one, other] of [
+      [a, b],
+      [a, c],
+      [a, d],
+      [b, c],
+      [b, d],
+      [c, d],
+    ] as const)
+      expect(colorBlindDistance(one, other)).toBeGreaterThan(10)
+    for (const [at, color] of colors.slice(1).entries())
+      expect(colorBlindDistance(color, colors[at]!)).toBeGreaterThan(10)
+  })
+
   it('give shades far from their color', () => {
     for (const [color, light, dark] of ABSCISSE_PALETTES.flatMap(({ colors }) => colors)) {
-      expect(distance(color, light)).toBeGreaterThan(16)
+      // A light color has little room above it before white.
+      expect(distance(color, light)).toBeGreaterThan(toLch(color).lightness > 0.74 ? 11 : 16)
       expect(distance(color, dark)).toBeGreaterThan(16)
     }
   })

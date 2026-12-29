@@ -16,7 +16,7 @@ const options = {
   title: { text: 'Cups sold in March' },
   // The value of each bar, above it
   valueLabels: { show: 'all' },
-  colors: ['#885eb1'],
+  colors: ['#9b4bb0'],
 }
 
 createChart(document.getElementById('chart'), { data, spec, options })

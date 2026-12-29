@@ -82,7 +82,7 @@ export function resolveColor(color: string, element: Element): string {
 const PLAIN = new Map<string, string>()
 
 /**
- * Writes a color by its digits, `#217bf4`: a page can use `light-dark()`, `oklch()` or another
+ * Writes a color by its digits, `#2f6fde`: a page can use `light-dark()`, `oklch()` or another
  * variable, which a drawing exported cannot, and on which no text could choose its color.
  *
  * @param color Color of the page.

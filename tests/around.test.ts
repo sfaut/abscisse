@@ -166,9 +166,9 @@ describe('legend', () => {
       expect(texts(scene)).toEqual(expect.arrayContaining(['France', 'Spain', 'Italy']))
       const squares = scene.shapes.filter(({ name }) => name === 'rect')
       expect(squares.map(({ attributes }) => attributes.fill)).toEqual([
-        '#217bf4',
-        '#059a46',
-        '#ca40a1',
+        '#2f6fde',
+        '#f2b705',
+        '#17938c',
       ])
       for (const { attributes } of squares) {
         const [x, y] = [Number(attributes.x), Number(attributes.y)]

@@ -10,7 +10,7 @@ import type { ChartOptions } from '../src/contracts/options'
 import type { ChartSpec } from '../src/contracts/spec'
 import { questionOf } from '../src/data/question'
 import { PAGE } from '../src/draw/theme'
-import { dataSource, describeInEnglish, completeOptions } from '../src/index'
+import { dataSource, describeInEnglish, completeOptions, DEFAULT_COLORS } from '../src/index'
 import { textColorOn } from '../src/scene/ink'
 import { layout, type Setting } from '../src/scene/layout'
 import { spread } from '../src/scene/pie/outside'
@@ -188,15 +188,20 @@ describe('slices gathered', () => {
       {},
       9,
     ],
-    ['never more names than colors', long(99, 90), { minShare: 0, maxSlices: 'all' as const }, 25],
+    [
+      'never more names than colors',
+      long(99, 90),
+      { minShare: 0, maxSlices: 'all' as const },
+      DEFAULT_COLORS.length + 1,
+    ],
   ])('%s', async (_, data, others, expected) => {
     const { pie } = await draw(data, { options: { pie: { others } } })
     expect(typeof expected === 'number' ? pie.slices.length : shares(pie)).toEqual(expected)
   })
 
   it('gives two slices drawn two colors, whatever lies between them in the data', async () => {
-    const data = { x: Array.from({ length: 60 }, (_, index) => `s${index}`), n: [] as number[] }
-    data.n = data.x.map((_, index) => (index % 24 === 3 ? 100 : 1))
+    const data = { x: Array.from({ length: 90 }, (_, index) => `s${index}`), n: [] as number[] }
+    data.n = data.x.map((_, index) => (index % DEFAULT_COLORS.length === 3 ? 100 : 1))
     const { pie } = await draw(data)
     const named = pie.slices.filter(({ node }) => node.key !== OTHERS)
     expect(named.length).toBeGreaterThan(2)

@@ -31,6 +31,14 @@ export function textColorOn(color: string, opacity = 1, surface = LIGHT): string
 }
 
 /**
+ * Tells whether a color is light: it calls for a dark text, and its weak tones are lost on a white
+ * page.
+ *
+ * @param color Color.
+ */
+export const isLight = (color: string): boolean => textColorOn(color) === DARK
+
+/**
  * Red, green and blue of a hexadecimal color, from 0 to 1, `null` for another form.
  *
  * @param color Color.

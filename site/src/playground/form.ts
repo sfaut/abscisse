@@ -32,7 +32,7 @@ const STARTS: Record<string, unknown> = {
   image: { image: LEAF },
   'every unit': { every: 2, unit: 'month' },
   'axis at': { axis: 'y', at: 50, label: 'Goal' },
-  'from to color': { from: 0, to: 50, color: '#059a46', label: 'Calm' },
+  'from to color': { from: 0, to: 50, color: '#7ab33f', label: 'Calm' },
   at: { at: 75, label: 'Limit' },
 }
 

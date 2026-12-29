@@ -15,7 +15,6 @@ import { GAUGE } from './gauge'
 import { HEATMAP } from './heatmap'
 import { HISTOGRAM } from './histogram'
 import { LINE } from './line'
-import { METABASE } from './palette'
 import { showPlayground } from './playground'
 import { RADAR } from './radar'
 import { RANKING } from './ranking'
@@ -65,7 +64,7 @@ function show({ title, text, data, spec, options }: Example, place: Element): vo
   const drawn = createChart(chart, {
     spec,
     data,
-    options: { colors: METABASE, ...options },
+    options,
   })
   drawn.on('pick', (picked) => (told.textContent = `Clicked: ${JSON.stringify(picked)}`))
   charts.push(drawn)
@@ -107,7 +106,7 @@ function showForms(place: Element): void {
       const chart = make('div', '', 'small')
       figure.append(chart, make('figcaption', name))
       list.append(figure)
-      const own: ChartOptions = { colors: METABASE, legend: { place: 'none' }, ...options }
+      const own: ChartOptions = { legend: { place: 'none' }, ...options }
       charts.push(createChart(chart, { ...FORM, options: own }))
     }
   }
@@ -164,7 +163,7 @@ chart.addEventListener('abscisse-state', (event) => {
 const [first] = BAR
 const texts = {
   spec: first?.spec,
-  options: { bar: { radius: 3 }, colors: METABASE.slice(0, 8) },
+  options: { bar: { radius: 3 } },
   data: first?.data,
 }
 for (const [name, value] of Object.entries(texts)) {

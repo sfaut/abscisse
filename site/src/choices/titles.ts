@@ -22,7 +22,7 @@ export const titles = {
     { ...lines, options: { title: { text, align: 'center' } } },
     { ...lines, options: { title: { text, align: 'right' } } },
     { ...lines, options: { title: { text, fontSize: 28, bold: false } } },
-    { ...lines, options: { title: { text, color: '#ca40a1' } } },
+    { ...lines, options: { title: { text, color: '#9b4bb0' } } },
   ],
   place: [
     { ...lines, options: { legend: { place: 'top' } }, initial: true },

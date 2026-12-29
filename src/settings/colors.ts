@@ -1,33 +1,40 @@
 /**
- * Colors of the library, for an application that gives none: eight distinct ones, their lighter
- * tones, then their darker ones, each at a distance of 17 or more (OKLab × 100) from its color
- * (Prisme, `docs/roadmaps/ABSCISSE.md`, decision 17).
+ * Colors of the library, for an application that gives none: ten distinct ones, their lighter
+ * tones, then their darker ones. They are light and dark in turn, so that a color-blind reader
+ * tells the first four, and each color from the one before it; the light ones are pale on a white
+ * page (Prisme, `docs/roadmaps/ABSCISSE.md`, decision 17).
  */
 export const DEFAULT_COLORS: readonly string[] = [
-  '#217bf4',
-  '#059a46',
-  '#ca40a1',
-  '#888505',
-  '#955be3',
-  '#be6600',
-  '#009298',
-  '#de3a46',
-  '#85b6ff',
-  '#86c693',
-  '#e895ca',
-  '#b8b87f',
-  '#c0a3f5',
-  '#dfa77d',
-  '#85c0c3',
-  '#f79491',
-  '#004ba5',
-  '#016129',
-  '#8c016b',
-  '#555302',
-  '#6326a5',
-  '#783f01',
-  '#015b5f',
-  '#98001f',
+  '#2f6fde',
+  '#f2b705',
+  '#17938c',
+  '#e4572e',
+  '#5fb8ea',
+  '#9b4bb0',
+  '#a8683f',
+  '#7ab33f',
+  '#6a6fc4',
+  '#d1306b',
+  '#7fa3ea',
+  '#ffdd97',
+  '#88c1bc',
+  '#fea68e',
+  '#b4e2fb',
+  '#c191ce',
+  '#cda48b',
+  '#badf9d',
+  '#b9a9ec',
+  '#ec8ca4',
+  '#003c9d',
+  '#b18501',
+  '#005d58',
+  '#9f2b00',
+  '#2b83af',
+  '#651878',
+  '#71390f',
+  '#4c7d02',
+  '#3d3e8a',
+  '#8a003f',
 ]
 
 /**

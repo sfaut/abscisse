@@ -4,6 +4,11 @@ Versions follow [semantic versioning](https://semver.org/). Until v1.0.0, a mino
 
 ## Unreleased
 
+### 💥 Breaking changes
+
+- Colors: the charts take new ones by default, ten in place of eight, light and dark in turn: blue, saffron, pine, vermilion, sky, plum, brown, leaf, indigo, raspberry. An application that wants the former ones gives them in `options.colors`.
+- `abscisse/palette`: the palette `vive`, which held the former colors, leaves; `poster` holds the new ones, and comes first.
+
 ### 🐞 Bug fixes
 
 - Averages: `71.17`, where the chart wrote `71.16666666666667`: two decimals, or three digits below 1. A `format` still receives the whole average.
