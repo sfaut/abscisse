@@ -2,11 +2,15 @@
 
 Versions follow [semantic versioning](https://semver.org/). Until v1.0.0, a minor version may change the API: its notes say how to follow.
 
-## Unreleased
+## v0.2.0 (2026-12-29)
+
+### 🚀 Launch
+
+Abscisse v0.2.0 comes with [its site](https://sfaut.github.io/abscisse/): a manual that draws every value of every setting, and a playground to try a chart on your own data, without installing anything. The charts also take new colors by default, brighter and easier to tell apart: read the breaking changes before you upgrade. Six bugs are fixed, among them sums and averages written with needless decimals.
 
 ### 💥 Breaking changes
 
-- Colors: the charts take new ones by default, ten in place of eight, light and dark in turn: blue, saffron, pine, vermilion, sky, plum, brown, leaf, indigo, raspberry. An application that wants the former ones gives them in `options.colors`.
+- Colors: the charts take new ones by default, ten in place of eight, light and dark in turn: blue, saffron, pine, vermilion, sky, plum, brown, leaf, indigo, raspberry. An application that wants the former ones gives them in `options.colors`. A heatmap on both sides of a middle goes from blue to vermilion.
 - `abscisse/palette`: the palette `vive`, which held the former colors, leaves; `poster` holds the new ones, and comes first.
 
 ### 🐞 Bug fixes
@@ -26,6 +30,7 @@ Versions follow [semantic versioning](https://semver.org/). Until v1.0.0, a mino
 
 - Manual: a [site](https://sfaut.github.io/abscisse/) shows every setting, with the chart that each of its values draws, and a page per kind. Its first page draws a chart in a few lines.
 - Playground: every kind and every setting [on ready-made data or on yours](https://sfaut.github.io/abscisse/playground/), without installing anything. The chart leaves as code, as an image or as a link, or goes on in CodePen, JSFiddle or StackBlitz.
+- Language models: the manual can be read in Markdown, page by page, from [`llms.txt`](https://sfaut.github.io/abscisse/llms.txt).
 - `GUIDE.md`: for each kind, the questions it answers, with what `x`, `y` and `series` hold for each one.
 - README: how to draw the rows of a server, computed or not, and how to write a source, with its `capabilities` and the names of the periods.
 
