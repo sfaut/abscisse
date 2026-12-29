@@ -12,14 +12,9 @@ import { DATASETS } from '../site/src/playground/datasets'
 import { LONGEST, readLink, writeLink } from '../site/src/playground/link'
 import { controls, type Host, SHARED_PATHS } from '../site/src/playground/form'
 import { readScript } from '../site/src/playground/literal'
-import {
-  changeSheet,
-  changeKind,
-  guess,
-  rowsBehind,
-  writeCode,
-  writePage,
-} from '../site/src/playground/playground'
+import { changeSheet, changeKind, guess, rowsBehind } from '../site/src/playground/playground'
+import { SERVICES } from '../site/src/playground/openIn'
+import { writeCode, writePage } from '../site/src/playground/write'
 import { isWritable } from '../site/src/playground/tryIt'
 import { DRAWN, type Kind } from '../site/src/schema/kinds'
 import { type Node, nodeAt, resolved } from '../site/src/schema/settings'
@@ -307,6 +302,13 @@ describe('The controls of the playground', () => {
     const data = [{ a: '</script><script>alert(1)</script>', b: 1 }]
     const page = writePage({ data, spec: guess(data), options: {} })
     expect(page.match(/<\/script>/g)).toHaveLength(1)
+  })
+
+  it.each(SERVICES)('go to $name whole, with the data', ({ action, fields }) => {
+    const sent = Object.values(fields({ data: rows, spec: guess(rows), options: {} })).join('\n')
+    expect(new URL(action).protocol).toBe('https:')
+    for (const part of ['id=', 'chart', 'Port', "kind: 'bar'", 'createChart', 'abscisse'])
+      expect(sent).toContain(part)
   })
 
   it('find the rows behind a mark', async () => {
