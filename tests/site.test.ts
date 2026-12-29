@@ -360,15 +360,22 @@ const SHARED = {
   texts: ['spec.x', 'spec.y[]', 'spec.series', 'format', 'describe'],
 }
 
-describe.each(Object.entries(SHARED))('The page "%s"', (name, places) => {
+/** Every page of a kind, whose settings are in `spec` and under its name. */
+const KINDS = { bar: ['spec', 'options.bar'] }
+
+describe.each(
+  Object.entries({ options: SHARED, kinds: KINDS }).flatMap(([folder, pages]) =>
+    Object.entries(pages).map(([name, places]) => [name, places, `${folder}/${name}.js`] as const),
+  ),
+)('The page "%s"', (name, places, file) => {
   const page = readFileSync(`site/src/content/docs/${name}.mdx`, 'utf8')
   const [intro = '', ...sections] = page.split(/^## /m)
   const last = sections.at(-1) ?? ''
 
   it('tells where its settings are, then shows them in their object', async () => {
     for (const place of places) expect(intro).toContain(`\`${place}`)
-    expect(intro).toContain(`file="options/${name}.js"`)
-    const chart = run(`options/${name}.js`)
+    expect(intro).toContain(`file="${file}"`)
+    const chart = run(file)
     expect(await checkChart(chart)).toEqual([])
     for (const place of places) {
       const given = place

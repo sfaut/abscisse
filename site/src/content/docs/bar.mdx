@@ -1,0 +1,95 @@
+---
+title: Bars
+description: Bars side by side or stacked, upright or horizontal, by category, date or number.
+---
+
+import Choices from '../../components/Choices.astro'
+import Example from '../../components/Example.astro'
+import Settings from '../../components/Settings.astro'
+import { bar } from '../../choices/bar.ts'
+
+Bars compare figures by their length. What they draw is in `spec`: `spec.x`, `spec.y`, `spec.series`, `spec.seriesOrder`, `spec.stack`, `spec.direction` and `spec.sort`. Their look is in `options.bar`.
+
+They take all the settings of every chart: [titles and legend](/abscisse/titles/), [axes and fixed lines](/abscisse/axes/), [values](/abscisse/values/), [tooltip and guides](/abscisse/tooltip/), [colors](/abscisse/colors/), [size and limits](/abscisse/size/), [texts](/abscisse/texts/).
+
+<Example file="kinds/bar.js" mark={["kind: 'bar'", 'x:', 'y:', 'stack', 'bar']} chart />
+
+## A bar for each value
+
+`x` names the column that gives the bars, and `y` the one that gives their length. Texts keep the order of the data, and numbers stand in their own.
+
+<Choices of={bar.along} at="spec" />
+
+## Dates
+
+With `type: 'date'`, bars stand in time, and a date without data keeps its room. `period` gathers the dates by unit of time, and `part` by what comes back, all years together. `compute` then says what a bar does with its rows.
+
+<Choices of={bar.dates} at="spec" />
+
+## Several bars at a time
+
+`y` takes several columns, one color each. `series` names a column instead, whose values have a color each.
+
+<Choices of={bar.several} at="spec" />
+
+## Order of the series
+
+`seriesOrder` lists their names in the order wanted. A name left out comes after the others.
+
+<Choices of={bar.order} at="spec" />
+
+## One on the other
+
+`stack` puts the bars of a place one on the other: with `'value'`, the whole is their sum; with `'share'`, it is 100%, and each one its part.
+
+<Choices of={bar.stack} at="spec" />
+
+## Below zero
+
+Bars start at 0, and go down from it for a negative figure. In a stack, those above and those below add up apart.
+
+<Choices of={bar.below} at="spec" />
+
+## Upright or horizontal
+
+`direction` lays the bars down. Long names then have the room they need. The settings of the axes follow: `options.axes.x` stays that of the names, and `options.axes.y` that of the figures.
+
+<Choices of={bar.direction} at="spec" />
+
+## Order of the bars
+
+`sort` keeps the order of the data, or puts the greatest first.
+
+<Choices of={bar.sort} at="spec" />
+
+## Width
+
+`maxWidth` is the widest bar, in pixels. Bars get thinner by themselves when there are many.
+
+<Choices of={bar.width} at="options.bar" />
+
+## Corners
+
+`cornerRadius` rounds the end of the bars, in pixels.
+
+<Choices of={bar.corners} at="options.bar" />
+
+## All the settings
+
+Of what is drawn, in `spec`:
+
+| Setting       | Values                                                         | Default               |
+| ------------- | -------------------------------------------------------------- | --------------------- |
+| `x`           | a column: `{ field, type, period, part, extent, bins, label }` | required              |
+| `y`           | a list of columns: `{ field, compute, label }`                 | required              |
+| `series`      | a column, as `x`, without `bins`                               | a single series       |
+| `seriesOrder` | a list of names                                                | the order of the data |
+| `stack`       | `'value'`, `'share'`                                           | side by side          |
+| `direction`   | `'vertical'`, `'horizontal'`                                   | `'vertical'`          |
+| `sort`        | `'data'`, `'value'`                                            | `'data'`              |
+
+The columns, their dates and what they compute are told with [the data](/abscisse/data/).
+
+Of the look, in `options.bar`:
+
+<Settings of={{ bar: 'bar' }} />

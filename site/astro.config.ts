@@ -43,6 +43,7 @@ export default defineConfig({
           label: 'Every chart',
           items: ['titles', 'axes', 'values', 'tooltip', 'colors', 'size', 'texts'],
         },
+        { label: 'Each chart', items: ['bar'] },
       ],
     }),
   ],

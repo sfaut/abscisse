@@ -2,10 +2,14 @@
  * The settings shown on the site: each chart can be drawn, and no value is forgotten.
  */
 
+import { readFileSync } from 'node:fs'
+
 import { describe, expect, it } from 'vitest'
 
+import schema from '../schema.json'
 import { axes } from '../site/src/choices/axes'
-import { type Choice, inside, write } from '../site/src/choices/choice'
+import { bar } from '../site/src/choices/bar'
+import { chartOf, type Choice, inside, write } from '../site/src/choices/choice'
 import { colors } from '../site/src/choices/colors'
 import { size } from '../site/src/choices/size'
 import { titles } from '../site/src/choices/titles'
@@ -27,6 +31,7 @@ const PAGES: [string, Record<string, Choice[]>, string[]][] = [
   ['tooltip', tooltip, ['tooltip', 'guides.x|guides.y']],
   ['colors', colors, ['colors', 'colorsByName']],
   ['size', size, ['size', 'interactive', 'edges', 'crowdedAbove']],
+  ['bar', bar, ['bar']],
 ]
 
 /**
@@ -82,8 +87,8 @@ it('writes what is under the path, and tells the default', () => {
     data: {},
     options: { axes: { y: { min: 1, grid: true } } },
   }
-  expect(inside(choice, 'axes.y')).toBe('min: 1,\ngrid: true')
-  expect(inside({ ...choice, initial: true }, 'axes')).toBe(
+  expect(inside(choice, 'options.axes.y')).toBe('min: 1,\ngrid: true')
+  expect(inside({ ...choice, initial: true }, 'options.axes')).toBe(
     '// By default\ny: { min: 1, grid: true }',
   )
 })
@@ -92,18 +97,18 @@ describe.each(PAGES)('The page "%s"', (_, groups, paths) => {
   const choices = Object.values(groups).flat()
 
   it('shows charts that can be drawn, under the code that asks for them', async () => {
-    for (const { spec, data, options } of choices) {
-      expect(await checkChart({ spec, data, options })).toEqual([])
-      expect(new Function(`return ${write(options)}`)()).toEqual(options)
+    for (const choice of choices) {
+      const chart = chartOf(choice)
+      expect(await checkChart(chart)).toEqual([])
+      const written = (choice as Choice).written ?? chart.options
+      expect(new Function(`return ${write(written)}`)()).toEqual(written)
     }
   })
 
   it('shows charts that differ, at the width of the site', async () => {
     for (const [name, group] of Object.entries(groups)) {
       const drawn = await Promise.all(
-        group.map(({ spec, data, options, point }: Choice) =>
-          look({ spec, data, options }, point ? [point] : []),
-        ),
+        group.map((choice: Choice) => look(chartOf(choice), choice.point ? [choice.point] : [])),
       )
       // Texts are cut by default: this value alone is drawn as another.
       const same = name === 'labels' ? 1 : 0
@@ -300,5 +305,52 @@ describe('The charts that the pages of the shared options name', () => {
       }),
     )
     expect(following.flat()).toEqual(['ranking', 'sankey'])
+  })
+})
+
+describe('The page on the bars', () => {
+  const page = readFileSync('site/src/content/docs/bar.mdx', 'utf8')
+  const { spec } = schema.properties
+
+  it('shows every value of the description, and lists it', () => {
+    const written = Object.values(bar).flatMap((group: Choice[]) =>
+      group.map((choice) => choice.written ?? {}),
+    )
+    // Those of other kinds.
+    const others = ['kind', 'levels', 'best']
+    const names = Object.keys(spec.properties).filter((name) => !others.includes(name))
+    const rows = [...page.matchAll(/^\| `(\w+)` +\| (.*?) +\| /gm)]
+    expect(rows.map(([, name]) => name)).toEqual(names)
+    for (const [, name, values = ''] of rows) {
+      const { enum: all = [] } = (spec.properties as Record<string, { enum?: string[] }>)[name!]!
+      const shown = written.map((one) => one[name as keyof ChartSpec])
+      expect(shown, name).toEqual(expect.arrayContaining(all))
+      expect(
+        shown.some((one) => one !== undefined),
+        name,
+      ).toBe(true)
+      for (const value of all) expect(values).toContain(`'${value}'`)
+    }
+    const keys = (at: number) =>
+      /\{ (.*) \}/
+        .exec(rows[at]?.[2] ?? '')?.[1]
+        ?.split(', ')
+        .toSorted()
+    expect(keys(0)).toEqual(Object.keys(schema.$defs.Dimension.properties).toSorted())
+    expect(keys(1)).toEqual(Object.keys(spec.properties.y.items.properties).toSorted())
+  })
+
+  it('takes all the settings of every chart', async () => {
+    const [chart] = bar.several.slice(1).map(chartOf)
+    const base = await look(chart!, [])
+    for (const options of [
+      { title: { text: 'T' } },
+      { legend: { place: 'none' } },
+      { axes: { y: { min: 100 } } },
+      { references: [{ axis: 'y', at: 100 }] },
+      { valueLabels: { show: 'all' } },
+      { colors: ['#000000'] },
+    ] satisfies ChartOptions[])
+      expect(await look({ ...chart!, options }, [])).not.toBe(base)
   })
 })

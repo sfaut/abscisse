@@ -1,10 +1,15 @@
 import type { ChartInput } from 'abscisse'
 
 /**
- * A chart that shows one value of a setting: its options are the code written above it.
+ * A chart that shows one value of a setting: what it writes is the code above it.
  */
 export type Choice = Pick<ChartInput, 'spec' | 'data'> & {
-  options: NonNullable<ChartInput['options']>
+  options?: ChartInput['options']
+
+  /**
+   * Part of the description that shows the value, in place of the options.
+   */
+  written?: Partial<ChartInput['spec']>
 
   /**
    * What a chart does when it is told nothing.
@@ -15,6 +20,15 @@ export type Choice = Pick<ChartInput, 'spec' | 'data'> & {
    * Place that the chart shows read, as shares of its width and of its height.
    */
   point?: [number, number]
+}
+
+/**
+ * The chart of a choice.
+ *
+ * @param choice Choice.
+ */
+export function chartOf({ spec, data, options = {}, written }: Choice): ChartInput {
+  return { spec: { ...spec, ...written }, data, options }
 }
 
 /**
@@ -43,14 +57,17 @@ export function write(value: unknown, room = 46, indent = ''): string {
 }
 
 /**
- * What a choice writes under a path of the options: the inside of the object that is there.
+ * What a choice writes under a path: the inside of the object that is there.
  *
  * @param choice Choice.
- * @param at Path, as `axes.y`; none, the options.
+ * @param at Path, as `options.axes.y`, or `spec`.
  */
-export function inside({ options, initial = false }: Choice, at?: string): string {
-  const keys = at?.split('.') ?? []
-  const found = keys.reduce<unknown>((node, key) => (node as Record<string, unknown>)[key], options)
+export function inside({ options, written, initial = false }: Choice, at: string): string {
+  const keys = at.split('.')
+  const found = keys.reduce<unknown>((node, key) => (node as Record<string, unknown>)[key], {
+    options,
+    spec: written,
+  })
   const lines = Object.entries(found as object)
     .map(([key, value]) => `${key}: ${write(value, 72)}`)
     .join(',\n')

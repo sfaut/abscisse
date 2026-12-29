@@ -5,29 +5,28 @@
  */
 import { Code } from '@astrojs/starlight/components'
 
-import { type Choice, inside } from '../choices/choice.ts'
+import { chartOf, type Choice, inside } from '../choices/choice.ts'
 
 interface Props {
   of: Choice[]
-  /** Path of the options under which the values are written, as `axes.y`; none, the options. */
+  /** Path under which the values are written, as `options.axes.y`; none, the options. */
   at?: string
   /** The charts alone, whose code is elsewhere. */
   bare?: boolean
 }
 
-const { of: choices, at, bare = false } = Astro.props
-const place = at === undefined ? 'options' : `options.${at}`
+const { of: choices, at = 'options', bare = false } = Astro.props
 ---
 
 <div class="choices not-content">
   {choices.map((choice) => {
-    const { spec, data, options, point } = choice
+    const { point } = choice
     return (
       <figure>
-        {!bare && <Code code={inside(choice, at)} lang="js" title={place} />}
+        {!bare && <Code code={inside(choice, at)} lang="js" title={at} />}
         <div
           class="choice"
-          data-chart={JSON.stringify({ spec, data, options })}
+          data-chart={JSON.stringify(chartOf(choice))}
           data-point={point && JSON.stringify(point)}
         />
       </figure>
