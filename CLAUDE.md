@@ -73,6 +73,11 @@ The pages "Quick start", "Your data" and "Sources" tell a course instead: they k
 - No shadow, no frame around a chart, nothing huge. The colors come from `theme.css`, and what Starlight draws is redrawn in `manual.css`.
 - A change of look goes through the skill `frontend-design`.
 
+### Playground
+
+- Every setting of `schema.json` has its control, made from the schema (`site/src/playground/form.ts`); every kind starts from a dataset (`datasets.ts`). The tests refuse a setting or a kind that is forgotten.
+- What is written there is read, never run. The link holds the data, and the page says so.
+
 ### Before a page is shown
 
 - All the checks pass, and `tests/choices.test.ts` and `tests/site.test.ts` know the page: its values, the charts it names, its places.

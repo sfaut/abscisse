@@ -37,6 +37,8 @@ export function aggregate(
   valueAt: (row: number) => number | null,
 ): (number | null)[] {
   const totals = new Float64Array(count)
+  // What each sum loses to rounding, given back at the end (sum of Neumaier).
+  const lost = new Float64Array(count)
   const seen = new Uint32Array(count)
   codes.forEach((code, row) => {
     const value = code < 0 ? null : valueAt(row)
@@ -44,13 +46,22 @@ export function aggregate(
     const total = totals[code] as number
     if (compute === 'min') totals[code] = seen[code] === 0 ? value : Math.min(total, value)
     else if (compute === 'max') totals[code] = seen[code] === 0 ? value : Math.max(total, value)
-    else totals[code] = total + value
+    else {
+      const next = total + value
+      const isLarger = Math.abs(total) >= Math.abs(value)
+      lost[code] = (lost[code] as number) + (isLarger ? total - next + value : value - next + total)
+      totals[code] = next
+    }
     seen[code] = (seen[code] as number) + 1
   })
   return Array.from(totals, (total, code) => {
     const values = seen[code] as number
     if (compute === 'count') return values
     if (values === 0) return null
-    return compute === 'avg' ? total / values : total
+    if (compute === 'min' || compute === 'max') return total
+    const whole = total + (lost[code] as number)
+    // 15 digits are those that a number holds for sure: 0.1 and 0.2 make 0.3.
+    const sum = Number.isInteger(whole) ? whole : Number(whole.toPrecision(15))
+    return compute === 'avg' ? sum / values : sum
   })
 }
