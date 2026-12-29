@@ -183,6 +183,24 @@ describe('Sources', () => {
     database.close()
   })
 
+  it('receives the question shown, and writes the query shown', () => {
+    const [line, body] = read('request.http').split('\n\n')
+    expect(line).toBe('POST /figures')
+    expect(JSON.parse(body ?? '')).toEqual(question)
+    const write = new Function(`${read('write.js')}; return writeQuery`)() as (
+      asked: DataQuery,
+    ) => string
+    const flat = (query: string) =>
+      query
+        .replace(/ --.*$/gm, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+    expect(flat(write(question))).toBe(flat(read('figures.sql')))
+    expect(write({ ...question, groups: [] })).toBe('SELECT sum(cups) AS cups FROM orders ')
+    const other = { field: 'cups; DROP TABLE orders', compute: 'sum' }
+    expect(() => write({ groups: [], measures: [other] })).toThrow('Refused')
+  })
+
   it('accepts and refuses what is shown, without a call to the server', async () => {
     const code = read('limits.js')
     const { capabilities, accepted, refused } = new Function(
