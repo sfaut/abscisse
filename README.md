@@ -28,7 +28,7 @@ Nothing to install, from a CDN: one file, which also defines the element `<absci
 </script>
 ```
 
-This address gives the latest version. Until v1.0.0, a minor version may change the API: a page that must not change names its version, `https://unpkg.com/abscisse@0.1.0`. For an application with a build:
+This address gives the latest version. Until v1.0.0, a minor version may change the API: a page that must not change names its version, `https://unpkg.com/abscisse@0.2.0`. For an application with a build:
 
 ```
 npm install abscisse
