@@ -40,5 +40,5 @@ jobs:
       - name: Build
         run: npm run build
       - name: Site (Astro)
-        run: npm ci && npm run build
+        run: npm ci && npm run type-check && npm run build
         working-directory: site

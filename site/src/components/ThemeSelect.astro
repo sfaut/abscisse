@@ -25,14 +25,12 @@ const name = `mode-${crypto.randomUUID()}`
 ---
 
 <mode-switch role="radiogroup" aria-label="Mode">
-  {
-    MODES.map(({ value, label, icon }) => (
-      <label>
-        <input type="radio" {name} {value} aria-label={label} checked={value === 'auto'} />
-        <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon} />
-      </label>
-    ))
-  }
+  {MODES.map(({ value, label, icon }) => (
+    <label>
+      <input type="radio" {name} {value} aria-label={label} checked={value === 'auto'} />
+      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon} />
+    </label>
+  ))}
 </mode-switch>
 
 <script>

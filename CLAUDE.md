@@ -37,6 +37,7 @@ In `site/`, a package of its own, never part of the one on npm:
 
 ```
 npm run dev              # site on http://localhost:4321/abscisse/, drawn by the sources of the library
+npm run type-check       # astro check, types of the components
 npm run build            # site/dist, which GitHub Pages serves
 ```
 
