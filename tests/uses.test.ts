@@ -1,6 +1,6 @@
 /**
  * The uses of the kinds (`tools/uses.ts`): each one can be drawn on the same rows, and the table of
- * `GUIDE.md` is written from them.
+ * `docs/GUIDE.md` is written from them.
  */
 
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -57,7 +57,7 @@ it.each(all)('%s: %s', async (kind, _, use) => {
 })
 
 it('writes the table of the guide', () => {
-  const file = 'GUIDE.md'
+  const file = 'docs/GUIDE.md'
   const guide = readFileSync(file, 'utf8')
   const [before = '', after = ''] = guide.split(/\| Question .*?\n(?!\|)/s)
   expect(after).not.toBe('')

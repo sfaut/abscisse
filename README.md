@@ -90,7 +90,7 @@ The chart then leaves as JavaScript, as a whole page, as an image (SVG, PNG) or 
 | [`unit`](https://sfaut.github.io/abscisse/unit/)           | One mark per unit: waffle, assembly, pictograms       | `options.unit`      |
 | [`heatmap`](https://sfaut.github.io/abscisse/heatmap/)     | Two dimensions and a color, or days in a calendar     | `options.heatmap`   |
 
-Each kind has its page in the manual. Every setting has a default. They are described in the types, which an editor shows, and in `schema.json`. [`GUIDE.md`](https://github.com/sfaut/abscisse/blob/master/GUIDE.md) helps to choose a kind and shows the frequent settings; it is written for a language model as well.
+Each kind has its page in the manual. Every setting has a default. They are described in the types, which an editor shows, and in `schema.json`. [`docs/GUIDE.md`](https://github.com/sfaut/abscisse/blob/master/docs/GUIDE.md) helps to choose a kind and shows the frequent settings; it is written for a language model as well.
 
 ## Data
 
@@ -299,7 +299,7 @@ npm run type-check
 npm run build               # site/dist/
 ```
 
-Abscisse comes from [Prisme](https://github.com/sfaut/prisme), a SQL client, and knows nothing of it. Its changes are in the [changelog](https://github.com/sfaut/abscisse/blob/master/CHANGELOG.md).
+Abscisse comes from [Prisme](https://github.com/sfaut/prisme), a SQL client, and knows nothing of it. Its changes are in the [changelog](https://github.com/sfaut/abscisse/blob/master/docs/CHANGELOG.md).
 
 ## License
 

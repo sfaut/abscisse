@@ -1,6 +1,6 @@
 /**
  * What each kind of chart is good at: the questions it answers, and the columns it takes for them.
- * One source for the pages of the site and for `GUIDE.md`, which a language model reads:
+ * One source for the pages of the site and for `docs/GUIDE.md`, which a language model reads:
  * `tests/uses.test.ts` draws each one, and writes the table of the guide.
  */
 

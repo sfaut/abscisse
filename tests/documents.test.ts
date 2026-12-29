@@ -18,7 +18,7 @@ import {
 } from '../src/index'
 
 const read = (name: string) => readFileSync(new URL(`../${name}`, import.meta.url), 'utf8')
-const guide = read('GUIDE.md')
+const guide = read('docs/GUIDE.md')
 const blocks = [...guide.matchAll(/```json\n(.*?)```/gs)].map(([, text]) => text as string)
 const inline = [...guide.matchAll(/`(\{ .*?\})`/g)]
   .map(([, text]) => text as string)
@@ -125,6 +125,6 @@ describe('package', () => {
     const texts = [guide, read('README.md')].join('\n')
     const named = [...texts.matchAll(/abscisse@([\d.]+)/g)].map(([, one]) => one)
     expect(new Set(named)).toEqual(new Set([version]))
-    expect(read('CHANGELOG.md')).toContain(`## v${version} `)
+    expect(read('docs/CHANGELOG.md')).toContain(`## v${version} `)
   })
 })
