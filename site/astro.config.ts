@@ -41,7 +41,7 @@ export default defineConfig({
         { label: 'Start', items: ['quick-start', 'data', 'sources'] },
         {
           label: 'Every chart',
-          items: ['titles', 'axes', 'values', 'tooltip', 'colors', 'size', 'texts'],
+          items: ['titles', 'axes', 'values', 'tooltip', 'colors', 'size', 'texts', 'methods'],
         },
         {
           label: 'Each chart',
