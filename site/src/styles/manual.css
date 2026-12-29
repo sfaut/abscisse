@@ -244,3 +244,13 @@ site-search dialog {
   font-family: var(--sl-font-mono);
   font-size: 0.875rem;
 }
+
+/* From a chart to the playground. */
+.try {
+  justify-self: end;
+  display: block;
+  width: fit-content;
+  margin-inline-start: auto;
+  color: var(--sl-color-text-accent);
+  font-size: 0.8125rem;
+}

@@ -20,9 +20,10 @@ import {
   writeCode,
   writePage,
 } from '../site/src/playground/playground'
+import { isWritable } from '../site/src/playground/tryIt'
 import { DRAWN, type Kind } from '../site/src/schema/kinds'
 import { type Node, nodeAt, resolved } from '../site/src/schema/settings'
-import { checkChart, type Picked, type Rows } from '../src'
+import { checkChart, dataSource, type Picked, type Rows } from '../src'
 
 const rows: Rows = [
   { shop: 'Port', year: '2026', cups: 412, note: 'a, "b"' },
@@ -143,6 +144,13 @@ describe('The datasets of the playground', () => {
 
   it.each(DATASETS)('fit in a link with $id', async ({ rows: data, starts: [{ spec }] }) => {
     expect((await writeLink({ data, spec, options: {} })).length).toBeLessThan(LONGEST)
+  })
+
+  it('open from the documentation, unless a function is needed', () => {
+    const chart = { data: rows, spec: { kind: 'bar' as const, y: [{ field: 'cups' }] } }
+    expect(isWritable(chart)).toBe(true)
+    expect(isWritable({ ...chart, data: dataSource(rows) })).toBe(false)
+    expect(isWritable({ ...chart, format: String })).toBe(false)
   })
 
   it.each(DATASETS)('read back what is shown of $id', ({ rows: data }) => {

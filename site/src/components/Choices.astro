@@ -38,9 +38,12 @@ const { of: choices, at = 'options', bare = false } = Astro.props
   import { type ChartInput, createChart } from 'abscisse'
 
   import { showReading } from '../choices/still.ts'
+  import { tryIt } from '../playground/tryIt.ts'
 
   for (const place of document.querySelectorAll<HTMLElement>('[data-chart]')) {
-    const chart = createChart(place, JSON.parse(place.dataset.chart!) as ChartInput)
+    const input = JSON.parse(place.dataset.chart!) as ChartInput
+    const chart = createChart(place, input)
+    void tryIt(place, input, import.meta.env.BASE_URL)
     const { point } = place.dataset
     if (point !== undefined) showReading(place, chart, JSON.parse(point) as [number, number])
   }

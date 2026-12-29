@@ -53,6 +53,7 @@ const controls = [...code.matchAll(/^\/\/ (<.*>)$/gm)].map(([, tag]) => tag).joi
   import { createChart, tableFromRows } from 'abscisse'
 
   import { showReading } from '../choices/still.ts'
+  import { tryIt } from '../playground/tryIt.ts'
 
   for (const place of document.querySelectorAll<HTMLElement>('[data-example]')) {
     const files = place.dataset.example!.split(' ')
@@ -70,6 +71,7 @@ const controls = [...code.matchAll(/^\/\/ (<.*>)$/gm)].map(([, tag]) => tag).joi
       const { point } = place.dataset
       const draw: typeof createChart = (element, input) => {
         const chart = createChart(element, input)
+        void tryIt(place, input, import.meta.env.BASE_URL)
         if (point) showReading(place, chart, JSON.parse(point) as [number, number])
         return chart
       }
