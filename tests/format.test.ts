@@ -5,7 +5,8 @@
 
 import { describe, expect, it, vi } from 'vitest'
 
-import { asIs } from '../src/chart/defaults'
+import { asIs, formatOf } from '../src/chart/defaults'
+import { createChart } from '../src'
 import type { ValueFormat } from '../src/contracts/chart'
 import { completeSpec } from '../src/settings/spec'
 import type { ChartSpec } from '../src/contracts/spec'
@@ -46,6 +47,46 @@ async function drawn(given: ChartSpec, format: ValueFormat = asIs) {
     shapes.flatMap(({ text, children = [] }) => [...(text ? [text] : []), ...texts(children)])
   return { texts: texts(scene.shapes), series: scene.series }
 }
+
+describe('a chart without a format', () => {
+  const average = { field: 'mark', compute: 'avg' }
+
+  it('writes an average with two decimals, or three digits below 1', () => {
+    const format = formatOf({ kind: 'bar', x: SHELF, y: [average] })
+    expect(format(427 / 6, 'mark', 'label')).toBe('71.17')
+    expect(format(-427 / 6, 'mark', 'tooltip')).toBe('-71.17')
+    expect(format(1 / 300, 'mark', 'label')).toBe('0.00333')
+    expect(format(71, 'mark', 'label')).toBe('71')
+  })
+
+  it('leaves the other figures as they are', () => {
+    const format = formatOf({ kind: 'bar', x: SHELF, y: [average, { field: 'price' }] })
+    expect(format(1.23456, 'price', 'label')).toBe('1.23456')
+    expect(format(10.005, 'mark', 'axis')).toBe('10.005')
+    expect(format(12.345, 'mark', 'share')).toBe('12.3%')
+    // The same column, added up too.
+    const both = formatOf({ kind: 'bar', y: [average, { field: 'mark', compute: 'sum' }] })
+    expect(both(1485.255, 'mark', 'label')).toBe('1485.255')
+    expect(both(427 / 6, 'mark', 'label')).toBe('71.17')
+  })
+
+  it('writes it so in the chart', async () => {
+    const element = document.createElement('div')
+    const data = [
+      { shop: 'Port', mark: 1 },
+      { shop: 'Port', mark: 1 },
+      { shop: 'Port', mark: 2 },
+    ]
+    const chart = createChart(element, {
+      data,
+      spec: { kind: 'bar', x: { field: 'shop' }, y: [average] },
+      options: { size: { width: 400, height: 300 }, valueLabels: { show: 'all' } },
+    })
+    await vi.waitFor(() => expect(element.textContent).toContain('1.33'))
+    expect(element.textContent).not.toContain('1.333')
+    chart.destroy()
+  })
+})
 
 describe('format', () => {
   it.each<[string, ChartSpec]>([

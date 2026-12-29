@@ -6,6 +6,7 @@ Versions follow [semantic versioning](https://semver.org/). Until v1.0.0, a mino
 
 ### 🐞 Bug fixes
 
+- Averages: `71.17`, where the chart wrote `71.16666666666667`: two decimals, or three digits below 1. A `format` still receives the whole average.
 - Legend: a name could be cut when the font of the page arrived after the drawing. The chart is now drawn again with it.
 - Radar: `stack: 'share'` wrote percentages beside figures that were not shares. A radar draws its outlines from the center, whatever `stack` says.
 - Sums: a sum of decimals no longer shows its rounding: `1485.2`, where the chart wrote `1485.2000000000005`.

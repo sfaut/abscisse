@@ -28,8 +28,9 @@ export interface ChartInput {
   options?: ChartOptions
 
   /**
-   * Text of a value, in the language of the reader. Default: the value as it is, a date without
-   * what the row under it says (`01` over `2026`), a share with its sign.
+   * Text of a value, in the language of the reader. Default: the value as it is, an
+   * average with two decimals, a date without what the row under it says (`01` over `2026`), a share
+   * with its sign.
    */
   format?: ValueFormat
 
