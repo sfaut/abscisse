@@ -74,6 +74,12 @@ The pages "Quick start", "Your data" and "Sources" tell a course instead: they k
 - No shadow, no frame around a chart, nothing huge. The colors come from `theme.css`, and what Starlight draws is redrawn in `manual.css`.
 - A change of look goes through the skill `frontend-design`.
 
+### Home page
+
+- It has its own look (`site/src/pages/index.astro`, `site/src/styles/home.css`), drawn from the colors of the manual: a part of the page is a component of `site/src/components/home/`, and what it draws is in `site/src/home/`.
+- What it shows is true: the errors of the exchange with an AI are those that `checkChart` gives when the page is built, and the orders add up to the figures of the months. `tests/home.test.ts` draws every chart that a reader can ask for.
+- Nothing internal, and no editor: the editor is the playground, the code is in the manual.
+
 ### Playground
 
 - Every setting of `schema.json` has its control, made from the schema (`site/src/playground/form.ts`); every kind starts from a dataset (`datasets.ts`). The tests refuse a setting or a kind that is forgotten.
