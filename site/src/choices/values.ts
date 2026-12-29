@@ -21,7 +21,7 @@ export const values = {
     { ...lines, options: { valueLabels: { show: 'last' } } },
   ],
   overlap: [
-    { ...daily, options: { valueLabels: { show: 'all', overlap: 'hide' } }, initial: true },
+    { ...daily, options: { valueLabels: { show: 'all', overlap: 'hide' } } },
     { ...daily, options: { valueLabels: { show: 'all', overlap: 'keep' } } },
   ],
 } satisfies Record<string, Choice[]>
