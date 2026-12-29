@@ -16,6 +16,13 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "typescript": "~6.0.0"
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "rehype-parse": "^9.0.1",
+    "rehype-remark": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-stringify": "^11.0.0",
+    "typescript": "~6.0.0",
+    "unified": "^11.0.5"
   }
 }

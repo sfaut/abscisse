@@ -49,6 +49,7 @@ site/
     pages/              the home page
     home/               its data and its charts
     playground/         the playground
+    markdown/           the pages in Markdown, and llms.txt
     styles/             theme.css: colors and fonts; manual.css: what Starlight draws; home.css
 ```
 
@@ -109,6 +110,16 @@ corners: [
 | `playground.ts` | holds the chart, and keeps the settings, the data and the code in step                   |
 
 A setting added to the library has its control by itself, unless it takes a list or an object of a new form: what it starts with is then added to `STARTS`, in `form.ts`.
+
+### For a language model
+
+At the end of the build, `src/markdown/integration.ts` writes in `site/dist/`:
+
+- each page of the manual in Markdown, `bar.md` for `bar/`, made from the page built: its tables and its codes are those of the components, and a page has nothing of its own to write;
+- `guide.md` and `schema.json`, copies of `docs/GUIDE.md` and of `schema.json`;
+- `llms.txt`, which lists them in the order of the menu, each with its `description`.
+
+The build fails when a page is out of the menu, when a code of a page is lost on the way, or when a link leads to no page. The playground stays out: it is used, not read.
 
 ## What to do when…
 
