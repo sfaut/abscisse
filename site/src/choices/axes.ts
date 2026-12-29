@@ -19,8 +19,14 @@ const long = {
       'Brazil Santos natural',
       'Guatemala Antigua',
       'Costa Rica Tarrazu honey',
+      'Kenya Nyeri peaberry',
+      'Sumatra Mandheling',
+      'Rwanda Nyungwe washed',
+      'Peru Cajamarca organic',
+      'Honduras Marcala',
+      'Burundi Kayanza natural',
     ],
-    cups: [96, 88, 81, 64, 52],
+    cups: [96, 88, 81, 64, 52, 47, 41, 36, 30, 24, 19],
   },
 }
 
@@ -61,13 +67,12 @@ export const axes = {
   references: [
     { ...line, options: { references: [{ axis: 'y', at: 500, label: 'Target' }] } },
     { ...line, options: { references: [{ axis: 'x', at: '2026-04', label: 'Opening' }] } },
-    { ...line, options: { references: [{ axis: 'y', at: 450, color: '#de3a46' }] } },
     {
       ...line,
       options: {
         references: [
-          { axis: 'y', at: 420, label: 'Low' },
-          { axis: 'y', at: 520, label: 'High' },
+          { axis: 'y', at: 500, label: 'Target' },
+          { axis: 'y', at: 430, label: 'Alert', color: '#de3a46' },
         ],
       },
     },
