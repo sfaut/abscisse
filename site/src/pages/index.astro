@@ -1,0 +1,120 @@
+---
+/**
+ * The home page: what Abscisse does, on one page, with its own look. The manual is drawn by
+ * Starlight.
+ */
+import '@fontsource-variable/mona-sans/standard.css'
+import '@fontsource-variable/geist-mono/index.css'
+import '../styles/theme.css'
+import '../styles/home.css'
+
+import { version } from '../../../package.json'
+import Assistant from '../components/home/Assistant.astro'
+import Questions from '../components/home/Questions.astro'
+import Sums from '../components/home/Sums.astro'
+import Technologies from '../components/home/Technologies.astro'
+import Prisme from '../components/Prisme.astro'
+import Terminal from '../components/Terminal.astro'
+import ThemeSelect from '../components/ThemeSelect.astro'
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const title = 'Abscisse: your rows in, clear charts out'
+const description =
+  'Charts drawn in SVG from your data as it is and a short description, in a page, in Vue or in TypeScript.'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.url} />
+    <link rel="canonical" href={Astro.url} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <script is:inline>
+      // The mode kept by the manual, before anything is drawn.
+      {
+        let mode = ''
+        try {
+          mode = localStorage.getItem('starlight-theme')
+        } catch {
+          // A page without storage follows the system.
+        }
+        const system = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        document.documentElement.dataset.theme = mode || system
+      }
+    </script>
+  </head>
+  <body>
+    <div class="stage">
+      <header class="room">
+        <div class="names">
+          <strong translate="no">Abscisse</strong>
+          <a href="https://github.com/sfaut/prisme">
+            by <Prisme />
+          </a>
+        </div>
+        <nav aria-label="Site">
+          <a href={`${base}/quick-start/`}>Documentation</a>
+          <a href={`${base}/playground/`}>Playground</a>
+          <a href="#charts">Charts</a>
+          <a href="#ai">AI</a>
+        </nav>
+        <ThemeSelect />
+      </header>
+      <div class="room">
+        <div class="opening">
+          <div>
+            <h1>
+              Your rows in,
+              <br />
+              clear charts out.
+            </h1>
+            <p>
+              <span>Abscisse draws various kinds of charts in SVG.</span>
+              <span>Give it your data as it is, and say what goes along each axis.</span>
+            </p>
+            <Technologies />
+          </div>
+          <div>
+            <div class="get">
+              <h2>From a CDN, nothing to install</h2>
+              <Terminal command="https://unpkg.com/abscisse" address />
+            </div>
+            <div class="get">
+              <h2>Or in a terminal, for an application</h2>
+              <Terminal command="npm install abscisse" />
+            </div>
+            <a class="go" href={`${base}/quick-start/`}>
+              Draw the first one
+            </a>
+          </div>
+        </div>
+        <Sums />
+      </div>
+    </div>
+    <main>
+      <Questions />
+      <Assistant />
+    </main>
+    <footer>
+      <div class="room">
+        <span>Abscisse {version}, MIT license</span>
+        <span>Sample data</span>
+        <nav aria-label="Abscisse elsewhere">
+          <a href="https://www.npmjs.com/package/abscisse">npm</a>
+          <a href="https://github.com/sfaut/abscisse">Source code</a>
+          <a href="https://github.com/sfaut/abscisse/blob/master/docs/CHANGELOG.md">Changelog</a>
+        </nav>
+        <a class="for" href="https://github.com/sfaut/prisme">
+          Made for <Prisme />
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

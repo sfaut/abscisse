@@ -1,0 +1,209 @@
+---
+/**
+ * "From a question to its chart": the questions, which follow one another while they are on screen,
+ * until the reader takes over.
+ */
+import { QUESTIONS } from '../../home/questions.ts'
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+const [first] = QUESTIONS
+---
+
+<section id="charts" aria-labelledby="questions">
+  <div class="room" data-questions>
+    <div class="head">
+      <h2 id="questions">From a question to its chart</h2>
+    </div>
+    <div class="choose">
+      <div class="asks">
+        {QUESTIONS.map(({ kind, question }) => (
+          <button
+            type="button"
+            data-kind={kind}
+            data-page={`${base}/${kind}/`}
+            aria-pressed={kind === first!.kind ? 'true' : 'false'}
+          >
+            {question}
+          </button>
+        ))}
+      </div>
+      <div class="answer">
+        <div class="asked">
+          <h3 data-asked>{first!.question}</h3>
+          <button type="button" data-play>
+            Pause
+          </button>
+        </div>
+        <div data-drawn></div>
+        <a data-how href={`${base}/${first!.kind}/`}>
+          How to draw it
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import type { Chart } from 'abscisse'
+
+  import { draw, dressed, fontReady } from '../../home/draw.ts'
+  import { QUESTIONS } from '../../home/questions.ts'
+
+  const EVERY = 2000
+  const part = document.querySelector<HTMLElement>('[data-questions]')!
+  const find = <Found extends HTMLElement>(selector: string) => part.querySelector<Found>(selector)!
+  const buttons = [...part.querySelectorAll<HTMLButtonElement>('[data-kind]')]
+  const button = find<HTMLButtonElement>('[data-play]')
+  const asked = find('[data-asked]')
+  const place = find('[data-drawn]')
+  let chart: Chart | undefined
+
+  function ask(chosen: HTMLButtonElement) {
+    for (const one of buttons) one.ariaPressed = String(one === chosen)
+    const {
+      question,
+      title,
+      chart: own,
+    } = QUESTIONS.find(({ kind }) => kind === chosen.dataset.kind)!
+    asked.textContent = question
+    find<HTMLAnchorElement>('[data-how]').href = chosen.dataset.page!
+    const input = { ...own, options: { ...own.options, title: { text: title } } }
+    if (chart) chart.update(dressed(input))
+    else chart = draw(place, input)
+  }
+
+  // Nothing moves by itself for who asks for less motion.
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches
+  let seen = false
+  let timer: ReturnType<typeof setInterval> | undefined
+
+  function next() {
+    const at = buttons.findIndex(({ ariaPressed }) => ariaPressed === 'true')
+    ask(buttons[(at + 1) % buttons.length]!)
+  }
+
+  function play(on: boolean) {
+    playing = on
+    clearInterval(timer)
+    button.textContent = playing ? 'Pause' : 'Play'
+    // Read aloud only when the reader chooses.
+    asked.ariaLive = playing ? 'off' : 'polite'
+    if (playing && seen) timer = setInterval(next, EVERY)
+  }
+
+  for (const one of buttons) {
+    one.addEventListener('click', () => {
+      play(false)
+      ask(one)
+    })
+  }
+  // The reader who points at the chart, or comes to it by the keyboard, keeps it.
+  for (const event of ['pointerenter', 'focusin']) {
+    find('.answer').addEventListener(event, ({ target }) => {
+      if (target !== button) play(false)
+    })
+  }
+  button.addEventListener('click', () => play(!playing))
+
+  await fontReady()
+  ask(buttons[0]!)
+  new IntersectionObserver(
+    ([entry]) => {
+      seen = entry!.isIntersecting
+      play(playing)
+    },
+    { threshold: 0.5 },
+  ).observe(place)
+</script>
+
+<style>
+  .choose {
+    display: grid;
+    grid-template-columns: 17.5rem minmax(0, 1fr);
+    gap: 1.5rem 2.5rem;
+  }
+
+  .asks {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+  }
+
+  button {
+    border: 0;
+    border-radius: 0.375rem;
+    font-weight: 600;
+  }
+
+  .asks button {
+    padding: 0.5625rem 0.875rem;
+    background: none;
+    text-align: start;
+  }
+
+  .asks button:hover {
+    background: var(--tint);
+  }
+
+  .asks [aria-pressed='true'],
+  .asks [aria-pressed='true']:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .answer {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .asked {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  h3 {
+    font-size: 1.625rem;
+    letter-spacing: -0.02em;
+  }
+
+  [data-play] {
+    min-width: 4.75rem;
+    min-height: 2.25rem;
+    background: var(--tint);
+  }
+
+  [data-drawn] {
+    height: 25rem;
+  }
+
+  [data-how] {
+    justify-self: start;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  @media (max-width: 62rem) {
+    .choose {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .asks {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .asks button {
+      padding: 0.4375rem 0.625rem;
+      font-size: 0.9375rem;
+    }
+
+    [data-drawn] {
+      height: 20rem;
+    }
+  }
+</style>

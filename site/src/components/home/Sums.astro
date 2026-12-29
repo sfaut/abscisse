@@ -1,0 +1,187 @@
+---
+/**
+ * "Abscisse does the sums": the rows beside their chart, given one by one or already computed, with
+ * the kind, the computation and the group to choose.
+ */
+import { CHOICES, FIRST, told } from '../../home/sums.ts'
+import Pick from './Pick.astro'
+
+const { names, rows, unit, count, said } = told(FIRST)
+---
+
+<section class="sums" aria-labelledby="sums">
+  <div class="head">
+    <h2 id="sums">Abscisse does the sums</h2>
+    <p>
+      <span>Give your rows one by one, or figures already computed.</span>
+      <span>Sum, average, count, lowest, highest: by month, by shop, by day of the week.</span>
+    </p>
+  </div>
+  <form data-sums>
+    <div class="given">
+      <Pick name="give" legend="Your rows" values={CHOICES.give} first={FIRST.give} />
+      <table>
+        <thead>
+          <tr>
+            {names.map((name) => (
+              <th scope="col">{name}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              {row.map((cell) => (
+                <td>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p data-count>
+        {count.toLocaleString('en')} {unit} in all
+      </p>
+    </div>
+    <div class="shown">
+      <p data-said aria-live="polite">
+        {said}
+      </p>
+      <div data-drawn></div>
+      <div class="picks">
+        <Pick name="kind" legend="Kind" values={CHOICES.kind} first={FIRST.kind} />
+        <Pick name="compute" legend="Compute" values={CHOICES.compute} first={FIRST.compute} />
+        <Pick name="by" legend="By" values={CHOICES.by} first={FIRST.by} />
+      </div>
+    </div>
+  </form>
+</section>
+
+<script>
+  import type { Chart } from 'abscisse'
+
+  import { draw, dressed, fontReady } from '../../home/draw.ts'
+  import { type Chosen, told } from '../../home/sums.ts'
+
+  const form = document.querySelector<HTMLFormElement>('[data-sums]')!
+  const find = (selector: string) => form.querySelector<HTMLElement>(selector)!
+  let chart: Chart | undefined
+
+  const line = (tag: 'th' | 'td', cells: string[]) => {
+    const row = document.createElement('tr')
+    row.append(
+      ...cells.map((text) => {
+        const cell = document.createElement(tag)
+        if (tag === 'th') (cell as HTMLTableCellElement).scope = 'col'
+        cell.textContent = text
+        return cell
+      }),
+    )
+    return row
+  }
+
+  /** Shows the rows, the sentence and the chart of what is chosen. */
+  function show() {
+    const chosen = Object.fromEntries(new FormData(form)) as unknown as Chosen
+    const { names, rows, unit, count, said, chart: own } = told(chosen)
+    find('thead').replaceChildren(line('th', names))
+    find('tbody').replaceChildren(...rows.map((row) => line('td', row)))
+    find('[data-count]').textContent = `${count.toLocaleString('en')} ${unit} in all`
+    find('[data-said]').textContent = said
+    // Figures already computed leave nothing to ask.
+    find('[data-pick=compute]').hidden = chosen.give === 'ready'
+    find('[data-pick=by]').hidden = chosen.give === 'ready' || chosen.kind === 'pie'
+    const input = { ...own, options: { line: { width: 3, curve: 'smooth' as const } } }
+    if (chart) chart.update(dressed(input))
+    else chart = draw(find('[data-drawn]'), input)
+  }
+
+  form.addEventListener('input', show)
+  await fontReady()
+  show()
+</script>
+
+<style>
+  .sums {
+    display: grid;
+    gap: 1.75rem;
+    padding-block: 2rem 3.25rem;
+  }
+
+  h2 {
+    font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: 1.75rem 3rem;
+  }
+
+  .given,
+  .shown {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The rows change with the choice, and with them the cells, which the page writes. */
+  table :global(:is(th, td)) {
+    padding: 0.4375rem 0;
+    border-block-end: 1px solid var(--line);
+    text-align: start;
+  }
+
+  table :global(th) {
+    color: var(--soft);
+    font-weight: 600;
+  }
+
+  table :global(:is(th, td):last-child) {
+    text-align: end;
+  }
+
+  [data-count] {
+    color: var(--soft);
+    font-size: 0.9375rem;
+  }
+
+  [data-said] {
+    font-size: 1.3125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+
+  [data-drawn] {
+    height: 20.5rem;
+  }
+
+  .picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem 2.75rem;
+  }
+
+  @media (max-width: 62rem) {
+    form {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    table :global(tbody tr:nth-child(n + 4)) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    [data-drawn] {
+      height: 15.5rem;
+    }
+  }
+</style>

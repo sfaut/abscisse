@@ -1,0 +1,136 @@
+---
+/**
+ * "An AI writes it, and corrects itself": what a model reads, then an exchange whose errors are
+ * those that the library gives when the page is built.
+ */
+import { Code } from '@astrojs/starlight/components'
+import { checkChart } from 'abscisse'
+
+import { write } from '../../choices/choice.ts'
+import { ASKED, data, RIGHT, WRONG } from '../../home/exchange.ts'
+
+const wrong = write(WRONG)
+const right = write(RIGHT)
+const errors = await checkChart({ ...WRONG, data })
+/** The lines that one has and the other has not. */
+const apart = (own: string, other: string) =>
+  own.split('\n').flatMap((line, at) => (line === other.split('\n')[at] ? [] : [at + 1]))
+---
+
+<section id="ai" aria-labelledby="assistant">
+  <div class="room">
+    <div class="head">
+      <h2 id="assistant">An AI writes it, and corrects itself</h2>
+      <p>It learns Abscisse from one guide, and every mistake is told in words it can act on.</p>
+    </div>
+    <ul>
+      <li>
+        <h3>
+          <a href="https://unpkg.com/abscisse/docs/GUIDE.md">GUIDE.md</a>
+        </h3>
+        <p>From a question to the right chart, in one page to give to the model.</p>
+      </li>
+      <li>
+        <h3>
+          <a href="https://unpkg.com/abscisse/schema.json">schema.json</a>
+        </h3>
+        <p>Every setting with its values, its limits and its default.</p>
+      </li>
+      <li>
+        <h3>checkChart</h3>
+        <p>The errors together, each with what to give. Runs in Node too, without a browser.</p>
+      </li>
+    </ul>
+    <p class="ask">“{ASKED}”</p>
+    <div class="talk">
+      <div>
+        <h4>The AI writes</h4>
+        <Code code={wrong} lang="js" mark={apart(wrong, right)} />
+        <h4>checkChart answers</h4>
+        <div class="errors">
+          <Code code={errors.map(({ text }) => text).join('\n')} lang="txt" wrap />
+        </div>
+      </div>
+      <div>
+        <h4>The AI corrects, no error is left</h4>
+        <Code code={right} lang="js" mark={apart(right, wrong)} />
+        <div data-corrected></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { draw, fontReady } from '../../home/draw.ts'
+  import { data, RIGHT } from '../../home/exchange.ts'
+
+  await fontReady()
+  draw(document.querySelector<HTMLElement>('[data-corrected]')!, {
+    ...RIGHT,
+    data,
+    options: { ...RIGHT.options, title: { text: 'Cups sold per quarter' } },
+  })
+</script>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+  }
+
+  h3 {
+    font-family: var(--__sl-font-mono);
+    font-size: 1.0625rem;
+  }
+
+  h3 a {
+    color: var(--accent);
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    font-weight: 650;
+  }
+
+  .ask {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .talk {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2.5rem;
+  }
+
+  .talk > div {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .errors :global(.ec-line span) {
+    color: #f4b0af;
+  }
+
+  [data-corrected] {
+    height: 15rem;
+  }
+
+  @media (max-width: 62rem) {
+    ul,
+    .talk {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

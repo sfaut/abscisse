@@ -46,8 +46,10 @@ site/
     examples/           examples shown, whole files
     choices/            values of the settings, one chart each
     schema/             reads schema.json; what each kind takes
+    pages/              the home page
+    home/               its data and its charts
     playground/         the playground
-    styles/             theme.css: colors and fonts; manual.css: what Starlight draws
+    styles/             theme.css: colors and fonts; manual.css: what Starlight draws; home.css
 ```
 
 ### A page
@@ -88,6 +90,10 @@ corners: [
 
 `initial: true` adds the comment "By default" above the code. A value that belongs to `spec` is given in `written`, in place of `options`.
 
+### The home page
+
+`src/pages/index.astro` puts together the parts of `src/components/home/`, without Starlight. Their data and their charts are in `src/home/`: `rows.ts` (the made-up orders), `sums.ts` (what the choices of the reader give), `questions.ts`, `exchange.ts` (the exchange with an AI, whose errors are asked of the library by the build), `draw.ts` (colors and words of the charts). The colors are variables of `home.css`, so that the charts follow the day and the night by themselves.
+
 ### The playground
 
 | File            | Does                                                                                     |
@@ -125,6 +131,7 @@ A setting added to the library has its control by itself, unless it takes a list
 | `tests/site.test.ts`       | an example that does not run, a page that does not say where its settings are, a link of the README without a page |
 | `tests/choices.test.ts`    | a value that is not shown, or that changes nothing in the drawing; what a kind takes, when it is wrong             |
 | `tests/methods.test.ts`    | a button of the page on methods that does not do what it says                                                      |
+| `tests/home.test.ts`       | a choice or a question of the home page that cannot be drawn, orders that do not add up                            |
 | `tests/playground.test.ts` | a setting without a control, a kind without data, a chart to start from that fails                                 |
 
 They read the code and the drawing, and see neither a color that clashes nor a text beyond its place: a page is also looked at, by day, by night and on a phone.

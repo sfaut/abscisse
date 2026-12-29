@@ -1,19 +1,21 @@
 ---
 /**
- * A command to run in a terminal, with its copy button: the block of the home page.
+ * A command to run in a terminal, or an address, with its copy button.
  */
 interface Props {
   /** Command, without its prompt. */
   command: string
+  /** An address, which no prompt comes before. */
+  address?: boolean
 }
 
-const { command } = Astro.props
+const { command, address = false } = Astro.props
 ---
 
 <div class="terminal not-content">
-  <span aria-hidden="true">$</span>
+  {!address && <span aria-hidden="true">$</span>}
   <code>{command}</code>
-  <button type="button" aria-label="Copy the command" data-copy>
+  <button type="button" aria-label={address ? 'Copy the address' : 'Copy the command'} data-copy>
     Copy
   </button>
 </div>
