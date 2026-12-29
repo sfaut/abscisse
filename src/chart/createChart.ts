@@ -25,7 +25,7 @@ import type { Scene } from '../scene/shapes'
 import { type CompleteOptions, completeOptions } from '../settings/schema'
 import { number } from '../settings/rules'
 import { completeSpec } from '../settings/spec'
-import { asChartError, asIs } from './defaults'
+import { asChartError, formatOf } from './defaults'
 import { createEmitter } from './events'
 import { createReader } from './reader'
 import { createStage } from './stage'
@@ -239,7 +239,7 @@ export function createChart(element: HTMLElement, input: ChartInput): Chart {
    * @param what What to draw.
    */
   function prepare(answer: ChartTable, what: ChartSpec): void {
-    model = figuresOf(answer, what, given.format ?? asIs)
+    model = figuresOf(answer, what, given.format ?? formatOf(what))
     draw()
   }
 
@@ -273,7 +273,7 @@ export function createChart(element: HTMLElement, input: ChartInput): Chart {
       theme: colors,
       measure: measureIn(font),
       pixel: 1 / (stage.root.ownerDocument.defaultView?.devicePixelRatio || 1),
-      format: given.format ?? asIs,
+      format: given.format ?? formatOf(given.spec),
       describe,
       id,
       ink: (color, opacity) => textColorOn(resolveColor(color, stage.root), opacity, surface),
