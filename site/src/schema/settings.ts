@@ -5,12 +5,17 @@
 
 import schema from '../../../schema.json'
 
-interface Node {
+/**
+ * What `schema.json` says of a value.
+ */
+export interface Node {
+  $ref?: string
   type?: string
   enum?: string[]
   anyOf?: Node[]
   items?: Node
   additionalProperties?: Node | false
+  required?: string[]
   properties?: Record<string, Node>
   pattern?: string
   minimum?: number
@@ -59,6 +64,29 @@ function valuesOf(node: Node): string {
   return `a number${minimum === undefined ? '' : ` from ${minimum}`}`
 }
 
+const ROOT = schema as unknown as Node & { $defs: Record<string, Node> }
+
+/**
+ * What the schema says at a path of a chart, as `spec.x.period` or `options.gauge.zones`.
+ *
+ * @param path Path; the items of a list have no step of their own.
+ */
+export function nodeAt(path: string): Node {
+  return path.split('.').reduce<Node>((at, key) => {
+    const found = at.properties?.[key] ?? at.items?.properties?.[key]
+    if (found === undefined) throw new Error(`No setting ${path}`)
+    return resolved(found)
+  }, ROOT)
+}
+
+/**
+ * What a reference of the schema stands for.
+ *
+ * @param node Node, or a reference to one.
+ */
+export const resolved = (node: Node): Node =>
+  node.$ref === undefined ? node : ROOT.$defs[node.$ref.split('/').at(-1)!]!
+
 /**
  * The settings under a path of the options, level by level.
  *
@@ -66,11 +94,7 @@ function valuesOf(node: Node): string {
  *     setting without others inside, this one alone.
  */
 export function settingsOf(path: string): Setting[] {
-  const options = schema.properties.options as Node
-  const found = path
-    .split('.')
-    .reduce<Node | undefined>((at, key) => at?.properties?.[key], options)
-  if (found === undefined) throw new Error(`No setting ${path}`)
+  const found = nodeAt(`options.${path}`)
   const walk = (node: Node, before: string): Setting[] =>
     Object.entries(node.properties ?? {}).flatMap(([key, one]) => {
       const name = `${before}${key}`

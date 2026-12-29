@@ -31,6 +31,8 @@ export function chartOf({ spec, data, options = {}, written }: Choice): ChartInp
   return { spec: { ...spec, ...written }, data, options }
 }
 
+const quote = (text: string) => (/['\\\n\r]/.test(text) ? JSON.stringify(text) : `'${text}'`)
+
 /**
  * Writes a value as in a script, on one line as long as it fits.
  *
@@ -39,14 +41,17 @@ export function chartOf({ spec, data, options = {}, written }: Choice): ChartInp
  * @param indent What comes before each line.
  */
 export function write(value: unknown, room = 46, indent = ''): string {
-  if (typeof value === 'string') return `'${value}'`
+  if (typeof value === 'string') return quote(value)
   if (value === null || typeof value !== 'object') return String(value)
   const isList = Array.isArray(value)
   const [open, close] = isList ? ['[', ']'] : ['{', '}']
   const parts = (inner: number, before: string) =>
     Object.entries(value).map(
-      ([key, one]) => (isList ? '' : `${key}: `) + write(one, inner, before),
+      ([key, one]) =>
+        (isList ? '' : `${/^[A-Za-z_$][\w$]*$/.test(key) ? key : quote(key)}: `) +
+        write(one, inner, before),
     )
+  if (parts(Infinity, '').length === 0) return `${open}${close}`
   const flat = parts(Infinity, '').join(', ')
   const line = isList ? `[${flat}]` : `{ ${flat} }`
   if (line.length + indent.length <= room) return line

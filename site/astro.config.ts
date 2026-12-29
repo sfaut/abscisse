@@ -38,7 +38,7 @@ export default defineConfig({
       expressiveCode: code,
       social: [{ icon: 'github', label: 'Source code', href: 'https://github.com/sfaut/abscisse' }],
       sidebar: [
-        { label: 'Start', items: ['quick-start', 'data', 'sources'] },
+        { label: 'Start', items: ['quick-start', 'data', 'sources', 'playground'] },
         {
           label: 'Every chart',
           items: ['titles', 'axes', 'values', 'tooltip', 'colors', 'size', 'texts', 'methods'],
