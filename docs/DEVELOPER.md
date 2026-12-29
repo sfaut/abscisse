@@ -49,6 +49,7 @@ site/
     pages/              the home page
     home/               its data and its charts
     playground/         the playground
+    markdown/           the pages in Markdown, and llms.txt
     styles/             theme.css: colors and fonts; manual.css: what Starlight draws; home.css
 ```
 
@@ -110,6 +111,16 @@ corners: [
 
 A setting added to the library has its control by itself, unless it takes a list or an object of a new form: what it starts with is then added to `STARTS`, in `form.ts`.
 
+### For a language model
+
+At the end of the build, `src/markdown/integration.ts` writes in `site/dist/`:
+
+- each page of the manual in Markdown, `bar.md` for `bar/`, made from the page built: its tables and its codes are those of the components, and a page has nothing of its own to write;
+- `guide.md` and `schema.json`, copies of `docs/GUIDE.md` and of `schema.json`;
+- `llms.txt`, which lists them in the order of the menu, each with its `description`.
+
+The build fails when a page is out of the menu, when a code of a page is lost on the way, or when a link leads to no page. The playground stays out: it is used, not read.
+
 ## What to do when…
 
 | Change                    | To do                                                                                                                                                                                                                                |
@@ -147,3 +158,9 @@ npm run build         # site/dist/
 ```
 
 The search is made by the build, and answers in `npm run preview` alone. "Open in" is tried there too, never in a page shown inside a protected frame (`sandbox`): the tab that it opens keeps the restrictions of the frame, and JSFiddle refuses it. The CI runs the tests, the types and the build of the site at each push.
+
+### Online
+
+`.github/workflows/site.yaml` puts the site online when the release of a version is made public: the manual then tells what npm gives. Run by hand (**Actions > Site > Run workflow**), it corrects a page between two versions; the whole of the branch goes online, new settings included.
+
+Two settings of the repository are needed, once: **Settings > Pages > Source** on "GitHub Actions", and, in **Settings > Environments > github-pages**, the tags `v*` among those that can deploy.

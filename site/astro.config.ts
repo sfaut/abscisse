@@ -4,6 +4,35 @@ import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 
 import { code } from './src/code.ts'
+import { markdown, type Part } from './src/markdown/integration.ts'
+
+const SITE = 'https://sfaut.github.io'
+const BASE = '/abscisse'
+
+/** The menu of the manual, in its order. */
+const PARTS: Part[] = [
+  { label: 'Start', items: ['quick-start', 'data', 'sources', 'playground'] },
+  {
+    label: 'Every chart',
+    items: ['titles', 'axes', 'values', 'tooltip', 'colors', 'size', 'texts', 'methods'],
+  },
+  {
+    label: 'Each chart',
+    items: [
+      'line',
+      'bar',
+      'histogram',
+      'pie',
+      'ranking',
+      'radar',
+      'funnel',
+      'sankey',
+      'gauge',
+      'unit',
+      'heatmap',
+    ],
+  },
+]
 
 /**
  * Address of a source file of the library.
@@ -15,8 +44,8 @@ const source = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 // The site of Abscisse, static, served by GitHub Pages under the name of the repository. Its charts
 // are drawn by the sources of the library: they show what the next version does.
 export default defineConfig({
-  site: 'https://sfaut.github.io',
-  base: '/abscisse',
+  site: SITE,
+  base: BASE,
   integrations: [
     starlight({
       title: 'Abscisse',
@@ -35,30 +64,10 @@ export default defineConfig({
       },
       expressiveCode: code,
       social: [{ icon: 'github', label: 'Source code', href: 'https://github.com/sfaut/abscisse' }],
-      sidebar: [
-        { label: 'Start', items: ['quick-start', 'data', 'sources', 'playground'] },
-        {
-          label: 'Every chart',
-          items: ['titles', 'axes', 'values', 'tooltip', 'colors', 'size', 'texts', 'methods'],
-        },
-        {
-          label: 'Each chart',
-          items: [
-            'line',
-            'bar',
-            'histogram',
-            'pie',
-            'ranking',
-            'radar',
-            'funnel',
-            'sankey',
-            'gauge',
-            'unit',
-            'heatmap',
-          ],
-        },
-      ],
+      sidebar: PARTS,
+      routeMiddleware: './src/markdown/head.ts',
     }),
+    markdown(PARTS, `${SITE}${BASE}/`),
   ],
   vite: {
     resolve: {

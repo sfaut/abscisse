@@ -2,7 +2,7 @@
 
 A short guide for who writes charts, a person or a language model. The charts are written here in JSON; in a page, they are JavaScript objects. A chart is an object of three parts: `spec`, what to draw; `data`, its figures; `options`, how to draw it, which can be left out.
 
-The [manual](https://sfaut.github.io/abscisse/axes/) shows what each value of each setting draws, with a page per kind, and the [playground](https://sfaut.github.io/abscisse/playground/) tries a chart on ready-made data or on yours.
+The [manual](https://sfaut.github.io/abscisse/axes/) shows what each value of each setting draws, with a page per kind, and the [playground](https://sfaut.github.io/abscisse/playground/) tries a chart on ready-made data or on yours. A language model reads the same pages in Markdown, listed in [`llms.txt`](https://sfaut.github.io/abscisse/llms.txt).
 
 ```json
 {
