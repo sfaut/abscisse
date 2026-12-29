@@ -71,7 +71,7 @@
     "build": "vite build && vite build --config vite.single.config.ts && tsc --project tsconfig.build.json && node tools/declarations.ts",
     "examples": "vite --config vite.examples.config.ts",
     "test": "vitest",
-    "type-check": "tsc --noEmit",
+    "type-check": "tsc",
     "lint": "eslint . --fix",
     "format": "prettier --write --experimental-cli .",
     "prepack": "npm run build"
