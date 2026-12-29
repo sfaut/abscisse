@@ -67,7 +67,7 @@ export const HEATMAP: Example[] = [
     data: REQUESTS,
     spec: WEEK,
     options: {
-      heatmap: { shades: 5, color: '#6d9632', stretched: true },
+      heatmap: { shades: 5, color: '#7ab33f', stretched: true },
       legend: { place: 'bottom' },
     },
   },
@@ -76,7 +76,7 @@ export const HEATMAP: Example[] = [
     text: 'Hexagons, one row in two shifted by half a cell.',
     data: REQUESTS,
     spec: WEEK,
-    options: { heatmap: { shape: 'hexagon', color: '#e28631' }, legend: { place: 'right' } },
+    options: { heatmap: { shape: 'hexagon', color: '#e4572e' }, legend: { place: 'right' } },
   },
   {
     title: 'Circles, month after month',
@@ -88,7 +88,7 @@ export const HEATMAP: Example[] = [
       y: [{ field: 'amount', compute: 'sum' }],
       series: { field: 'country' },
     },
-    options: { heatmap: { shape: 'circle', color: '#885eb1' } },
+    options: { heatmap: { shape: 'circle', color: '#9b4bb0' } },
   },
   {
     title: 'Calendar',
@@ -99,6 +99,6 @@ export const HEATMAP: Example[] = [
       x: { field: 'sold_at', period: 'day' },
       y: [{ field: 'amount', compute: 'sum' }],
     },
-    options: { heatmap: { layout: 'calendar', color: '#6d9632' } },
+    options: { heatmap: { layout: 'calendar', color: '#7ab33f' } },
   },
 ]

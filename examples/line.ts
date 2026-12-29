@@ -113,7 +113,7 @@ export const LINE: Example[] = [
       x: { field: 'sold_at', period: 'day' },
       y: [{ field: 'amount', compute: 'sum' }],
     },
-    options: { line: { width: 1, area: true }, colors: ['#7bc8c8'] },
+    options: { line: { width: 1, area: true }, colors: ['#5fb8ea'] },
   },
   {
     title: 'Two days, by half-hour',

@@ -10,9 +10,9 @@ const LOAD: Rows = [{ load: 67 }]
 const LOADED: ChartSpec = { kind: 'gauge', y: [{ field: 'load', label: 'Processor' }] }
 
 const BANDS: NonNullable<ChartOptions['gauge']>['zones'] = [
-  { from: 0, to: 60, color: '#8dbf48', label: 'Calm' },
-  { from: 60, to: 85, color: '#f3d457', label: 'Busy' },
-  { from: 85, to: 100, color: '#db5654', label: 'Overloaded' },
+  { from: 0, to: 60, color: '#7ab33f', label: 'Calm' },
+  { from: 60, to: 85, color: '#f2b705', label: 'Busy' },
+  { from: 85, to: 100, color: '#e4572e', label: 'Overloaded' },
 ]
 
 const GOALS: Rows = [
