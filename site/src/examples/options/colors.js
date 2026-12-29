@@ -15,7 +15,7 @@ const spec = {
 
 const options = {
   colors: ['#4c7dc7', '#bc5b5b'],
-  colorsByName: { cakes: '#de3a46' },
+  colorsByName: { cakes: '#e4572e' },
 }
 
 createChart(document.getElementById('chart'), { data, spec, options })

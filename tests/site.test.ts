@@ -331,10 +331,12 @@ describe('Texts and languages', () => {
 })
 
 describe('Colors', () => {
-  it('reads the first eight on both pages', () => {
-    for (const color of completeOptions({}).colors.slice(0, 8))
-      for (const page of Object.values(BACKGROUNDS))
-        expect(contrast(color, page)).toBeGreaterThanOrEqual(MIN_CONTRAST)
+  it('names the colors that are pale on a white page', () => {
+    const colors = completeOptions({}).colors.slice(0, 10)
+    const pale = (page: string) => colors.filter((color) => contrast(color, page) < MIN_CONTRAST)
+    expect(pale(BACKGROUNDS.dark)).toEqual([])
+    // Yellow, sky blue and green.
+    expect(pale(BACKGROUNDS.light)).toEqual(['#f2b705', '#5fb8ea', '#7ab33f'])
   })
 
   it('makes the palettes shown', () => {

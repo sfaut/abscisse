@@ -124,12 +124,12 @@ A donut is a `pie` with `options.pie.hole` above 0. An area is a `line` with `op
 | Target, threshold              | `{ "references": [{ "axis": "y", "at": 50, "label": "Target" }] }`                           |
 | Figures on the marks           | `{ "valueLabels": { "show": "all" } }`                                                       |
 | Legend elsewhere, or none      | `{ "legend": { "place": "right" } }`, `{ "legend": { "place": "none" } }`                    |
-| Color of one series            | `{ "colorsByName": { "France": "#217bf4" } }`                                                |
+| Color of one series            | `{ "colorsByName": { "France": "#2f6fde" } }`                                                |
 | Smooth lines                   | `{ "line": { "curve": "smooth" } }`                                                          |
 | Donut                          | `{ "pie": { "hole": 0.6 } }`                                                                 |
 | Zones of a gauge               | `{ "gauge": { "max": 100, "zones": [{ "from": 0, "to": 50, "color": "#16a34a" }] } }`        |
 
-Colors are hexadecimal (`#217bf4`) or variables of the page (`var(--accent)`), never names. The settings of a kind stand under its name: `options.bar`, `options.pie`, `options.gauge`…
+Colors are hexadecimal (`#2f6fde`) or variables of the page (`var(--accent)`), never names. The settings of a kind stand under its name: `options.bar`, `options.pie`, `options.gauge`…
 
 ## Draw it
 

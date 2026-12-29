@@ -241,7 +241,7 @@ export function color(fallback: string): Rule<string> {
   const accepted = new RegExp(pattern)
   return rule(
     fallback,
-    `a color, "#217bf4" or "var(--accent)" for example${free ? ', or "auto"' : ''}`,
+    `a color, "#2f6fde" or "var(--accent)" for example${free ? ', or "auto"' : ''}`,
     (value) => typeof value === 'string' && accepted.test(value),
     { pattern },
   )

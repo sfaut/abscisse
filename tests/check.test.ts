@@ -46,7 +46,7 @@ describe('checkChart', () => {
         "spec.sort | spec.sort is "desc": give "data", "value"",
         "spec.y | a pie draws one figure, 2 given: leave one in "y"",
         "spec.series | a pie has no series: give this column in "levels"",
-        "options.colors[0] | options.colors[0] is "red": give a color, "#217bf4" or "var(--accent)" for example",
+        "options.colors[0] | options.colors[0] is "red": give a color, "#2f6fde" or "var(--accent)" for example",
         "options.line.colour | options.line.colour is unknown: use width, curve, points, area, areaOpacity, missing",
         "options.line.width | options.line.width is -1: give a number of 0 or more",
         "options.legend | options.legend is "top": give an object",

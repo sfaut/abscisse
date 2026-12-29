@@ -99,7 +99,7 @@ export const heatmap = {
   ],
   colors: [
     { ...usual, options: { heatmap: { color: 'auto', colorBelow: 'auto' } }, initial: true },
-    { ...usual, options: { heatmap: { color: '#be6600', colorBelow: '#009298' } } },
+    { ...usual, options: { heatmap: { color: '#e4572e', colorBelow: '#17938c' } } },
   ],
   shades: [
     { ...week, options: { heatmap: { shades: 'auto' } }, initial: true },

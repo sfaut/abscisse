@@ -1,7 +1,7 @@
 import type { Choice } from './choice.ts'
 import { groups, stack } from './data.ts'
 
-const alarm: Record<string, string> = { Park: '#de3a46' }
+const alarm: Record<string, string> = { Park: '#e4572e' }
 const quiet: Record<string, string> = { Port: '#93939b', Market: '#93939b' }
 
 /**

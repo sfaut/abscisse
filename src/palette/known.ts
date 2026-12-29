@@ -31,10 +31,26 @@ function make(id: string, name: string, colors: string): KnownPalette {
 }
 
 /**
- * Palettes of Abscisse: bright, sober, with strong contrasts. The first one is the default.
+ * Palettes of Abscisse: that of a poster, sober, with strong contrasts. The first one is the default.
  */
 export const ABSCISSE_PALETTES: readonly KnownPalette[] = [
-  make('vive', '', '217bf4 059a46 ca40a1 888505 955be3 be6600 009298 de3a46'),
+  {
+    id: 'poster',
+    name: '',
+    // Three lighter tones are set by hand, too close to one another otherwise.
+    colors: [
+      ['#2f6fde', '#7fa3ea', '#003c9d'],
+      ['#f2b705', '#ffdd97', '#b18501'],
+      ['#17938c', '#88c1bc', '#005d58'],
+      ['#e4572e', '#fea68e', '#9f2b00'],
+      ['#5fb8ea', '#b4e2fb', '#2b83af'],
+      ['#9b4bb0', '#c191ce', '#651878'],
+      ['#a8683f', '#cda48b', '#71390f'],
+      ['#7ab33f', '#badf9d', '#4c7d02'],
+      ['#6a6fc4', '#b9a9ec', '#3d3e8a'],
+      ['#d1306b', '#ec8ca4', '#8a003f'],
+    ],
+  },
   make('sober', '', '4c7dc7 bc5b5b 088f94 858208 ae5d92 3c9254 896abc b36823'),
   make('contrast', '', '1f73e5 c96d01 029aa1 d03641 8b54d4 009342 ce4ca6 918e06'),
 ]

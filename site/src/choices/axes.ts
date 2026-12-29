@@ -67,7 +67,7 @@ export const axes = {
       options: {
         references: [
           { axis: 'y', at: 500, label: 'Target' },
-          { axis: 'y', at: 430, label: 'Alert', color: '#de3a46' },
+          { axis: 'y', at: 430, label: 'Alert', color: '#e4572e' },
         ],
       },
     },
