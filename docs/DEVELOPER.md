@@ -158,3 +158,9 @@ npm run build         # site/dist/
 ```
 
 The search is made by the build, and answers in `npm run preview` alone. "Open in" is tried there too, never in a page shown inside a protected frame (`sandbox`): the tab that it opens keeps the restrictions of the frame, and JSFiddle refuses it. The CI runs the tests, the types and the build of the site at each push.
+
+### Online
+
+`.github/workflows/site.yaml` puts the site online when the release of a version is made public: the manual then tells what npm gives. Run by hand (**Actions > Site > Run workflow**), it corrects a page between two versions; the whole of the branch goes online, new settings included.
+
+Two settings of the repository are needed, once: **Settings > Pages > Source** on "GitHub Actions", and, in **Settings > Environments > github-pages**, the tags `v*` among those that can deploy.
