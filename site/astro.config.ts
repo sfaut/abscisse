@@ -28,14 +28,18 @@ export default defineConfig({
         '@fontsource-variable/mona-sans/standard.css',
         '@fontsource-variable/geist-mono/index.css',
         './src/styles/theme.css',
+        './src/styles/manual.css',
       ],
       components: {
+        Pagination: './src/components/Pagination.astro',
         SiteTitle: './src/components/SiteTitle.astro',
         ThemeSelect: './src/components/ThemeSelect.astro',
       },
       expressiveCode: code,
       social: [{ icon: 'github', label: 'Source code', href: 'https://github.com/sfaut/abscisse' }],
-      sidebar: [{ label: 'Start', items: ['quick-start', 'data', 'sources'] }],
+      sidebar: [
+        { label: 'Start', items: ['quick-start', 'data', 'sources'] },
+      ],
     }),
   ],
   vite: {
