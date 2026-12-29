@@ -1,0 +1,28 @@
+---
+/**
+ * Every message of the library: its code, and its text in English.
+ */
+import { ENGLISH } from '../../../src/messages.ts'
+---
+
+<details>
+  <summary>The {Object.keys(ENGLISH).length} messages</summary>
+  <table>
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Text in English</th>
+      </tr>
+    </thead>
+    <tbody>
+      {Object.entries(ENGLISH).map(([code, text]) => (
+        <tr>
+          <td>
+            <code>{code}</code>
+          </td>
+          <td>{text}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</details>

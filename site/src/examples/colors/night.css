@@ -1,0 +1,11 @@
+.night {
+  background: #1a1836;
+  --abscisse-text: #f0effa; /* titles, legend, values */
+  --abscisse-muted: #b5b3d6; /* labels of the axes, subtitle */
+  --abscisse-axis: #37355f; /* grid and axes */
+  --abscisse-surface: #1a1836; /* background of the page */
+  --abscisse-warning: #f3b774; /* notes under the chart */
+  --abscisse-error: #f1a5a4; /* message in place of the chart */
+  --abscisse-tooltip-surface: #f0effa;
+  --abscisse-tooltip-text: #1a1836;
+}

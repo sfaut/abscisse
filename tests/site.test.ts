@@ -7,8 +7,23 @@ import { stripTypeScriptTypes } from 'node:module'
 
 import { describe, expect, it, vi } from 'vitest'
 
-import { checkChart, type ChartInput, dataSource, tableFromRows } from '../src'
+import {
+  checkChart,
+  type ChartInput,
+  completeOptions,
+  createChart,
+  dataSource,
+  tableFromRows,
+} from '../src'
 import type { DataQuery, DataSource, Rows } from '../src/contracts/data'
+import {
+  BACKGROUNDS,
+  contrast,
+  MIN_CONTRAST,
+  colorsOf,
+  KNOWN_PALETTES,
+  randomPalette,
+} from '../src/palette'
 
 const FOLDER = 'site/src/examples'
 
@@ -260,5 +275,75 @@ describe('Quick start', () => {
   it('shows a chart that cannot be drawn, and why', async () => {
     const problems = await checkChart(run('changes/mistake.js'))
     expect(problems.map(({ text }) => text)).toEqual([expect.stringContaining('"cup"')])
+  })
+})
+
+describe('Texts and languages', () => {
+  const page = readFileSync('site/src/content/docs/texts.mdx', 'utf8')
+
+  /**
+   * Draws an example, and gives its texts.
+   *
+   * @param name Name of the example.
+   */
+  async function textsOf(name: string): Promise<string[]> {
+    const place = document.createElement('div')
+    document.body.append(place)
+    const input = run(`texts/${name}.js`)
+    const size = { width: 832, height: 320 }
+    const chart = createChart(place, { ...input, options: { ...input.options, size } })
+    await new Promise<void>((resolve) =>
+      chart.on('state', ({ state }) => state !== 'waiting' && resolve()),
+    )
+    const texts = [...place.querySelectorAll('svg text')].map(({ textContent }) => textContent)
+    chart.destroy()
+    return texts
+  }
+
+  it('names the columns', async () => {
+    expect(await textsOf('names')).toEqual(expect.arrayContaining(['Cups', 'Cakes']))
+  })
+
+  it('writes the numbers, the months and their year in French', async () => {
+    const texts = await textsOf('format')
+    expect(texts).toEqual(expect.arrayContaining(['janv.', 'févr.', 'mars', '2026']))
+    expect(texts.map((text) => text.replace(/\s/g, ' '))).toContain('4 000')
+  })
+
+  it('writes the message in French', async () => {
+    expect(await textsOf('describe')).toContain('Valeurs au-delà des bornes des axes : 1')
+  })
+
+  it('lists the places of a value', () => {
+    const contract = readFileSync('src/contracts/chart.ts', 'utf8')
+    const places = /type TextPlace = (.*)/.exec(contract)?.[1]?.match(/\w+/g)
+    expect([...page.matchAll(/^\| `(\w+)` /gm)].map(([, place]) => place)).toEqual(places)
+  })
+})
+
+describe('Colors', () => {
+  it('reads the first eight on both pages', () => {
+    for (const color of completeOptions({}).colors.slice(0, 8))
+      for (const page of Object.values(BACKGROUNDS))
+        expect(contrast(color, page)).toBeGreaterThanOrEqual(MIN_CONTRAST)
+  })
+
+  it('makes the palettes shown', () => {
+    const code = readFileSync(`${FOLDER}/colors/palette.js`, 'utf8').replace(/^import .*$/gm, '')
+    const names = ['colorsOf', 'KNOWN_PALETTES', 'randomPalette']
+    const { options, random } = new Function(...names, `${code}; return { options, random }`)(
+      colorsOf,
+      KNOWN_PALETTES,
+      randomPalette,
+    ) as Record<string, { colors: string[] }>
+    expect(completeOptions(options).colors).toEqual(options!.colors)
+    expect(completeOptions(random).colors).toEqual(random!.colors)
+  })
+
+  it('sets every variable of the page', () => {
+    const variables = (path: string) => [
+      ...new Set(readFileSync(path, 'utf8').match(/--abscisse-[a-z-]+/g)),
+    ]
+    expect(variables(`${FOLDER}/colors/night.css`)).toEqual(variables('src/draw/theme.ts'))
   })
 })

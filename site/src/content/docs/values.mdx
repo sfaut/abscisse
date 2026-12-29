@@ -1,0 +1,32 @@
+---
+title: Values on the marks
+description: Figures written on the chart, all of them, the last ones or the extremes.
+sidebar:
+  label: Values
+---
+
+import Choices from '../../components/Choices.astro'
+import Settings from '../../components/Settings.astro'
+import { values } from '../../choices/values.ts'
+
+A value written on its mark is read without going to the axis.
+
+Lines, bars, histograms, Sankeys and heatmaps follow these settings. The other charts have their own, on their pages.
+
+## Which values
+
+`show` chooses them: every one, the lowest and the highest, or the last of each series.
+
+<Choices of={values.show} at="valueLabels" />
+
+## Without room
+
+A value that would cover another is left out. `overlap` keeps it.
+
+<Choices of={values.overlap} at="valueLabels" />
+
+## All the settings
+
+In `valueLabels`:
+
+<Settings of={{ values: 'valueLabels' }} />

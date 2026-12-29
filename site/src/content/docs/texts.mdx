@@ -1,0 +1,42 @@
+---
+title: Texts and languages
+description: Names of the columns, numbers, dates and messages, in the language of the reader.
+---
+
+import Example from '../../components/Example.astro'
+import Messages from '../../components/Messages.astro'
+
+Names, numbers, dates and messages are written as the page wants them. Names are in `spec`. `format` and `describe` are functions, given beside `options`.
+
+## Names
+
+`label` gives a column the name that the reader sees, in the legend and in the tooltip.
+
+<Example file="texts/names.js" mark={['label']} chart />
+
+## Numbers and dates
+
+`format` receives each value and returns its text. The formats of the browser know the languages and their customs.
+
+<Example file="texts/format.js" mark={['const format', 'spec, format']} chart />
+
+It is called with the value, its column, and the place where it is written:
+
+| Place     | What is written                            | Value       |
+| --------- | ------------------------------------------ | ----------- |
+| `axis`    | A number or a text along an axis           | `4000`      |
+| `tick`    | A date along its axis                      | `'2026-01'` |
+| `tier`    | The longer period, written under the dates | `'2026'`    |
+| `share`   | A share, from 0 to 100                     | `32.5`      |
+| `label`   | A value beside a mark, or in a note        | `4120`      |
+| `tooltip` | A value in the tooltip                     | `4120`      |
+
+A part of a date comes with a fourth argument, its name: `1` is a Monday with `'day-of-week'`, January with `'month'`.
+
+## Messages
+
+`describe` receives a message, its code and its values, and returns its text.
+
+<Example file="texts/describe.js" mark={['const describe', 'options, describe']} chart />
+
+<Messages />

@@ -75,9 +75,12 @@ h1,
   --abscisse-muted: var(--sl-color-gray-3);
   --abscisse-axis: var(--sl-color-gray-6);
   --abscisse-surface: var(--sl-color-bg);
+  --abscisse-tooltip-surface: #1a1836;
+  --abscisse-tooltip-text: #f0effa;
 }
 
 :root[data-theme='dark'] .sl-markdown-content {
+  --abscisse-tooltip-surface: #3b3970;
   --abscisse-warning: #f3b774;
   --abscisse-error: #f1a5a4;
 }

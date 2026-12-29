@@ -6,7 +6,7 @@
 /**
  * Texts in English, by code, `{name}` standing for a value of the message.
  */
-const ENGLISH = {
+export const ENGLISH = {
   // Errors of the settings
   'setting-unknown': '{path} is unknown: use {known}',
   'setting-type': '{path} is {given}: give {expected}',

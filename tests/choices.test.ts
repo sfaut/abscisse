@@ -6,9 +6,13 @@ import { describe, expect, it } from 'vitest'
 
 import { axes } from '../site/src/choices/axes'
 import { type Choice, inside, write } from '../site/src/choices/choice'
+import { colors } from '../site/src/choices/colors'
+import { size } from '../site/src/choices/size'
+import { titles } from '../site/src/choices/titles'
+import { tooltip } from '../site/src/choices/tooltip'
+import { values } from '../site/src/choices/values'
 import { settingsOf } from '../site/src/schema/settings'
-import { checkChart } from '../src'
-import type { Columns } from '../src/contracts/data'
+import { type ChartInput, checkChart, createChart } from '../src'
 import type { ChartOptions } from '../src/contracts/options'
 import type { ChartSpec } from '../src/contracts/spec'
 import { draw } from './drawing'
@@ -18,7 +22,42 @@ import { draw } from './drawing'
  */
 const PAGES: [string, Record<string, Choice[]>, string[]][] = [
   ['axes', axes, ['axes.x|axes.y', 'references']],
+  ['titles', titles, ['title|subtitle', 'legend']],
+  ['values', values, ['valueLabels']],
+  ['tooltip', tooltip, ['tooltip', 'guides.x|guides.y']],
+  ['colors', colors, ['colors', 'colorsByName']],
+  ['size', size, ['size', 'interactive', 'edges', 'crowdedAbove']],
 ]
+
+/**
+ * What a reader sees of a chart: its drawing, then the tooltip and the guides at some places.
+ *
+ * @param input Chart, 832 pixels wide when it follows its container.
+ * @param points Places read, as shares of the width and of the height.
+ */
+async function look(input: ChartInput, points: readonly (readonly [number, number])[]) {
+  const place = document.createElement('div')
+  document.body.append(place)
+  const { size: given = 'container' } = input.options ?? {}
+  const room = given === 'container' ? { width: 832, height: 256 } : given
+  const chart = createChart(place, { ...input, options: { ...input.options, size: room } })
+  await new Promise<void>((resolve) => {
+    chart.on('state', ({ state }) => {
+      if (state !== 'waiting') resolve()
+    })
+  })
+  const root = place.firstElementChild as HTMLElement
+  const seen = [root.innerHTML]
+  for (const [across, down] of points) {
+    const at = { clientX: room.width * across, clientY: room.height * down }
+    root.dispatchEvent(new MouseEvent('pointermove', at))
+    seen.push(root.innerHTML)
+    root.dispatchEvent(new MouseEvent('pointerleave'))
+  }
+  chart.destroy()
+  place.remove()
+  return seen.join('\n').replace(/abscisse-\d+/g, 'id')
+}
 
 /**
  * The values given to a setting by the choices of a page.
@@ -37,6 +76,18 @@ function given(choices: Choice[], path: string): unknown[] {
   })
 }
 
+it('writes what is under the path, and tells the default', () => {
+  const choice = {
+    spec: axes.title[0]!.spec,
+    data: {},
+    options: { axes: { y: { min: 1, grid: true } } },
+  }
+  expect(inside(choice, 'axes.y')).toBe('min: 1,\ngrid: true')
+  expect(inside({ ...choice, initial: true }, 'axes')).toBe(
+    '// By default\ny: { min: 1, grid: true }',
+  )
+})
+
 describe.each(PAGES)('The page "%s"', (_, groups, paths) => {
   const choices = Object.values(groups).flat()
 
@@ -50,10 +101,9 @@ describe.each(PAGES)('The page "%s"', (_, groups, paths) => {
   it('shows charts that differ, at the width of the site', async () => {
     for (const [name, group] of Object.entries(groups)) {
       const drawn = await Promise.all(
-        group.map(async ({ spec, data, options }) => {
-          const { shapes } = await draw(spec, data as Columns, options, { width: 832, height: 256 })
-          return JSON.stringify(shapes)
-        }),
+        group.map(({ spec, data, options, point }: Choice) =>
+          look({ spec, data, options }, point ? [point] : []),
+        ),
       )
       // Texts are cut by default: this value alone is drawn as another.
       const same = name === 'labels' ? 1 : 0
@@ -61,20 +111,14 @@ describe.each(PAGES)('The page "%s"', (_, groups, paths) => {
     }
   })
 
-  it('writes what is under the path, and tells the default', () => {
-    const choice = { ...choices[0]!, options: { axes: { y: { min: 1, grid: true } } } }
-    expect(inside(choice, 'axes.y')).toBe('min: 1,\ngrid: true')
-    expect(inside({ ...choice, initial: true }, 'axes')).toBe(
-      '// By default\ny: { min: 1, grid: true }',
-    )
-  })
-
   it.each(paths)('shows every value of %s', (path) => {
     const places = path.split('|')
     for (const { name, values } of settingsOf(places[0]!)) {
-      const shown = places.flatMap((place) => given(choices, `${place}.${name}`))
+      const shown = places.flatMap((place) =>
+        given(choices, name === place ? place : `${place}.${name}`),
+      )
       expect(shown, name).not.toHaveLength(0)
-      for (const [, value] of values.matchAll(/`([^`]+)`/g)) {
+      for (const [, value] of values.matchAll(/`([^`{]+)`/g)) {
         expect(
           shown.map((one) => write(one)),
           name,
@@ -124,5 +168,101 @@ describe('The charts that the page on the axes names', () => {
         )
       }
     }
+  })
+})
+
+describe('The charts that the pages of the shared options name', () => {
+  const data = {
+    at: ['2026-01', '2026-01', '2026-02', '2026-02', '2026-03', '2026-03'],
+    of: ['p', 'q', 'p', 'q', 'p', 'q'],
+    n: [4, 9, 7, 5, 6, 8],
+  }
+  const x = { field: 'at' }
+  const y = [{ field: 'n' }]
+  const series = { field: 'of' }
+  const sum = [{ field: 'n', compute: 'sum' }]
+  const KINDS: Record<string, ChartSpec> = {
+    line: { kind: 'line', x, y, series },
+    bar: { kind: 'bar', x, y, series },
+    histogram: {
+      kind: 'histogram',
+      x: { field: 'n' },
+      y: [{ field: 'n', compute: 'count' }],
+      series,
+    },
+    pie: { kind: 'pie', x: series, y: sum },
+    ranking: { kind: 'ranking', x, y, series },
+    podium: { kind: 'ranking', y: sum, series },
+    sankey: { kind: 'sankey', x, y, series },
+    radar: { kind: 'radar', x, y, series },
+    funnel: { kind: 'funnel', x: series, y: sum },
+    gauge: { kind: 'gauge', x: series, y: sum },
+    unit: { kind: 'unit', x: series, y: sum },
+    heatmap: { kind: 'heatmap', x, y, series },
+  }
+  const ALL = Object.keys(KINDS)
+  const POINTS = [0.2, 0.35, 0.5, 0.65, 0.8].flatMap((across) =>
+    [0.3, 0.5, 0.75].map((down) => [across, down] as const),
+  )
+  const bases = Object.fromEntries(
+    ALL.map((kind) => [kind, look({ spec: KINDS[kind]!, data }, POINTS)]),
+  )
+
+  it.each<[string, ChartOptions, string[]]>([
+    ['title', { title: { text: 'T' } }, ALL],
+    [
+      'legend',
+      { legend: { place: 'right' } },
+      ['line', 'bar', 'histogram', 'radar', 'unit', 'heatmap'],
+    ],
+    [
+      'valueLabels',
+      { valueLabels: { show: 'all' } },
+      ['line', 'bar', 'histogram', 'sankey', 'heatmap'],
+    ],
+    ['tooltip.trigger none', { tooltip: { trigger: 'none' } }, ALL],
+    ['tooltip.place', { tooltip: { place: 'beside' } }, ALL],
+    ['tooltip.background', { tooltip: { background: 'page' } }, ALL],
+    ['tooltip.opacity', { tooltip: { opacity: 1 } }, ALL],
+    ['tooltip.swatch', { tooltip: { swatch: false } }, ALL],
+    ['tooltip.shares', { tooltip: { shares: true } }, ALL],
+    [
+      'tooltip.trigger mark',
+      { tooltip: { trigger: 'mark' } },
+      ['line', 'bar', 'histogram', 'ranking', 'radar'],
+    ],
+    [
+      'tooltip.values',
+      { tooltip: { values: 'pointed' } },
+      ['line', 'bar', 'histogram', 'ranking', 'radar'],
+    ],
+    ['tooltip.sort', { tooltip: { sort: 'value' } }, ['line', 'bar', 'histogram', 'radar']],
+    [
+      'tooltip.total',
+      { tooltip: { total: true } },
+      ['line', 'bar', 'histogram', 'pie', 'ranking', 'radar'],
+    ],
+    [
+      'guides.x.line',
+      { guides: { x: { line: 'dashed' } } },
+      ['line', 'bar', 'histogram', 'ranking', 'radar'],
+    ],
+    ['guides.x.label', { guides: { x: { label: true } } }, ['line', 'bar', 'histogram']],
+    ['guides.y', { guides: { y: { line: 'solid' } } }, ['line', 'bar', 'histogram']],
+    ['colors', { colors: ['#000000'] }, ALL],
+    [
+      'colorsByName',
+      { colorsByName: { p: '#123456' } },
+      ALL.filter((kind) => kind !== 'funnel' && kind !== 'heatmap'),
+    ],
+    ['interactive', { interactive: false }, ALL],
+  ])('%s', async (_, options, kinds) => {
+    const following = await Promise.all(
+      ALL.map(async (kind) => {
+        const own = await look({ spec: KINDS[kind]!, data, options }, POINTS)
+        return own === (await bases[kind]) ? [] : [kind]
+      }),
+    )
+    expect(following.flat()).toEqual(kinds)
   })
 })

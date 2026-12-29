@@ -1,0 +1,41 @@
+---
+/**
+ * The colors that a chart takes by itself, in their order.
+ */
+import { DEFAULT_COLORS } from 'abscisse'
+---
+
+<ol class="not-content">
+  {DEFAULT_COLORS.map((color) => (
+    <li>
+      <span style={`background: ${color}`} />
+      <code>{color}</code>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 1rem 0.75rem;
+    max-width: none !important;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  span {
+    height: 2.5rem;
+    border-radius: 0.3125rem;
+  }
+
+  code {
+    color: var(--sl-color-gray-3);
+    font-size: 0.8125rem;
+  }
+</style>

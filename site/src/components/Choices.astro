@@ -11,19 +11,25 @@ interface Props {
   of: Choice[]
   /** Path of the options under which the values are written, as `axes.y`; none, the options. */
   at?: string
+  /** The charts alone, whose code is elsewhere. */
+  bare?: boolean
 }
 
-const { of: choices, at } = Astro.props
+const { of: choices, at, bare = false } = Astro.props
 const place = at === undefined ? 'options' : `options.${at}`
 ---
 
 <div class="choices not-content">
   {choices.map((choice) => {
-    const { spec, data, options } = choice
+    const { spec, data, options, point } = choice
     return (
       <figure>
-        <Code code={inside(choice, at)} lang="js" title={place} />
-        <div class="choice" data-chart={JSON.stringify({ spec, data, options })} />
+        {!bare && <Code code={inside(choice, at)} lang="js" title={place} />}
+        <div
+          class="choice"
+          data-chart={JSON.stringify({ spec, data, options })}
+          data-point={point && JSON.stringify(point)}
+        />
       </figure>
     )
   })}
@@ -32,8 +38,17 @@ const place = at === undefined ? 'options' : `options.${at}`
 <script>
   import { type ChartInput, createChart } from 'abscisse'
 
+  import { showReading } from '../choices/still.ts'
+
   for (const place of document.querySelectorAll<HTMLElement>('[data-chart]')) {
-    createChart(place, JSON.parse(place.dataset.chart!) as ChartInput)
+    const chart = createChart(place, JSON.parse(place.dataset.chart!) as ChartInput)
+    const { point } = place.dataset
+    if (point !== undefined) {
+      const stop = chart.on('state', () => {
+        stop()
+        showReading(place, JSON.parse(point) as [number, number])
+      })
+    }
   }
 </script>
 
@@ -51,6 +66,28 @@ const place = at === undefined ? 'options' : `options.${at}`
   }
 
   .choice {
+    position: relative;
     height: 16rem;
+  }
+
+  .choice:is(:hover, :focus-within) > :global(.still) {
+    display: none;
+  }
+
+  /* The chart under its picture is there for the pointer alone. */
+  .choice:not(:hover, :focus-within):has(> :global(.still)) > :global(.abscisse:not(.still)) {
+    opacity: 0;
+  }
+
+  .choice > :global(.still) {
+    position: absolute !important;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .choice :global(.arrow) {
+    position: absolute;
+    z-index: 2;
+    width: 1rem;
   }
 </style>

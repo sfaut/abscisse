@@ -7,13 +7,15 @@ import { settingsOf } from '../schema/settings.ts'
 
 interface Props {
   /** Paths, by the name they are told with. */
-  of: Record<string, string>
+  of?: Record<string, string>
+  /** Settings without others inside, one row each, in place of `of`. */
+  list?: string[]
 }
 
-const lists = Object.entries(Astro.props.of).map(([name, path]) => ({
-  name,
-  all: settingsOf(path),
-}))
+const { of: paths = {}, list } = Astro.props
+const lists = list
+  ? [{ name: '', all: list.flatMap(settingsOf) }]
+  : Object.entries(paths).map(([name, path]) => ({ name, all: settingsOf(path) }))
 const rows = lists[0]!.all.map((setting, row) => {
   const defaults = lists.map(({ name, all }) => ({ name, value: all[row]!.default }))
   const isSame = defaults.every(({ value }) => value === defaults[0]!.value)

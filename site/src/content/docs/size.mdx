@@ -1,0 +1,42 @@
+---
+title: Size and limits
+description: Size of a chart, interaction, incomplete periods and too many categories.
+sidebar:
+  label: Size and limits
+---
+
+import Choices from '../../components/Choices.astro'
+import Settings from '../../components/Settings.astro'
+import { size } from '../../choices/size.ts'
+
+A chart fits where it is put, and says when it cannot be read well.
+
+## Size
+
+A chart fills its container, and follows its size. An element without a height gives it 300 pixels. `size` keeps one size, in pixels.
+
+<Choices of={size.size} />
+
+## Interaction
+
+`interactive: false` leaves a plain drawing: no tooltip, no guide, no keyboard, no click.
+
+<Choices of={size.interactive} />
+
+## Incomplete periods
+
+Data seldom start on the first day of a month, or end on the last. By default, the first and the last periods are drawn over the time that the data cover, a dashed line leading to them. With `full`, they are drawn as the others, and the chart names them.
+
+<Choices of={size.edges} />
+
+## Too many categories
+
+Beyond `crowdedAbove` categories, the chart says that it is hard to read. Dates do not count: they are read as a whole.
+
+<Choices of={size.crowded} />
+
+## All the settings
+
+In `options`:
+
+<Settings list={['size', 'interactive', 'edges', 'crowdedAbove']} />
