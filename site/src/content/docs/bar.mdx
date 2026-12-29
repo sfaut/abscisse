@@ -4,15 +4,20 @@ description: Bars side by side or stacked, upright or horizontal, by category, d
 ---
 
 import Choices from '../../components/Choices.astro'
+import Drawn from '../../components/Drawn.astro'
 import Example from '../../components/Example.astro'
 import Settings from '../../components/Settings.astro'
+import Takes from '../../components/Takes.astro'
+import Uses from '../../components/Uses.astro'
 import { bar } from '../../choices/bar.ts'
 
 Bars compare figures by their length. What they draw is in `spec`: `spec.x`, `spec.y`, `spec.series`, `spec.seriesOrder`, `spec.stack`, `spec.direction` and `spec.sort`. Their look is in `options.bar`.
 
-They take all the settings of every chart: [titles and legend](/abscisse/titles/), [axes and fixed lines](/abscisse/axes/), [values](/abscisse/values/), [tooltip and guides](/abscisse/tooltip/), [colors](/abscisse/colors/), [size and limits](/abscisse/size/), [texts](/abscisse/texts/).
+<Uses of="bar" />
 
-<Example file="kinds/bar.js" mark={["kind: 'bar'", 'x:', 'y:', 'stack', 'bar']} chart />
+<Takes of="bar" />
+
+<Example file="kinds/bar.js" mark={["kind: 'bar'", 'x: {', 'y: [', 'stack', 'bar']} chart />
 
 ## A bar for each value
 
@@ -78,17 +83,7 @@ Bars start at 0, and go down from it for a negative figure. In a stack, those ab
 
 Of what is drawn, in `spec`:
 
-| Setting       | Values                                                         | Default               |
-| ------------- | -------------------------------------------------------------- | --------------------- |
-| `x`           | a column: `{ field, type, period, part, extent, bins, label }` | required              |
-| `y`           | a list of columns: `{ field, compute, label }`                 | required              |
-| `series`      | a column, as `x`, without `bins`                               | a single series       |
-| `seriesOrder` | a list of names                                                | the order of the data |
-| `stack`       | `'value'`, `'share'`                                           | side by side          |
-| `direction`   | `'vertical'`, `'horizontal'`                                   | `'vertical'`          |
-| `sort`        | `'data'`, `'value'`                                            | `'data'`              |
-
-The columns, their dates and what they compute are told with [the data](/abscisse/data/).
+<Drawn of="bar" />
 
 Of the look, in `options.bar`:
 

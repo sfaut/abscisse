@@ -1,0 +1,26 @@
+---
+/**
+ * The shared settings that a kind takes, each with a link to its page, and those it leaves aside.
+ */
+import { ASIDE, type Kind, SHARED } from '../schema/kinds.ts'
+
+interface Props {
+  of: Kind
+}
+
+const aside = ASIDE[Astro.props.of]
+const pages = Object.entries(SHARED) as [keyof typeof SHARED, string][]
+const taken = pages.filter(([page]) => !aside.includes(page))
+const left = aside.map((page) => SHARED[page]).join(' and on ')
+---
+
+<p>
+  The settings of every chart hold here:{' '}
+  {taken.map(([page, name], index) => (
+    <Fragment>
+      {index > 0 && ', '}
+      <a href={`/abscisse/${page}/`}>{name}</a>
+    </Fragment>
+  ))}
+  .{left && ` Those on ${left} have no effect.`}
+</p>

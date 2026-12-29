@@ -1,0 +1,43 @@
+---
+/**
+ * The outlines that the library knows, by their names.
+ */
+import { OUTLINES } from '../../../src/scene/unit/outline.ts'
+---
+
+<ul class="not-content">
+  {Object.entries(OUTLINES).map(([name, path]) => (
+    <li>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d={path} />
+      </svg>
+      <code>'{name}'</code>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 1.25rem 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+  }
+
+  svg {
+    width: 2.25rem;
+    fill: var(--sl-color-text-accent);
+  }
+
+  code {
+    color: var(--sl-color-gray-3);
+    font-size: 0.8125rem;
+  }
+</style>

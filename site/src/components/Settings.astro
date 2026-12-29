@@ -4,6 +4,7 @@
  * the same settings: a default that differs is told for each one.
  */
 import { settingsOf } from '../schema/settings.ts'
+import Coded from './Coded.astro'
 
 interface Props {
   /** Paths, by the name they are told with. */
@@ -24,8 +25,6 @@ const rows = lists[0]!.all.map((setting, row) => {
     : defaults.map((one) => `${one.value} for ${one.name}`).join(', ')
   return { ...setting, default: told || 'required' }
 })
-/** The pieces of a text, a code being between backquotes. */
-const pieces = (text: string) => text.split('`').map((piece, i) => ({ piece, isCode: i % 2 === 1 }))
 ---
 
 <table>
@@ -44,7 +43,7 @@ const pieces = (text: string) => text.split('`').map((piece, i) => ({ piece, isC
         </td>
         {[row.values, row.default].map((text) => (
           <td>
-            {pieces(text).map(({ piece, isCode }) => (isCode ? <code>{piece}</code> : piece))}
+            <Coded {text} />
           </td>
         ))}
       </tr>

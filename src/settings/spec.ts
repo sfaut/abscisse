@@ -193,6 +193,8 @@ export function completeSpec(spec: unknown, refuse: Refuse = raise): ChartSpec {
   if (!isRecord(spec) || !KINDS.includes(spec.kind as Kind)) return settled
   checkKind(settled, refuse)
   // Bins touch: several series can only stand on one another.
+  // Outlines share a center: one has no place on another.
+  if (settled.kind === 'radar') delete settled.stack
   const stacked = settled.series !== undefined || settled.y.length > 1
   if (settled.kind === 'histogram' && stacked) settled.stack ??= 'value'
   return settled

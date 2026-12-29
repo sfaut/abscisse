@@ -2,22 +2,32 @@
  * The settings shown on the site: each chart can be drawn, and no value is forgotten.
  */
 
-import { readFileSync } from 'node:fs'
-
 import { describe, expect, it } from 'vitest'
 
 import schema from '../schema.json'
 import { axes } from '../site/src/choices/axes'
 import { bar } from '../site/src/choices/bar'
+import { line } from '../site/src/choices/line'
+import { histogram } from '../site/src/choices/histogram'
+import { pie } from '../site/src/choices/pie'
+import { ranking } from '../site/src/choices/ranking'
+import { sankey } from '../site/src/choices/sankey'
+import { radar } from '../site/src/choices/radar'
+import { funnel } from '../site/src/choices/funnel'
+import { gauge } from '../site/src/choices/gauge'
+import { unit } from '../site/src/choices/unit'
+import { heatmap } from '../site/src/choices/heatmap'
 import { chartOf, type Choice, inside, write } from '../site/src/choices/choice'
 import { colors } from '../site/src/choices/colors'
 import { size } from '../site/src/choices/size'
 import { titles } from '../site/src/choices/titles'
 import { tooltip } from '../site/src/choices/tooltip'
 import { values } from '../site/src/choices/values'
+import { ASIDE, DRAWN, type Kind } from '../site/src/schema/kinds'
 import { settingsOf } from '../site/src/schema/settings'
 import { type ChartInput, checkChart, createChart } from '../src'
 import type { ChartOptions } from '../src/contracts/options'
+import { OUTLINES } from '../src/scene/unit/outline'
 import type { ChartSpec } from '../src/contracts/spec'
 import { draw } from './drawing'
 
@@ -31,7 +41,34 @@ const PAGES: [string, Record<string, Choice[]>, string[]][] = [
   ['tooltip', tooltip, ['tooltip', 'guides.x|guides.y']],
   ['colors', colors, ['colors', 'colorsByName']],
   ['size', size, ['size', 'interactive', 'edges', 'crowdedAbove']],
-  ['bar', bar, ['bar']],
+]
+
+/**
+ * Pages of kinds: what they show.
+ */
+const KIND_PAGES: Record<Kind, Record<string, Choice[]>> = {
+  line,
+  bar,
+  histogram,
+  pie,
+  ranking,
+  sankey,
+  radar,
+  funnel,
+  gauge,
+  unit,
+  heatmap,
+}
+const ALL_PAGES = [
+  ...PAGES,
+  ...Object.entries(KIND_PAGES).map(
+    ([kind, groups]) =>
+      [
+        kind,
+        groups,
+        kind === 'gauge' ? [kind, 'gauge.zones', 'gauge.targets'] : [kind],
+      ] satisfies (typeof PAGES)[number],
+  ),
 ]
 
 /**
@@ -93,7 +130,7 @@ it('writes what is under the path, and tells the default', () => {
   )
 })
 
-describe.each(PAGES)('The page "%s"', (_, groups, paths) => {
+describe.each(ALL_PAGES)('The page "%s"', (page, groups, paths) => {
   const choices = Object.values(groups).flat()
 
   it('shows charts that can be drawn, under the code that asks for them', async () => {
@@ -111,9 +148,35 @@ describe.each(PAGES)('The page "%s"', (_, groups, paths) => {
         group.map((choice: Choice) => look(chartOf(choice), choice.point ? [choice.point] : [])),
       )
       // Texts are cut by default: this value alone is drawn as another.
-      const same = name === 'labels' ? 1 : 0
+      const same = page === 'axes' && name === 'labels' ? 1 : 0
       expect(new Set(drawn).size, name).toBe(group.length - same)
     }
+  })
+
+  it('says "By default" of what a chart does when it is told nothing, and of nothing else', async () => {
+    const wrong: string[] = []
+    const columns = ['kind', 'x', 'y', 'series']
+    for (const choice of choices as Choice[]) {
+      const keys = Object.keys(choice.written ?? {}).filter((key) => !columns.includes(key))
+      if (choice.written !== undefined && keys.length === 0) continue
+      const points = choice.point ? [choice.point] : []
+      const told = chartOf(choice)
+      const spec = Object.fromEntries(
+        Object.entries(told.spec).filter(([key]) => !keys.includes(key)),
+      ) as unknown as ChartSpec
+      const { title } = choice.options ?? {}
+      const options = choice.written
+        ? choice.options
+        : title && !(page in DRAWN)
+          ? { title: { text: title.text } }
+          : {}
+      const isSame =
+        (await look(told, points)) === (await look({ spec, data: choice.data, options }, points))
+      // A page of shared settings can show a value on a chart that it leaves as it is.
+      if (choice.initial !== true && !(page in DRAWN)) continue
+      if (isSame !== (choice.initial === true)) wrong.push(write(choice.written ?? choice.options))
+    }
+    expect(wrong).toEqual([])
   })
 
   it.each(paths)('shows every value of %s', (path) => {
@@ -123,9 +186,14 @@ describe.each(PAGES)('The page "%s"', (_, groups, paths) => {
         given(choices, name === place ? place : `${place}.${name}`),
       )
       expect(shown, name).not.toHaveLength(0)
-      for (const [, value] of values.matchAll(/`([^`{]+)`/g)) {
+      for (const [, value] of values.matchAll(/`([^`]+)`/g)) {
+        if (value!.includes('{')) continue
+        // The page shows all the outlines together, by their names.
+        if (page === 'unit' && value!.slice(1, -1) in OUTLINES) continue
         expect(
-          shown.map((one) => write(one)),
+          shown
+            .flatMap((one) => [one, ...(Array.isArray(one) ? one : [])])
+            .map((one) => write(one)),
           name,
         ).toContain(value)
       }
@@ -308,49 +376,98 @@ describe('The charts that the pages of the shared options name', () => {
   })
 })
 
-describe('The page on the bars', () => {
-  const page = readFileSync('site/src/content/docs/bar.mdx', 'utf8')
-  const { spec } = schema.properties
+describe('What the page of each kind tells', () => {
+  const data = {
+    at: ['2026-01', '2026-01', '2026-02', '2026-02', '2026-03', '2026-03'],
+    of: ['p', 'q', 'p', 'q', 'p', 'q'],
+    name: ['a', 'b', 'c', 'd', 'e', 'f'],
+    n: [4, 9, 7, 5, 6, 8],
+  }
+  const x = { field: 'at' }
+  const name = { field: 'name' }
+  const y = [{ field: 'n' }]
+  const series = { field: 'of' }
+  const count = [{ field: 'n', compute: 'count' }]
+  const SPECS: Record<Kind, ChartSpec> = {
+    line: { kind: 'line', x, y, series },
+    bar: { kind: 'bar', x, y, series },
+    histogram: { kind: 'histogram', x: { field: 'n', bins: { count: 3 } }, y: count, series },
+    pie: { kind: 'pie', x: name, y },
+    ranking: { kind: 'ranking', x, y, series },
+    sankey: { kind: 'sankey', x, y, series },
+    radar: { kind: 'radar', x, y, series },
+    funnel: { kind: 'funnel', x: name, y },
+    gauge: { kind: 'gauge', x: name, y },
+    unit: { kind: 'unit', x, y, series },
+    heatmap: { kind: 'heatmap', x, y, series },
+  }
+  const TRIED: [keyof ChartSpec, Partial<ChartSpec>[]][] = [
+    ['seriesOrder', [{ seriesOrder: ['q', 'c', 'p'] }]],
+    ['stack', [{ stack: 'value' }, { stack: 'share' }]],
+    ['direction', [{ direction: 'horizontal' }]],
+    ['sort', [{ sort: 'value' }, { sort: 'data' }]],
+    ['best', [{ best: 'lowest' }]],
+  ]
 
-  it('shows every value of the description, and lists it', () => {
-    const written = Object.values(bar).flatMap((group: Choice[]) =>
-      group.map((choice) => choice.written ?? {}),
-    )
-    // Those of other kinds.
-    const others = ['kind', 'levels', 'best']
-    const names = Object.keys(spec.properties).filter((name) => !others.includes(name))
-    const rows = [...page.matchAll(/^\| `(\w+)` +\| (.*?) +\| /gm)]
-    expect(rows.map(([, name]) => name)).toEqual(names)
-    for (const [, name, values = ''] of rows) {
-      const { enum: all = [] } = (spec.properties as Record<string, { enum?: string[] }>)[name!]!
-      const shown = written.map((one) => one[name as keyof ChartSpec])
-      expect(shown, name).toEqual(expect.arrayContaining(all))
-      expect(
-        shown.some((one) => one !== undefined),
-        name,
-      ).toBe(true)
-      for (const value of all) expect(values).toContain(`'${value}'`)
+  it.each(Object.entries(SPECS) as [Kind, ChartSpec][])('is what %s takes', async (kind, spec) => {
+    const base = await look({ spec, data }, [])
+    const taken: string[] = []
+    for (const [key, values] of TRIED) {
+      const drawn = await Promise.all(
+        values.map((value) => look({ spec: { ...spec, ...value }, data }, [])),
+      )
+      if (drawn.some((one) => one !== base)) taken.push(key)
     }
-    const keys = (at: number) =>
-      /\{ (.*) \}/
-        .exec(rows[at]?.[2] ?? '')?.[1]
-        ?.split(', ')
-        .toSorted()
-    expect(keys(0)).toEqual(Object.keys(schema.$defs.Dimension.properties).toSorted())
-    expect(keys(1)).toEqual(Object.keys(spec.properties.y.items.properties).toSorted())
+    // The periods of a ranking and the bins of a histogram have an order of their own; a ranking
+    // keeps its names in that of the ranks.
+    const listed = [
+      ...Object.keys(DRAWN[kind]),
+      ...(kind === 'ranking' ? ['sort', 'seriesOrder'] : kind === 'histogram' ? ['sort'] : []),
+    ]
+    expect(taken.toSorted()).toEqual(
+      listed.filter((key) => TRIED.some(([tried]) => tried === key)).toSorted(),
+    )
+    expect('series' in DRAWN[kind]).toBe(!['pie', 'funnel', 'gauge'].includes(kind))
+
+    const shared: [string, ChartOptions][] = [
+      ['axes', { axes: { y: { min: 5 } } }],
+      ['values', { valueLabels: { show: 'all' } }],
+    ]
+    for (const [page, options] of shared) {
+      const isTaken = (await look({ spec, data, options }, [])) !== base
+      expect(ASIDE[kind].includes(page as never), page).toBe(!isTaken)
+    }
   })
 
-  it('takes all the settings of every chart', async () => {
-    const [chart] = bar.several.slice(1).map(chartOf)
-    const base = await look(chart!, [])
-    for (const options of [
-      { title: { text: 'T' } },
-      { legend: { place: 'none' } },
-      { axes: { y: { min: 100 } } },
-      { references: [{ axis: 'y', at: 100 }] },
-      { valueLabels: { show: 'all' } },
-      { colors: ['#000000'] },
-    ] satisfies ChartOptions[])
-      expect(await look({ ...chart!, options }, [])).not.toBe(base)
+  it.each(Object.entries(KIND_PAGES) as [Kind, Record<string, Choice[]>][])(
+    'shows and lists every value of %s in "spec"',
+    (kind, groups) => {
+      const written = Object.values(groups).flatMap((group) =>
+        group.map((choice) => choice.written ?? {}),
+      )
+      for (const [key, [values]] of Object.entries(DRAWN[kind]) as [
+        keyof ChartSpec,
+        [string, string],
+      ][]) {
+        const { properties } = schema.properties.spec
+        const { enum: all = [] } = (properties as Record<string, { enum?: string[] }>)[key]!
+        const shown = written.map((one) => one[key])
+        expect(
+          shown.some((one) => one !== undefined),
+          key,
+        ).toBe(true)
+        expect(shown, key).toEqual(expect.arrayContaining(all))
+        for (const value of all) expect(values).toContain(`'${value}'`)
+      }
+    },
+  )
+
+  it('lists every key of a column', () => {
+    const keys = (text = '') => /\{ (.*) \}/.exec(text)?.[1]?.split(', ').toSorted()
+    const { properties } = schema.$defs.Dimension
+    expect(keys(DRAWN.bar.x?.[0])).toEqual(Object.keys(properties).toSorted())
+    const measure = schema.properties.spec.properties.y.items.properties
+    for (const { y: own } of Object.values(DRAWN))
+      expect(keys(own?.[0])).toEqual(Object.keys(measure).toSorted())
   })
 })

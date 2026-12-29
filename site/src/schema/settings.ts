@@ -28,8 +28,13 @@ export interface Setting {
   default: string
 }
 
-const code = (value: unknown) =>
-  `\`${typeof value === 'string' ? `'${value}'` : JSON.stringify(value)}\``
+const written = (value: unknown): string =>
+  Array.isArray(value)
+    ? `[${value.map(written).join(', ')}]`
+    : typeof value === 'string'
+      ? `'${value}'`
+      : JSON.stringify(value)
+const code = (value: unknown) => `\`${written(value)}\``
 
 /**
  * What a setting accepts, in words.
@@ -43,7 +48,10 @@ function valuesOf(node: Node): string {
   if (type === 'boolean') return '`true`, `false`'
   if (node.pattern !== undefined) return 'a color'
   if (type === 'string') return 'a text'
-  if (type === 'array') return 'a list of colors'
+  if (type === 'array') {
+    const { items = {} } = node
+    return items.enum || items.properties ? `a list of ${valuesOf(items)}` : 'a list of colors'
+  }
   if (node.properties !== undefined) return `\`{ ${Object.keys(node.properties).join(', ')} }\``
   if (type === 'object') return 'a color per name'
   if (type === 'integer') return `a whole number from ${minimum}`

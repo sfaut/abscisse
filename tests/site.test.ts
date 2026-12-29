@@ -7,6 +7,7 @@ import { stripTypeScriptTypes } from 'node:module'
 
 import { describe, expect, it, vi } from 'vitest'
 
+import { DRAWN } from '../site/src/schema/kinds'
 import {
   checkChart,
   type ChartInput,
@@ -361,7 +362,9 @@ const SHARED = {
 }
 
 /** Every page of a kind, whose settings are in `spec` and under its name. */
-const KINDS = { bar: ['spec', 'options.bar'] }
+const KINDS = Object.fromEntries(
+  Object.keys(DRAWN).map((kind) => [kind, ['spec', `options.${kind}`]]),
+)
 
 describe.each(
   Object.entries({ options: SHARED, kinds: KINDS }).flatMap(([folder, pages]) =>

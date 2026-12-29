@@ -51,6 +51,13 @@ async function draw(rows: Rows, options: ChartOptions = {}, given = SPEC) {
 const TWO = [...rowsOf('x', [10, 5, 10, 5]), ...rowsOf('y', [2, 4, 6, 8])]
 
 describe('radar', () => {
+  it('draws the same outlines and the same axis when a stack is asked', async () => {
+    const { scene } = await draw(TWO)
+    for (const stack of ['value', 'share'] as const) {
+      expect((await draw(TWO, {}, { ...SPEC, stack })).scene.shapes).toEqual(scene.shapes)
+    }
+  })
+
   it('puts the first value at the top, then goes clockwise', async () => {
     const { scene, texts } = await draw(rowsOf('x', [10, 10, 10, 10]))
     const { center = { x: 0, y: 0 }, radius = 0 } = scene.radar ?? {}

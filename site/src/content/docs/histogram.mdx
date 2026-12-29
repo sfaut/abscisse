@@ -1,0 +1,78 @@
+---
+title: Histogram
+description: Number of rows in each range of a number.
+---
+
+import Choices from '../../components/Choices.astro'
+import Drawn from '../../components/Drawn.astro'
+import Example from '../../components/Example.astro'
+import Settings from '../../components/Settings.astro'
+import Takes from '../../components/Takes.astro'
+import Uses from '../../components/Uses.astro'
+import { histogram } from '../../choices/histogram.ts'
+
+A histogram shows how the values of a number are spread: it cuts them in ranges, the bins, and draws what each one holds. What it draws is in `spec`: `spec.x`, `spec.y`, `spec.series`, `spec.seriesOrder` and `spec.stack`. Its look is in `options.histogram`.
+
+<Uses of="histogram" />
+
+<Takes of="histogram" />
+
+Its bars take the corners and the greatest width of `options.bar`.
+
+<Example
+  file="kinds/histogram.js"
+  mark={["kind: 'histogram'", 'x: {', 'y: [', 'histogram:']}
+  chart
+/>
+
+## What the bins hold
+
+`x` names the number to cut. `y` says what to do with the rows of a bin: `count` tells how many there are, and the other computations hold too.
+
+<Choices of={histogram.along} at="spec" />
+
+## Bins
+
+`bins` belongs to `x`. `width` sets the width of a bin, or `count` how many there are at most, their width being round. `min` and `max` bound them: the rows beyond are left out, and counted under the chart.
+
+<Choices of={histogram.bins} at="spec" />
+
+## Several series
+
+`series` names a column, whose values have a color each.
+
+<Choices of={histogram.series} at="spec" />
+
+## Order of the series
+
+`seriesOrder` lists their names in the order wanted.
+
+<Choices of={histogram.order} at="spec" />
+
+## One on the other
+
+Bins touch, so the series stand one on the other. `stack` adds them up, or gives the share of each one in its bin.
+
+<Choices of={histogram.stack} at="spec" />
+
+## Number of bins
+
+`count` is the most bins drawn when `x` does not say.
+
+<Choices of={histogram.count} at="options.histogram" />
+
+## Empty bins
+
+`empty` keeps the room of a bin without a row, or leaves it out: the bins then stand side by side, each with its bounds.
+
+<Choices of={histogram.empty} at="options.histogram" />
+
+## All the settings
+
+Of what is drawn, in `spec`:
+
+<Drawn of="histogram" />
+
+Of the look, in `options.histogram`:
+
+<Settings of={{ histogram: 'histogram' }} />

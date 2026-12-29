@@ -1,0 +1,129 @@
+---
+title: Units
+description: One mark per unit, in a waffle, an assembly or pictograms.
+---
+
+import Choices from '../../components/Choices.astro'
+import Drawn from '../../components/Drawn.astro'
+import Example from '../../components/Example.astro'
+import Outlines from '../../components/Outlines.astro'
+import Settings from '../../components/Settings.astro'
+import Takes from '../../components/Takes.astro'
+import Uses from '../../components/Uses.astro'
+import { unit } from '../../choices/unit.ts'
+
+Units show quantities that can be counted, one mark for each thing or for a number of them. What they draw is in `spec`: `spec.x`, `spec.y`, `spec.series`, `spec.seriesOrder` and `spec.sort`. Their look is in `options.unit`.
+
+<Uses of="unit" />
+
+<Takes of="unit" />
+
+<Example file="kinds/unit.js" mark={["kind: 'unit'", 'x: {', 'y: [', 'unit:']} chart />
+
+## Parts
+
+`x` names the parts, one color each, and `y` how many marks they have.
+
+<Choices of={unit.marks} at="spec" />
+
+## Several drawings
+
+With `series`, the parts are its values, and `x` gives a drawing each.
+
+<Choices of={unit.several} at="spec" />
+
+## Order of the parts
+
+`sort` keeps the order of the data, or puts the greatest first. `seriesOrder` lists the names of the series in the order wanted.
+
+<Choices of={unit.order} at="spec" />
+
+## Arrangement
+
+`layout` places the marks: in rows, as seats around a half circle or a circle, in one group or one column per part, in a funnel, or inside an outline. The outline is one of the names below, or the path of an SVG with its box.
+
+<Outlines />
+
+<Choices of={unit.layout} at="options.unit" />
+
+## Marks
+
+`shape` draws them: a circle, a square, one of the same outlines, a path, or an image. An image takes the color of its part, unless `tinted` is `false`.
+
+<Choices of={unit.shape} at="options.unit" />
+
+## Values or shares
+
+`by` counts the values, or shares a whole between a number of `marks`. A waffle is a grid of squares by share.
+
+<Choices of={unit.by} at="options.unit" />
+
+## Value of a mark
+
+`perMark` is what a mark stands for. `auto` takes the round number that keeps `maxMarks` marks at most, and writes it under the chart.
+
+<Choices of={unit.perMark} at="options.unit" />
+
+## A whole of its own
+
+`whole` is the number that the parts are taken from. What is left of it is gray.
+
+<Choices of={unit.whole} at="options.unit" />
+
+## Marks in a row
+
+`marksPerRow` sets it, in a grid and in each column of `columns`.
+
+<Choices of={unit.rows} at="options.unit" />
+
+## Way of the parts
+
+`fill` is the way that the parts follow one another: down, up, or to the right. Around a circle, `right` gives each one a sector.
+
+<Choices of={unit.fill} at="options.unit" />
+
+## Seats
+
+Around a circle or a half circle, `sweep` is the angle taken, in degrees, `hole` the share of the radius left empty, and `rows` the number of rows, which then decides of the hole.
+
+<Choices of={unit.seats} at="options.unit" />
+
+## Turn
+
+`rotation` turns the seats or the outline, clockwise, in degrees.
+
+<Choices of={unit.rotation} at="options.unit" />
+
+## Neck of the funnel
+
+`neckWidth` and `neckHeight` are shares of the width and of the height.
+
+<Choices of={unit.neck} at="options.unit" />
+
+## Groups in a row
+
+`partsPerRow` sets how many groups or columns stand side by side.
+
+<Choices of={unit.parts} at="options.unit" />
+
+## Names
+
+`names` writes under each group or column its name and its figure.
+
+<Choices of={unit.names} at="options.unit" />
+
+## Between the marks
+
+`gap` is a share of the distance between two marks.
+
+<Choices of={unit.gap} at="options.unit" />
+
+## All the settings
+
+Of what is drawn, in `spec`:
+
+<Drawn of="unit" />
+
+Of the look, in `options.unit`:
+
+<Settings of={{ unit: 'unit' }} />

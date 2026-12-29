@@ -1,0 +1,82 @@
+---
+title: Ranking
+description: Ranks period after period, or a podium.
+---
+
+import Choices from '../../components/Choices.astro'
+import Drawn from '../../components/Drawn.astro'
+import Example from '../../components/Example.astro'
+import Settings from '../../components/Settings.astro'
+import Takes from '../../components/Takes.astro'
+import Uses from '../../components/Uses.astro'
+import { ranking } from '../../choices/ranking.ts'
+
+A ranking shows who comes first, and who overtakes whom. What it draws is in `spec`: `spec.x`, `spec.y`, `spec.series` and `spec.best`. Its look is in `options.ranking`.
+
+<Uses of="ranking" />
+
+<Takes of="ranking" />
+
+<Example
+  file="kinds/ranking.js"
+  mark={["kind: 'ranking'", 'x: {', 'y: [', 'series', 'ranking:']}
+  chart
+/>
+
+## By period, or a podium
+
+`series` names those who are ranked, and `y` the figure that ranks them. `x` names the periods, one rank each. Without `x`, the ranking is a podium. Equal figures share a rank.
+
+<Choices of={ranking.along} at="spec" />
+
+## Who comes first
+
+`best` gives the first rank to the highest figure, or to the lowest: a time, a price.
+
+<Choices of={ranking.best} at="spec" />
+
+## Ranks shown
+
+`maxRanks` keeps the first ranks. A line that leaves them ends there.
+
+<Choices of={ranking.ranks} at="options.ranking" />
+
+## Bend
+
+`bend` is the share of the way that a line takes to turn: at 0, it goes straight.
+
+<Choices of={ranking.bend} at="options.ranking" />
+
+## Names
+
+`names` are at both ends of the lines, or at the last one.
+
+<Choices of={ranking.names} at="options.ranking" />
+
+## Thickness
+
+`width` is that of the lines, in pixels.
+
+<Choices of={ranking.width} at="options.ranking" />
+
+## While one is read
+
+`faded` makes the other lines lighter under the pointer.
+
+<Choices of={ranking.faded} at="options.ranking" />
+
+## Difference with the first
+
+`difference` writes it on a podium.
+
+<Choices of={ranking.difference} at="options.ranking" />
+
+## All the settings
+
+Of what is drawn, in `spec`:
+
+<Drawn of="ranking" />
+
+Of the look, in `options.ranking`:
+
+<Settings of={{ ranking: 'ranking' }} />

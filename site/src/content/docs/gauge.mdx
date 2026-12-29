@@ -1,0 +1,110 @@
+---
+title: Gauge
+description: A figure on a dial, or a ring for each one.
+---
+
+import Choices from '../../components/Choices.astro'
+import Drawn from '../../components/Drawn.astro'
+import Example from '../../components/Example.astro'
+import Settings from '../../components/Settings.astro'
+import Takes from '../../components/Takes.astro'
+import Uses from '../../components/Uses.astro'
+import { gauge } from '../../choices/gauge.ts'
+
+A gauge shows where a figure stands between two bounds. What it draws is in `spec`: `spec.y`, `spec.x` and `spec.sort`. Its look is in `options.gauge`.
+
+<Uses of="gauge" />
+
+<Takes of="gauge" />
+
+<Example file="kinds/gauge.js" mark={["kind: 'gauge'", 'y: [', 'gauge:']} chart />
+
+## One figure
+
+`y` names it. The data hold one row, or a computation makes one of them.
+
+<Choices of={gauge.one} at="spec" />
+
+## Several rings
+
+`x` names a column whose values have a ring each. Without it, each column of `y` has its own.
+
+<Choices of={gauge.rings} at="spec" />
+
+## Order of the rings
+
+`sort` keeps the order of the data, or puts the greatest first.
+
+<Choices of={gauge.sort} at="spec" />
+
+## Bounds
+
+`min` and `max` are the ends of the dial. `auto` ends it at the round number that follows the greatest figure. A figure beyond a bound is drawn at it, and the chart says so.
+
+<Choices of={gauge.bounds} at="options.gauge" />
+
+## Arc or needle
+
+`shape` shows the figure by the length of an arc, or by a needle, which is for one figure alone.
+
+<Choices of={gauge.shape} at="options.gauge" />
+
+## Zones
+
+`zones` is a list of ranges, each with its color and its label. An arc takes the color of the one that holds its figure. Under a needle, they color the dial.
+
+<Choices of={gauge.zones} at="options.gauge" />
+
+## Targets
+
+`targets` is a list of values to reach, marked across the rings, each with its label and its color.
+
+<Choices of={gauge.targets} at="options.gauge" />
+
+## Part of the circle
+
+`sweep` is the angle of the dial, in degrees, from 90 to 360.
+
+<Choices of={gauge.sweep} at="options.gauge" />
+
+## Thickness
+
+`thickness` is that of the rings, as a share of the radius.
+
+<Choices of={gauge.thickness} at="options.gauge" />
+
+## Ends
+
+`rounded` rounds the ends of the arcs.
+
+<Choices of={gauge.rounded} at="options.gauge" />
+
+## Values of the dial
+
+`ticks` writes them around it.
+
+<Choices of={gauge.ticks} at="options.gauge" />
+
+## Figure in the middle
+
+`value` writes it.
+
+<Choices of={gauge.value} at="options.gauge" />
+
+## All the settings
+
+Of what is drawn, in `spec`:
+
+<Drawn of="gauge" />
+
+Of the look, in `options.gauge`:
+
+<Settings of={{ gauge: 'gauge' }} />
+
+Of a zone, in the list `options.gauge.zones`:
+
+<Settings of={{ zone: 'gauge.zones' }} />
+
+Of a target, in the list `options.gauge.targets`:
+
+<Settings of={{ target: 'gauge.targets' }} />

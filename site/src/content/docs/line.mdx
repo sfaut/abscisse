@@ -1,0 +1,96 @@
+---
+title: Lines
+description: Lines and areas along dates or numbers, side by side or stacked.
+---
+
+import Choices from '../../components/Choices.astro'
+import Drawn from '../../components/Drawn.astro'
+import Example from '../../components/Example.astro'
+import Settings from '../../components/Settings.astro'
+import Takes from '../../components/Takes.astro'
+import Uses from '../../components/Uses.astro'
+import { line } from '../../choices/line.ts'
+
+Lines show how a figure moves, from one point to the next. What they draw is in `spec`: `spec.x`, `spec.y`, `spec.series`, `spec.seriesOrder`, `spec.stack` and `spec.sort`. Their look is in `options.line`.
+
+<Uses of="line" />
+
+<Takes of="line" />
+
+<Example file="kinds/line.js" mark={["kind: 'line'", 'x: {', 'y: [', 'line:']} chart />
+
+## Along the axis
+
+`x` names the column that orders the points, and `y` the one that gives their height. Texts follow one another at the same distance. Numbers stand at their value.
+
+<Choices of={line.along} at="spec" />
+
+## Dates
+
+With `type: 'date'`, points stand in time, and a date without data keeps its room. `period` gathers the dates by unit of time, and `part` by what comes back, all years together. `compute` then says what a point does with its rows. The same column can be read twice: its part along the axis, its period as the series.
+
+<Choices of={line.dates} at="spec" />
+
+## Several lines
+
+`y` takes several columns, one line each. `series` names a column instead, whose values have a line each.
+
+<Choices of={line.several} at="spec" />
+
+## Order of the series
+
+`seriesOrder` lists their names in the order wanted. A name left out comes after the others.
+
+<Choices of={line.order} at="spec" />
+
+## One on the other
+
+`stack` puts the lines one on the other, over areas: with `'value'`, the top one is their sum; with `'share'`, the whole is 100%.
+
+<Choices of={line.stack} at="spec" />
+
+## Order of the points
+
+`sort` keeps the order of the data, or puts the greatest first. It is for texts: numbers and dates have their own order.
+
+<Choices of={line.sort} at="spec" />
+
+## Curve
+
+`curve` goes straight from a point to the next, bends, or changes in steps.
+
+<Choices of={line.curve} at="options.line" />
+
+## Thickness
+
+`width` is that of the lines, in pixels.
+
+<Choices of={line.width} at="options.line" />
+
+## Points
+
+`points` marks every figure on its line.
+
+<Choices of={line.points} at="options.line" />
+
+## Areas
+
+`area` fills what is under a line, and `areaOpacity` says how much, from 0 to 1. `auto` fills the lines of a stack alone.
+
+<Choices of={line.area} at="options.line" />
+
+## Missing figures
+
+`missing` says what a line does where there is no figure: it is cut, goes on, goes on in dashes, or falls to 0.
+
+<Choices of={line.missing} at="options.line" />
+
+## All the settings
+
+Of what is drawn, in `spec`:
+
+<Drawn of="line" />
+
+Of the look, in `options.line`:
+
+<Settings of={{ line: 'line' }} />

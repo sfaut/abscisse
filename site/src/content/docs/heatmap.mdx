@@ -1,0 +1,100 @@
+---
+title: Heatmap
+description: Two dimensions and a color, or the days of a calendar.
+---
+
+import Choices from '../../components/Choices.astro'
+import Drawn from '../../components/Drawn.astro'
+import Example from '../../components/Example.astro'
+import Settings from '../../components/Settings.astro'
+import Takes from '../../components/Takes.astro'
+import Uses from '../../components/Uses.astro'
+import { heatmap } from '../../choices/heatmap.ts'
+
+A heatmap shows where a figure is high, by the color of a cell. What it draws is in `spec`: `spec.x`, `spec.y`, `spec.series`, `spec.seriesOrder` and `spec.sort`. Its look is in `options.heatmap`.
+
+<Uses of="heatmap" />
+
+<Takes of="heatmap" />
+
+<Example
+  file="kinds/heatmap.js"
+  mark={["kind: 'heatmap'", 'x: {', 'y: [', 'series', 'heatmap:']}
+  chart
+/>
+
+## Cells
+
+`x` names the columns of cells, `series` the rows, and `y` the figure that gives the color. A cell without data stays gray.
+
+<Choices of={heatmap.cells} at="spec" />
+
+## Dates
+
+`period` gathers the dates by unit of time, and `part` by what comes back. The same column can be read twice, a part along each side.
+
+<Choices of={heatmap.dates} at="spec" />
+
+## Order
+
+`seriesOrder` lists the rows in the order wanted. `sort` keeps the columns in the order of the data, or puts the greatest first.
+
+<Choices of={heatmap.order} at="spec" />
+
+## Calendar
+
+`layout` draws a row per series, or a calendar: a column per week, a row per day of the week, a block per year. A calendar asks `period: 'day'`.
+
+<Choices of={heatmap.layout} at="options.heatmap" />
+
+## Cells of another shape
+
+`shape` draws them.
+
+<Choices of={heatmap.shape} at="options.heatmap" />
+
+## Two colors
+
+`diverging` takes a color on each side of `midpoint`, which is 0 by default. `auto` does it when the figures stand on both sides.
+
+<Choices of={heatmap.diverging} at="options.heatmap" />
+
+## Colors
+
+`color` is that of the high figures, and `colorBelow` that of those below the middle. `auto` takes them from the palette.
+
+<Choices of={heatmap.colors} at="options.heatmap" />
+
+## Shades
+
+`shades` is their number on each side of the middle. With a few, a cell is easier to find on the scale.
+
+<Choices of={heatmap.shades} at="options.heatmap" />
+
+## Bounds of the colors
+
+`min` and `max` are the figures of the lightest and of the strongest. A figure beyond takes the color of the bound, and the chart says so.
+
+<Choices of={heatmap.bounds} at="options.heatmap" />
+
+## Room taken
+
+`stretched` spreads the cells over the room, in place of keeping them as wide as high.
+
+<Choices of={heatmap.stretched} at="options.heatmap" />
+
+## Between the cells
+
+`gap` is their distance, and `cornerRadius` rounds the squares, both in pixels.
+
+<Choices of={heatmap.gap} at="options.heatmap" />
+
+## All the settings
+
+Of what is drawn, in `spec`:
+
+<Drawn of="heatmap" />
+
+Of the look, in `options.heatmap`:
+
+<Settings of={{ heatmap: 'heatmap' }} />

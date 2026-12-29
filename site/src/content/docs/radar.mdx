@@ -1,0 +1,80 @@
+---
+title: Radar
+description: One spoke per criterion, one outline per profile.
+---
+
+import Choices from '../../components/Choices.astro'
+import Drawn from '../../components/Drawn.astro'
+import Example from '../../components/Example.astro'
+import Settings from '../../components/Settings.astro'
+import Takes from '../../components/Takes.astro'
+import Uses from '../../components/Uses.astro'
+import { radar } from '../../choices/radar.ts'
+
+A radar compares profiles over several criteria, all on one scale. What it draws is in `spec`: `spec.x`, `spec.y`, `spec.series`, `spec.seriesOrder` and `spec.sort`. Its look is in `options.radar`.
+
+<Uses of="radar" />
+
+<Takes of="radar" />
+
+Of the axes, it takes the bounds, the scale and the grid of `options.axes.y`.
+
+<Example file="kinds/radar.js" mark={["kind: 'radar'", 'x: {', 'y: [', 'radar:']} chart />
+
+## Spokes
+
+`x` names the criteria, one spoke each, three at least, clockwise from the top. `y` is the figure along the spoke, from 0 at the center.
+
+<Choices of={radar.spokes} at="spec" />
+
+## Several outlines
+
+`series` names a column whose values have an outline each. `y` can take several columns instead.
+
+<Choices of={radar.several} at="spec" />
+
+## Order of the series
+
+`seriesOrder` lists their names in the order wanted.
+
+<Choices of={radar.order} at="spec" />
+
+## Order of the spokes
+
+`sort` keeps the order of the data, or puts the greatest first.
+
+<Choices of={radar.sort} at="spec" />
+
+## Areas
+
+`area` fills the outlines, and `areaOpacity` says how much, from 0 to 1.
+
+<Choices of={radar.area} at="options.radar" />
+
+## Thickness
+
+`width` is that of the outlines, in pixels.
+
+<Choices of={radar.width} at="options.radar" />
+
+## Points
+
+`points` marks every figure on its spoke.
+
+<Choices of={radar.points} at="options.radar" />
+
+## Missing figures
+
+`missing` says what an outline does where there is no figure: it is cut, goes on, goes on in dashes, or falls to 0.
+
+<Choices of={radar.missing} at="options.radar" />
+
+## All the settings
+
+Of what is drawn, in `spec`:
+
+<Drawn of="radar" />
+
+Of the look, in `options.radar`:
+
+<Settings of={{ radar: 'radar' }} />
