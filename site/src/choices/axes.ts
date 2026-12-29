@@ -1,11 +1,6 @@
 import type { Choice } from './choice.ts'
+import { line } from './data.ts'
 
-const months = ['2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06']
-const cups = [412, 436, 428, 471, 502, 538]
-const line = {
-  spec: { kind: 'line' as const, x: { field: 'month' }, y: [{ field: 'cups' }] },
-  data: { month: months, cups },
-}
 const spread = {
   spec: { kind: 'bar' as const, x: { field: 'shop' }, y: [{ field: 'cups' }] },
   data: { shop: ['Port', 'Park', 'Market', 'Station'], cups: [4, 38, 520, 6100] },

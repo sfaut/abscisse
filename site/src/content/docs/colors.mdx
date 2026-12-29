@@ -1,0 +1,55 @@
+---
+title: Colors
+description: Colors of the series, by their order or by their name, and colors of the page.
+---
+
+import Choices from '../../components/Choices.astro'
+import Example from '../../components/Example.astro'
+import Palette from '../../components/Palette.astro'
+import Settings from '../../components/Settings.astro'
+import Themed from '../../components/Themed.astro'
+import { colors } from '../../choices/colors.ts'
+import { groups } from '../../choices/data.ts'
+
+The figures take their colors from the options, and all the rest from the page.
+
+## By default
+
+The series take these colors, in this order. The first eight are read on a light page as on a dark one. Their lighter tones follow, then their darker ones.
+
+<Palette />
+
+## In an order of yours
+
+`colors` gives them in the order of the series. A color is hexadecimal, or a variable of the page: `var(--brand)`.
+
+<Choices of={colors.list} />
+
+## By name
+
+`colorsByName` gives a color to a name, which keeps it whatever its rank. The others keep theirs.
+
+<Choices of={colors.names} />
+
+Lines, bars, histograms and radars name their series; pies, gauges and units, the values of X; rankings, what they rank; Sankeys, their nodes. A funnel and a heatmap have no color by name.
+
+## From a palette
+
+`abscisse/palette` holds known palettes, and makes others.
+
+<Example file="colors/palette.js" />
+
+## The colors of the page
+
+Texts, axes and tooltip take variables of CSS, set on the chart or above it. A page with two themes gives them two values, and the chart follows.
+
+<Themed
+  file="colors/night.css"
+  of={{ ...groups, options: { title: { text: 'Cups by month' } }, point: [0.44, 0.7] }}
+/>
+
+## All the settings
+
+In `options`:
+
+<Settings list={['colors', 'colorsByName']} />

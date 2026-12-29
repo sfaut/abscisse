@@ -1,0 +1,74 @@
+---
+title: Tooltip and guides
+description: What a chart tells under the pointer, the finger or the keyboard.
+sidebar:
+  label: Tooltip
+---
+
+import Choices from '../../components/Choices.astro'
+import Settings from '../../components/Settings.astro'
+import { tooltip } from '../../choices/tooltip.ts'
+
+The tooltip gives the exact figures of a place, and the guides show where it is. The pointer, the finger and the arrows of the keyboard open them.
+
+Each chart below shows what is read under an arrow. Move over it to read the rest.
+
+## What opens it
+
+Anywhere at a value of X, on a mark alone, or never. The guides remain.
+
+<Choices of={tooltip.trigger} at="tooltip" />
+
+## Where it stands
+
+It follows the pointer, stands beside the mark read, or over it.
+
+<Choices of={tooltip.place} at="tooltip" />
+
+## Which series
+
+Every series at that place, or the one pointed.
+
+<Choices of={tooltip.values} at="tooltip" />
+
+## In which order
+
+That of the series, or the greatest value first.
+
+<Choices of={tooltip.sort} at="tooltip" />
+
+## Total and shares
+
+<Choices of={tooltip.sums} at="tooltip" />
+
+## Look
+
+`background` is dark on every page, or that of the page. `swatch` is the color before each name.
+
+<Choices of={tooltip.look} at="tooltip" />
+
+## Guides
+
+`auto` draws a line on lines and a band on bars. `label` writes on the axis the value that is read.
+
+<Choices of={tooltip.guides} at="guides" />
+
+## Which charts follow them
+
+| Settings                                                                | Charts                                                    |
+| ----------------------------------------------------------------------- | --------------------------------------------------------- |
+| `trigger: 'none'`, `place`, `background`, `opacity`, `swatch`, `shares` | All                                                       |
+| `trigger: 'mark'`, `values`, `guides.x.line`                            | Lines, bars, histograms, rankings by period, radars       |
+| `sort`                                                                  | Lines, bars, histograms, radars                           |
+| `total`                                                                 | Lines, bars, histograms, pies, rankings by period, radars |
+| `guides.x.label`, `guides.y`                                            | Lines, bars, histograms                                   |
+
+## All the settings
+
+In `tooltip`:
+
+<Settings of={{ tooltip: 'tooltip' }} />
+
+In `guides.x` and `guides.y`:
+
+<Settings of={{ X: 'guides.x', Y: 'guides.y' }} />

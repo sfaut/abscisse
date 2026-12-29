@@ -10,6 +10,11 @@ export type Choice = Pick<ChartInput, 'spec' | 'data'> & {
    * What a chart does when it is told nothing.
    */
   initial?: boolean
+
+  /**
+   * Place that the chart shows read, as shares of its width and of its height.
+   */
+  point?: [number, number]
 }
 
 /**

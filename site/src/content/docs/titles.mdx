@@ -1,0 +1,46 @@
+---
+title: Titles and legend
+description: Title, subtitle and legend of a chart, their place and their look.
+---
+
+import Choices from '../../components/Choices.astro'
+import Settings from '../../components/Settings.astro'
+import { titles } from '../../choices/titles.ts'
+
+What a chart says of itself, above and around the figures.
+
+Every chart takes a title and a subtitle. A legend goes with the lines, bars, histograms, radars, units and heatmaps. The other charts name their marks where they are drawn.
+
+## Title and subtitle
+
+Without a text, neither takes any room. Too long for a line, they go on the next one.
+
+<Choices of={titles.title} />
+
+## Look of a title
+
+The title and the subtitle have the same settings, each its own.
+
+<Choices of={titles.heading} />
+
+## Place of the legend
+
+A legend too long for its place counts the names left out.
+
+<Choices of={titles.place} at="legend" />
+
+## A single series
+
+A single series needs no legend: the title says what it is. `singleSeries` shows it all the same.
+
+<Choices of={titles.single} at="legend" />
+
+## All the settings
+
+Of the title and of the subtitle, `title` and `subtitle`:
+
+<Settings of={{ 'the title': 'title', 'the subtitle': 'subtitle' }} />
+
+Of the legend, `legend`:
+
+<Settings of={{ legend: 'legend' }} />
